@@ -267,7 +267,7 @@ body{background:radial-gradient(900px 480px at 6% -5%,rgba(79,70,229,.18),transp
 #hubStatsStrip>*:nth-child(2)::before{background:var(--g-forms)}
 #hubStatsStrip>*:nth-child(3)::before{background:var(--g-success)}
 #hubStatsStrip>*:nth-child(4)::before{background:var(--g-violet)}
-#hubStatsStrip>*:nth-child(5)::before{background:var(--g-gold)}
+#hubStatsStrip>*:nth-child(5){background:linear-gradient(135deg,#1e1b4b,#1d4ed8,#0284c7)!important;color:#fff!important}#hubStatsStrip>*:nth-child(5) div{color:#fff!important}#hubStatsStrip>*:nth-child(5)::before{background:var(--g-gold)}
 
 /* Hub cards: unique triple-colour theme per box */
 #moduleHub .group{background:linear-gradient(165deg,#fff 40%,#f4f6ff)!important;border:1px solid #e2e8f0!important;--c1:#312e81;--c2:#2563eb;--c3:#06b6d4;--g:var(--g-primary)}
@@ -359,9 +359,13 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
           Dashboard Home
         </button>
+        <button id="downloadMasterBtn" onclick="downloadMasterRoadsExcel()" class="bg-blue-700 hover:bg-blue-800 text-white px-3 py-2 rounded-xl text-xs font-bold shadow transition flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Download Master Data
+        </button>
         <label id="uploadBtnLabel" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold shadow cursor-pointer transition flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-          Upload Roads Excel
+          Upload Master Excel
           <input type="file" id="excelUploadInput" accept=".xlsx, .xls" class="hidden" onchange="handleExcelUpload(event)">
         </label>
         <button id="clearRoadsBtn" onclick="clearAllRoads()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded-xl text-xs font-bold shadow transition">
@@ -382,22 +386,38 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         <!-- Populated by JS -->
       </div>
 
-      <!-- Admin Control Banner for Special Repairs Proposal Box -->
-      <div id="adminSrControlBanner" class="hidden bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border-2 border-amber-400 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="bg-amber-600 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded">Super Admin Control</span>
-            <h3 class="text-sm font-black text-amber-950">Special Repairs (SR / PR) Proposal Box Visibility</h3>
+      <!-- Admin Control Banner for Special Repairs Proposal Box & Sub-User Edit/Delete Permission -->
+      <div id="adminSrControlBanner" class="hidden bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border-2 border-amber-400 p-4 rounded-2xl shadow-sm space-y-3">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-600 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded">Super Admin Control</span>
+              <h3 class="text-sm font-black text-amber-950">Special Repairs (SR / PR) Proposal Box Visibility</h3>
+            </div>
+            <p class="text-xs text-amber-800 mt-0.5">
+              Enable செய்தால் அனைத்து Subdivision பயனர்களுக்கும் Special Repairs Proposal Box தெரியும். Disable செய்தால் Admin-க்கு மட்டுமே தெரியும்.
+            </p>
           </div>
-          <p class="text-xs text-amber-800 mt-0.5">
-            Enable செய்தால் அனைத்து Subdivision பயனர்களுக்கும் Special Repairs Proposal Box தெரியும் (View-Only). Disable செய்தால் Admin-க்கு மட்டுமே தெரியும்.
-          </p>
+          <div class="flex items-center gap-3">
+            <span id="srStatusPill" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">ENABLED FOR ALL USERS</span>
+            <button id="toggleSrModuleBtn" onclick="toggleSrModuleAvailability()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-bold shadow transition">
+              Disable Box
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-3">
-          <span id="srStatusPill" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">ENABLED FOR ALL USERS</span>
-          <button id="toggleSrModuleBtn" onclick="toggleSrModuleAvailability()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-bold shadow transition">
-            Disable Box
-          </button>
+        <div class="pt-3 border-t border-amber-300/80 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div>
+            <h4 class="text-xs font-black text-amber-950">Subdivision Users Proposal Edit & Delete Action Permission</h4>
+            <p class="text-[11px] text-amber-800 mt-0.5">
+              Enable செய்தால் Subdivision users தங்கள் Proposal works-ஐ Edit / Delete செய்யலாம். Disable செய்தால் அவர்களுக்கு Edit / Delete பட்டன்கள் மறைக்கப்படும் (Admin-க்கு மட்டுமே இருக்கும்).
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="srSubEditPill" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">SUB-USER EDIT/DEL: ENABLED</span>
+            <button id="toggleSrSubEditBtn" onclick="toggleSrSubUserEditDelete()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl text-xs font-bold shadow transition">
+              Disable Edit/Del for Users
+            </button>
+          </div>
         </div>
       </div>
 
@@ -616,7 +636,8 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         <div class="flex flex-wrap gap-2">
           <button onclick="triggerBookletPrint('print')" class="bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl text-xs font-black shadow flex items-center gap-1.5 transition">Print / Save as PDF (All Roads A4 Portrait)</button>
           <button onclick="triggerBookletPrint('download')" class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded-xl text-xs font-black shadow flex items-center gap-1.5 transition">Download PDF File (A4 Portrait)</button>
-          <button onclick="printSection('chartPrintArea', 'Single_Road_Chart')" class="bg-blue-700 hover:bg-blue-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">Print Selected Road</button>
+          <button onclick="triggerSingleRoadBooklet('print')" class="bg-blue-700 hover:bg-blue-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">Print Selected Road (A4 Portrait)</button>
+          <button onclick="triggerSingleRoadBooklet('download')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">Download Selected Road PDF</button>
         </div>
       </div>
 
@@ -792,6 +813,9 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
             📂 Import Forms Excel
             <input type="file" accept=".xlsx,.xls" class="hidden" onchange="handleGovFormsExcelUpload(event)">
           </label>
+          <button id="toggleSplitsBtn" onclick="toggleGovSplitRows()" class="bg-blue-700 hover:bg-blue-600 text-white border border-amber-300 px-3.5 py-1.5 rounded-lg text-xs font-black shadow transition">
+            👁️ Hide Sub-Splits (பகுதிகள்)
+          </button>
           <button onclick="exportGovFormsToExcel()" class="bg-amber-400 hover:bg-amber-300 text-red-950 px-3.5 py-1.5 rounded-lg text-xs font-black shadow transition">
             📥 Export A3 Excel (.xlsx)
           </button>
@@ -843,6 +867,9 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="srHeaderToggleSubEditBtn" onclick="toggleSrSubUserEditDelete()" class="hidden bg-indigo-900 hover:bg-indigo-950 text-white border border-amber-300 px-3.5 py-2 rounded-xl text-xs font-black shadow transition">
+            🔒 Sub-User Edit/Del: ON
+          </button>
           <!-- Proposal Excel Upload (Available for Admin & Subdivision Users for their own jurisdiction) -->
           <label id="srUploadExcelLabel" class="bg-white hover:bg-amber-50 text-amber-900 px-3.5 py-2 rounded-xl text-xs font-black shadow cursor-pointer transition flex items-center gap-1.5">
             📂 Upload Proposal Excel (.xlsx)
@@ -879,8 +906,6 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
               <option value="Srirangam">Srirangam</option>
               <option value="Thiruverumbur">Thiruverumbur</option>
               <option value="Manapparai">Manapparai</option>
-              <option value="Musiri">Musiri</option>
-              <option value="Thuraiyur">Thuraiyur</option>
             </select>
           </div>
           <div>
@@ -978,8 +1003,6 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
             <option value="Srirangam">Srirangam</option>
             <option value="Thiruverumbur">Thiruverumbur</option>
             <option value="Manapparai">Manapparai</option>
-            <option value="Musiri">Musiri</option>
-            <option value="Thuraiyur">Thuraiyur</option>
           </select>
           <select id="srFilterClass" class="border p-1.5 rounded-lg bg-slate-50 font-semibold" onchange="renderSrProposalModule()">
             <option value="ALL">All Classes (SH/MDR/ODR/SCR)</option>
@@ -1184,6 +1207,38 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       "துறையூர்": "Thuraiyur"
     };
 
+    const EN_TO_TA_SUB = {
+      "Trichy": "திருச்சி",
+      "Srirangam": "ஸ்ரீரங்கம்",
+      "Thiruverumbur": "திருவெறும்பூர்",
+      "Lalgudi": "இலால்குடி",
+      "Manapparai": "மணப்பாறை"
+    };
+
+    function findTamilRoadName(enName) {
+      if (!enName || !roadDB) return "";
+      const cleanTarget = String(enName).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+      for (const cat of ['SH', 'MDR', 'ODR', 'SCR']) {
+        for (const r of (roadDB[cat] || [])) {
+          const cleanEn = String(r.en || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+          const cleanTa = String(r.ta || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+          if (cleanEn === cleanTarget || cleanTa === cleanTarget || cleanEn.includes(cleanTarget) || cleanTarget.includes(cleanEn)) {
+            if (r.ta) return r.ta;
+          }
+        }
+      }
+      return "";
+    }
+
+    function enrichMasterRoadsTamilNames() {
+      masterRoads.forEach(r => {
+        if (!r.nameTa) {
+          const ta = findTamilRoadName(r.name);
+          if (ta) r.nameTa = ta;
+        }
+      });
+    }
+
     function unpackGovRoadDB(comp) {
       const out = {};
       for (const cat of ['SH', 'MDR', 'ODR', 'SCR']) {
@@ -1290,6 +1345,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     try {
       const savedSr = localStorage.getItem("highways_sr_proposals_clean");
       srProposals = savedSr ? JSON.parse(savedSr) : JSON.parse(JSON.stringify(DEFAULT_SR_PROPOSALS));
+      srProposals = srProposals.filter(x => x.subDivision && x.subDivision.toLowerCase() !== "musiri" && x.subDivision.toLowerCase() !== "thuraiyur");
     } catch (e) {
       srProposals = JSON.parse(JSON.stringify(DEFAULT_SR_PROPOSALS));
     }
@@ -1298,6 +1354,12 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     try {
       const savedFlag = localStorage.getItem("highways_sr_module_enabled");
       if (savedFlag !== null) srModuleEnabled = (savedFlag === "true");
+    } catch (e) {}
+
+    let srSubUserEditDeleteEnabled = true;
+    try {
+      const savedSubEditFlag = localStorage.getItem("highways_sr_sub_edit_enabled");
+      if (savedSubEditFlag !== null) srSubUserEditDeleteEnabled = (savedSubEditFlag === "true");
     } catch (e) {}
 
     const typeHexMap = {
@@ -1460,6 +1522,24 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       showToast(srModuleEnabled ? "Special Repairs Proposal Box ENABLED for all users!" : "Special Repairs Proposal Box DISABLED for non-admin users.");
     }
 
+    async function toggleSrSubUserEditDelete() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      srSubUserEditDeleteEnabled = !srSubUserEditDeleteEnabled;
+      localStorage.setItem("highways_sr_sub_edit_enabled", String(srSubUserEditDeleteEnabled));
+      updateSrModuleToggleUI();
+      if (activeModule === "sr") renderSrProposalModule();
+
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from("portal_settings").upsert([{
+            key: "sr_sub_edit_enabled",
+            value: String(srSubUserEditDeleteEnabled)
+          }]);
+        } catch (e) {}
+      }
+      showToast(srSubUserEditDeleteEnabled ? "Subdivision Users Proposal Edit/Delete ENABLED!" : "Subdivision Users Proposal Edit/Delete DISABLED (Admin Only)!");
+    }
+
     function updateSrModuleToggleUI() {
       const pill = document.getElementById("srStatusPill");
       const btn = document.getElementById("toggleSrModuleBtn");
@@ -1493,6 +1573,25 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         } else {
           if (actionTxt) actionTxt.textContent = "Manage SR Proposals (Hidden from Others)";
         }
+      }
+
+      const subEditPill = document.getElementById("srSubEditPill");
+      const subEditBtn = document.getElementById("toggleSrSubEditBtn");
+      const hdrSubEditBtn = document.getElementById("srHeaderToggleSubEditBtn");
+      if (srSubUserEditDeleteEnabled) {
+        if (subEditPill) {
+          subEditPill.textContent = "SUB-USER EDIT/DEL: ENABLED";
+          subEditPill.className = "text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+        }
+        if (subEditBtn) subEditBtn.textContent = "Disable Edit/Del for Users";
+        if (hdrSubEditBtn) hdrSubEditBtn.textContent = "🔓 Sub-User Edit/Del: ENABLED";
+      } else {
+        if (subEditPill) {
+          subEditPill.textContent = "SUB-USER EDIT/DEL: DISABLED";
+          subEditPill.className = "text-xs font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+        }
+        if (subEditBtn) subEditBtn.textContent = "Enable Edit/Del for Users";
+        if (hdrSubEditBtn) hdrSubEditBtn.textContent = "🔒 Sub-User Edit/Del: DISABLED";
       }
     }
 
@@ -1558,6 +1657,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
               len: parseFloat(j.len) || 0
             })) : []
           }));
+          enrichMasterRoadsTamilNames();
           localStorage.setItem("highways_master_roads", JSON.stringify(masterRoads));
         }
 
@@ -1580,10 +1680,18 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           localStorage.setItem("highways_sr_proposals_clean", JSON.stringify(srProposals));
         }
 
-        const { data: setData, error: setErr } = await supabaseClient.from("portal_settings").select("*").eq("key", "sr_module_enabled");
+        const { data: setData, error: setErr } = await supabaseClient.from("portal_settings").select("*");
         if (!setErr && setData && setData.length > 0) {
-          srModuleEnabled = (setData[0].value === "true");
-          localStorage.setItem("highways_sr_module_enabled", String(srModuleEnabled));
+          setData.forEach(row => {
+            if (row.key === "sr_module_enabled") {
+              srModuleEnabled = (row.value === "true");
+              localStorage.setItem("highways_sr_module_enabled", String(srModuleEnabled));
+            }
+            if (row.key === "sr_sub_edit_enabled") {
+              srSubUserEditDeleteEnabled = (row.value === "true");
+              localStorage.setItem("highways_sr_sub_edit_enabled", String(srSubUserEditDeleteEnabled));
+            }
+          });
         }
 
         if (syncBadge) {
@@ -1602,6 +1710,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     async function initDashboard() {
       document.getElementById("userBadge").innerText = currentUser.name;
       const subSelect = document.getElementById("subdivisionSelect");
+      const downloadMasterBtn = document.getElementById("downloadMasterBtn");
       const uploadBtn = document.getElementById("uploadBtnLabel");
       const clearBtn = document.getElementById("clearRoadsBtn");
       const jurisBadge = document.getElementById("jurisdictionBadge");
@@ -1613,6 +1722,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       subSelect.innerHTML = "";
 
       if (currentUser.role === "admin") {
+        if (downloadMasterBtn) downloadMasterBtn.classList.remove("hidden");
         uploadBtn.classList.remove("hidden");
         clearBtn.classList.remove("hidden");
         adminSrBanner.classList.remove("hidden");
@@ -1630,6 +1740,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           <option value="Trichy">Trichy Subdivision</option>
         `;
       } else {
+        if (downloadMasterBtn) downloadMasterBtn.classList.add("hidden");
         uploadBtn.classList.add("hidden");
         clearBtn.classList.add("hidden");
         adminSrBanner.classList.add("hidden");
@@ -1651,6 +1762,76 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     // =========================================================================
     // F. MASTER ROADS EXCEL UPLOAD & FILTERING (CHART / ELIGIBLE / ABSTRACT)
     // =========================================================================
+    function downloadMasterRoadsExcel() {
+      if (!masterRoads || masterRoads.length === 0) {
+        showToast("No master roads available to download!", true);
+        return;
+      }
+      const rows = [];
+      let sNo = 1;
+      const sorted = getSortedRoads(masterRoads);
+      sorted.forEach(road => {
+        const taName = road.nameTa || findTamilRoadName(road.name) || "";
+        const juris = (road.jurisdiction && road.jurisdiction.length > 0)
+          ? road.jurisdiction
+          : [{ sub: (road.subs && road.subs[0]) || "Trichy", sec: "Section", ac: "", pc: "Tiruchirappalli", start: road.start || 0, end: road.end || 0, len: road.len || 0 }];
+
+        juris.forEach(j => {
+          rows.push({
+            "S.No": sNo++,
+            "Road ID": road.id,
+            "Category": road.cat || "ODR",
+            "Sub Division": j.sub || "",
+            "Section": j.sec || "",
+            "Assembly Constituency": j.ac || "",
+            "Parliamentary Constituency": j.pc || "Tiruchirappalli",
+            "Name of the Road (English)": road.name || "",
+            "Name of the Road (Tamil)": taName,
+            "Start (Km)": Number(toFixedNum(j.start, 3)),
+            "End (Km)": Number(toFixedNum(j.end, 3)),
+            "Length (Km)": Number(toFixedNum(j.len, 3))
+          });
+        });
+      });
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = [
+        { wch: 7 }, { wch: 10 }, { wch: 10 }, { wch: 16 }, { wch: 18 },
+        { wch: 22 }, { wch: 22 }, { wch: 48 }, { wch: 48 },
+        { wch: 12 }, { wch: 12 }, { wch: 13 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Master_Roads_Data");
+      XLSX.writeFile(wb, "Trichy_Highways_Master_Roads_Data.xlsx");
+      showToast(`Master Roads Excel downloaded (${rows.length} stretches)!`);
+    }
+
+    function syncUpdatedMasterToGovRoadDB(updatedList) {
+      if (!roadDB) return;
+      updatedList.forEach(mRoad => {
+        const normEn = String(mRoad.name || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+        for (const cat of ['SH', 'MDR', 'ODR', 'SCR']) {
+          const hit = (roadDB[cat] || []).find(r =>
+            String(r.en || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "") === normEn
+          );
+          if (hit) {
+            if (mRoad.name) hit.en = mRoad.name;
+            if (mRoad.nameTa) hit.ta = mRoad.nameTa;
+            if (typeof mRoad.len === "number" && !isNaN(mRoad.len)) hit.kmTot = mRoad.len;
+            if (mRoad.jurisdiction && mRoad.jurisdiction.length === hit.splits.length) {
+              mRoad.jurisdiction.forEach((j, idx) => {
+                hit.splits[idx].kmFrom = String(toFixedNum(j.start, 3));
+                hit.splits[idx].kmTo = String(toFixedNum(j.end, 3));
+                hit.splits[idx].kmTot = Number(toFixedNum(j.len, 3));
+              });
+            }
+            break;
+          }
+        }
+      });
+      localStorage.setItem("trichy_road_db_v2", JSON.stringify(roadDB));
+    }
+
     async function handleExcelUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1660,43 +1841,120 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         const data = new Uint8Array(e.target.result);
         const workbook = XLSX.read(data, { type: 'array' });
         const sheet = workbook.Sheets[workbook.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+
+        if (!rows || rows.length < 2) {
+          showToast("Excel file empty-aaga ulladhu!", true);
+          return;
+        }
+
+        // Detect whether file is the Portal Master Data template (header-based) or legacy 15-col Excel
+        const headerRow = rows[0].map(h => String(h || "").trim().toLowerCase());
+        const isMasterTemplate = headerRow.includes("name of the road (english)") || headerRow.includes("name of the road (tamil)");
 
         let roadMap = {};
-        for (let i = 0; i < rows.length; i++) {
-          let r = rows[i];
-          if (!r || !r[4] || !r[11]) continue;
-          let sub = String(r[4]).trim();
-          let sec = String(r[5] || sub).trim();
-          let ac = String(r[7] || '').trim();
-          let pc = String(r[8] || '').trim();
-          let cat = String(r[9] || 'ODR').trim().toUpperCase();
-          let name = String(r[11]).trim();
 
-          if (sub.toLowerCase() === "sub division" || sub.toLowerCase() === "subdivision" || name.toLowerCase().includes("name of the road")) continue;
+        if (isMasterTemplate) {
+          const colIdx = name => headerRow.indexOf(name.toLowerCase());
+          const iId = colIdx("road id");
+          const iCat = colIdx("category");
+          const iSub = colIdx("sub division");
+          const iSec = colIdx("section");
+          const iAc = colIdx("assembly constituency");
+          const iPc = colIdx("parliamentary constituency");
+          const iEn = colIdx("name of the road (english)");
+          const iTa = colIdx("name of the road (tamil)");
+          const iStart = colIdx("start (km)");
+          const iEnd = colIdx("end (km)");
+          const iLen = colIdx("length (km)");
 
-          let start = parseFloat(r[12]) || 0;
-          let end = parseFloat(r[13]) || 0;
-          let len = parseFloat(r[14]) || (end - start);
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            if (!r) continue;
+            const nameEn = String(r[iEn] || "").trim();
+            const nameTa = iTa >= 0 ? String(r[iTa] || "").trim() : "";
+            if (!nameEn && !nameTa) continue;
 
-          if (!roadMap[name]) {
-            roadMap[name] = {
-              id: "rd_" + (Object.keys(roadMap).length + 1),
-              name: name, cat: cat, subs: [], start: start, end: end, jurisdiction: []
-            };
+            const key = nameEn || nameTa;
+            const sub = iSub >= 0 ? String(r[iSub] || "Trichy").trim() : "Trichy";
+            const sec = iSec >= 0 ? String(r[iSec] || sub).trim() : sub;
+            const ac = iAc >= 0 ? String(r[iAc] || "").trim() : "";
+            const pc = iPc >= 0 ? String(r[iPc] || "Tiruchirappalli").trim() : "Tiruchirappalli";
+            const cat = iCat >= 0 ? String(r[iCat] || "ODR").trim().toUpperCase() : "ODR";
+            const customId = iId >= 0 ? String(r[iId] || "").trim() : "";
+
+            const start = iStart >= 0 ? (parseFloat(r[iStart]) || 0) : 0;
+            const end = iEnd >= 0 ? (parseFloat(r[iEnd]) || 0) : 0;
+            let len = iLen >= 0 ? parseFloat(r[iLen]) : NaN;
+            if (isNaN(len) || len <= 0) len = Math.max(0, Math.round((end - start) * 1000) / 1000);
+
+            if (!roadMap[key]) {
+              roadMap[key] = {
+                id: customId || ("rd_" + (Object.keys(roadMap).length + 1)),
+                name: nameEn || nameTa,
+                nameTa: nameTa || findTamilRoadName(nameEn),
+                cat: cat,
+                subs: [],
+                start: start,
+                end: end,
+                len: 0,
+                jurisdiction: []
+              };
+            }
+            if (nameTa && !roadMap[key].nameTa) roadMap[key].nameTa = nameTa;
+            if (sub && !roadMap[key].subs.includes(sub)) roadMap[key].subs.push(sub);
+
+            roadMap[key].jurisdiction.push({ sub, sec, ac, pc, start, end, len });
+            roadMap[key].start = Math.min(roadMap[key].start, start);
+            roadMap[key].end = Math.max(roadMap[key].end, end);
+            roadMap[key].len = Math.round((roadMap[key].len + len) * 1000) / 1000;
           }
-          if (!roadMap[name].subs.includes(sub)) roadMap[name].subs.push(sub);
+        } else {
+          // Legacy 15-column Excel format
+          for (let i = 0; i < rows.length; i++) {
+            let r = rows[i];
+            if (!r || !r[4] || !r[11]) continue;
+            let sub = String(r[4]).trim();
+            let sec = String(r[5] || sub).trim();
+            let ac = String(r[7] || '').trim();
+            let pc = String(r[8] || '').trim();
+            let cat = String(r[9] || 'ODR').trim().toUpperCase();
+            let name = String(r[11]).trim();
 
-          roadMap[name].jurisdiction.push({ sub, sec, ac, pc, start, end, len });
-          roadMap[name].start = Math.min(roadMap[name].start, start);
-          roadMap[name].end = Math.max(roadMap[name].end, end);
-          roadMap[name].len = Math.round((roadMap[name].end - roadMap[name].start) * 1000) / 1000;
+            if (sub.toLowerCase() === "sub division" || sub.toLowerCase() === "subdivision" || name.toLowerCase().includes("name of the road")) continue;
+
+            let start = parseFloat(r[12]) || 0;
+            let end = parseFloat(r[13]) || 0;
+            let len = parseFloat(r[14]) || Math.round((end - start) * 1000) / 1000;
+
+            if (!roadMap[name]) {
+              roadMap[name] = {
+                id: "rd_" + (Object.keys(roadMap).length + 1),
+                name: name,
+                nameTa: findTamilRoadName(name),
+                cat: cat,
+                subs: [],
+                start: start,
+                end: end,
+                len: 0,
+                jurisdiction: []
+              };
+            }
+            if (!roadMap[name].subs.includes(sub)) roadMap[name].subs.push(sub);
+
+            roadMap[name].jurisdiction.push({ sub, sec, ac, pc, start, end, len });
+            roadMap[name].start = Math.min(roadMap[name].start, start);
+            roadMap[name].end = Math.max(roadMap[name].end, end);
+            roadMap[name].len = Math.round((roadMap[name].len + len) * 1000) / 1000;
+          }
         }
 
         const uploadedList = Object.values(roadMap);
         if (uploadedList.length > 0) {
           masterRoads = uploadedList;
+          enrichMasterRoadsTamilNames();
           localStorage.setItem("highways_master_roads", JSON.stringify(masterRoads));
+          syncUpdatedMasterToGovRoadDB(masterRoads);
 
           if (supabaseClient) {
             try {
@@ -1717,12 +1975,16 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
             }
           }
 
-          showToast(`Excel Upload Success! ${masterRoads.length} roads updated.`);
+          populateSrRoadsDatalist();
           onSubdivisionFilterChange();
           renderHubStats();
+          if (activeModule === "forms") renderGovFormsMain();
+          if (activeModule === "sr") renderSrProposalModule();
+          showToast(`Master Data Updated! ${masterRoads.length} roads loaded & synced.`);
         } else {
           showToast("Excel file-il roads data kandupidikka mudiyavillai!", true);
         }
+        event.target.value = "";
       };
       reader.readAsArrayBuffer(file);
     }
@@ -1962,14 +2224,40 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       let consolidated = [];
       stretchBlocks.forEach(blk => {
         if (consolidated.length === 0) {
-          consolidated.push({ start: blk.start, end: blk.end, isEligible: blk.isEligible, work: blk.activeDlpWork || blk.latestWork });
+          const w0 = blk.isEligible ? blk.latestWork : blk.activeDlpWork;
+          consolidated.push({
+            start: blk.start,
+            end: blk.end,
+            isEligible: blk.isEligible,
+            work: w0,
+            worksList: w0 ? [w0] : []
+          });
         } else {
           let last = consolidated[consolidated.length - 1];
-          let sameWork = (!last.work && !blk.work) || (last.work && blk.work && last.work.scheme === blk.work.scheme && last.work.year === blk.work.year);
-          if (last.isEligible === blk.isEligible && sameWork) {
+          if (last.isEligible && blk.isEligible) {
+            // Merge all continuous eligible blocks into one uninterrupted stretch (e.g. 0.200 - 0.600)
             last.end = blk.end;
+          } else if (!last.isEligible && !blk.isEligible) {
+            // Merge all continuous active DLP blocks into one uninterrupted DLP stretch (e.g. 14.000 - 25.200)
+            last.end = blk.end;
+            if (blk.activeDlpWork) {
+              const tag = `${blk.activeDlpWork.scheme} - ${blk.activeDlpWork.year}`;
+              if (!last.worksList.some(x => `${x.scheme} - ${x.year}` === tag)) {
+                last.worksList.push(blk.activeDlpWork);
+              }
+              if (blk.activeDlpWork.dlpExpiryYear > (last.work?.dlpExpiryYear || 0)) {
+                last.work = blk.activeDlpWork;
+              }
+            }
           } else {
-            consolidated.push({ start: blk.start, end: blk.end, isEligible: blk.isEligible, work: blk.activeDlpWork || blk.latestWork });
+            const wNext = blk.isEligible ? blk.latestWork : blk.activeDlpWork;
+            consolidated.push({
+              start: blk.start,
+              end: blk.end,
+              isEligible: blk.isEligible,
+              work: wNext,
+              worksList: wNext ? [wNext] : []
+            });
           }
         }
       });
@@ -2063,14 +2351,16 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
             let len = Math.round((c.end - c.start) * 1000) / 1000;
             let rangeLabel = `${formatFurlong(c.start)} - ${formatFurlong(c.end)}`;
 
+            let contRangeLabel = `${toFixedNum(c.start, 3)} - ${toFixedNum(c.end, 3)}`;
             if (c.isEligible) {
               totalEligibleKm += len;
-              eligibleStrings.push(`Km ${rangeLabel} (${toFixedNum(len, 1)} Km)`);
+              eligibleStrings.push(`Km ${contRangeLabel} (${toFixedNum(len, 3)} Km)`);
             } else {
               totalDlpKm += len;
-              let scName = (c.work && c.work.scheme) ? c.work.scheme : 'Scheme';
-              let scYr = (c.work && c.work.year) ? c.work.year : '';
-              dlpStrings.push(`Km ${rangeLabel} [${scName} - ${scYr}]`);
+              let tags = (c.worksList && c.worksList.length > 0)
+                ? c.worksList.map(w => `${w.scheme} - ${w.year}`).join(", ")
+                : `${(c.work && c.work.scheme) ? c.work.scheme : 'Scheme'} - ${(c.work && c.work.year) ? c.work.year : ''}`;
+              dlpStrings.push(`Km ${contRangeLabel} (${toFixedNum(len, 3)} Km) [${tags}]`);
             }
 
             const tr = document.createElement("tr");
@@ -2330,7 +2620,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       else if (selectedSub !== "ALL") scopeLabel = `${selectedSub} Subdivision Length Statement`;
 
       if (abstractScopeBadge) abstractScopeBadge.innerText = scopeLabel;
-      if (abstractReportTitle) abstractReportTitle.innerText = `${scopeLabel} | Category-Wise Abstracts (SH / MDR / ODR / SCR)`;
+      if (abstractReportTitle) abstractReportTitle.innerText = `${scopeLabel} | Category-Wise Abstracts (SH / MDR / ODR / SCR) — Click any Length to view Road List`;
 
       let sectionMap = {}, constituencyMap = {};
       let totals = { SH: 0, MDR: 0, ODR: 0, SCR: 0, TOTAL: 0 };
@@ -2365,16 +2655,25 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         }
       });
 
+      const makeClickableLen = (val, filterType, filterKey, catFilter, extraCls = "") => {
+        const numVal = Number(val) || 0;
+        const txt = toFixedNum(numVal, 3);
+        if (numVal <= 0.0001) return `<span class="text-slate-400">${txt}</span>`;
+        const safeKey = String(filterKey).replace(/'/g, "\'");
+        return `<button type="button" onclick="openAbstractBreakdown('${filterType}', '${safeKey}', '${catFilter}')" title="Click to view road list for ${txt} Km" class="underline decoration-dotted underline-offset-2 hover:decoration-solid text-blue-700 hover:text-indigo-900 font-bold cursor-pointer px-1.5 py-0.5 rounded hover:bg-blue-100/80 transition ${extraCls}">${txt}</button>`;
+      };
+
       kpiContainer.innerHTML = `
-        <div class="bg-slate-900 text-white p-3 rounded-xl shadow-xs"><div class="text-[10px] uppercase font-bold text-slate-400">Total Network</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.TOTAL, 3)} Km</div></div>
-        <div class="bg-blue-700 text-white p-3 rounded-xl shadow-xs"><div class="text-[10px] uppercase font-bold text-blue-200">SH</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.SH, 3)} Km</div></div>
-        <div class="bg-cyan-700 text-white p-3 rounded-xl shadow-xs"><div class="text-[10px] uppercase font-bold text-cyan-200">MDR</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.MDR, 3)} Km</div></div>
-        <div class="bg-amber-600 text-white p-3 rounded-xl shadow-xs"><div class="text-[10px] uppercase font-bold text-amber-100">ODR</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.ODR, 3)} Km</div></div>
-        <div class="bg-purple-700 text-white p-3 rounded-xl shadow-xs"><div class="text-[10px] uppercase font-bold text-purple-200">SCR</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.SCR, 3)} Km</div></div>
+        <div onclick="openAbstractBreakdown('ALL', 'ALL', 'ALL')" class="cursor-pointer bg-slate-900 text-white p-3 rounded-xl shadow-xs hover:scale-[1.02] transition"><div class="text-[10px] uppercase font-bold text-slate-400">Total Network (Click List)</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.TOTAL, 3)} Km</div></div>
+        <div onclick="openAbstractBreakdown('ALL', 'ALL', 'SH')" class="cursor-pointer bg-blue-700 text-white p-3 rounded-xl shadow-xs hover:scale-[1.02] transition"><div class="text-[10px] uppercase font-bold text-blue-200">SH (Click List)</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.SH, 3)} Km</div></div>
+        <div onclick="openAbstractBreakdown('ALL', 'ALL', 'MDR')" class="cursor-pointer bg-cyan-700 text-white p-3 rounded-xl shadow-xs hover:scale-[1.02] transition"><div class="text-[10px] uppercase font-bold text-cyan-200">MDR (Click List)</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.MDR, 3)} Km</div></div>
+        <div onclick="openAbstractBreakdown('ALL', 'ALL', 'ODR')" class="cursor-pointer bg-amber-600 text-white p-3 rounded-xl shadow-xs hover:scale-[1.02] transition"><div class="text-[10px] uppercase font-bold text-amber-100">ODR (Click List)</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.ODR, 3)} Km</div></div>
+        <div onclick="openAbstractBreakdown('ALL', 'ALL', 'SCR')" class="cursor-pointer bg-purple-700 text-white p-3 rounded-xl shadow-xs hover:scale-[1.02] transition"><div class="text-[10px] uppercase font-bold text-purple-200">SCR (Click List)</div><div class="text-lg font-black mt-0.5">${toFixedNum(totals.SCR, 3)} Km</div></div>
       `;
 
       const secList = Object.values(sectionMap).sort((a, b) => a.sub.localeCompare(b.sub) || a.sec.localeCompare(b.sec));
       secList.forEach((row, i) => {
+        const secKey = `${row.sub}__${row.sec}`;
         const tr = document.createElement("tr");
         tr.className = i % 2 === 0 ? "bg-white" : "bg-slate-50/70";
         tr.innerHTML = `
@@ -2382,11 +2681,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           <td class="p-2 border border-slate-300 font-semibold">Trichy</td>
           <td class="p-2 border border-slate-300 font-semibold">${row.sub}</td>
           <td class="p-2 border border-slate-300 font-semibold">${row.sec}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.SH, 3)}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.MDR, 3)}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.ODR, 3)}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.SCR, 3)}</td>
-          <td class="p-2 border border-slate-300 font-black text-blue-900 bg-blue-50/50">${toFixedNum(row.Total, 3)}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.SH, 'SECTION', secKey, 'SH')}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.MDR, 'SECTION', secKey, 'MDR')}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.ODR, 'SECTION', secKey, 'ODR')}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.SCR, 'SECTION', secKey, 'SCR')}</td>
+          <td class="p-2 border border-slate-300 font-black text-blue-900 bg-blue-50/50">${makeClickableLen(row.Total, 'SECTION', secKey, 'ALL', 'font-black text-blue-950')}</td>
         `;
         secTbody.appendChild(tr);
       });
@@ -2394,11 +2693,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       secTfoot.innerHTML = `
         <tr class="bg-slate-900 text-white font-black text-[11px] uppercase">
           <td colspan="4" class="p-2 border border-slate-800 text-right pr-4">Total Length:</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.SH, 3)}</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.MDR, 3)}</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.ODR, 3)}</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.SCR, 3)}</td>
-          <td class="p-2 border border-slate-800 bg-emerald-700 text-white">${toFixedNum(totals.TOTAL, 3)}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.SH, 'ALL', 'ALL', 'SH', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.MDR, 'ALL', 'ALL', 'MDR', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.ODR, 'ALL', 'ALL', 'ODR', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.SCR, 'ALL', 'ALL', 'SCR', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800 bg-emerald-700 text-white">${makeClickableLen(totals.TOTAL, 'ALL', 'ALL', 'ALL', '!text-white hover:!text-amber-300')}</td>
         </tr>`;
 
       const acList = Object.values(constituencyMap).sort((a, b) => b.Total - a.Total);
@@ -2408,11 +2707,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         tr.innerHTML = `
           <td class="p-2 border border-slate-300 font-bold">${i + 1}</td>
           <td class="p-2 border border-slate-300 font-bold text-left pl-4">${row.ac} Constituency</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.SH, 3)}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.MDR, 3)}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.ODR, 3)}</td>
-          <td class="p-2 border border-slate-300">${toFixedNum(row.SCR, 3)}</td>
-          <td class="p-2 border border-slate-300 font-black text-indigo-900 bg-indigo-50/50">${toFixedNum(row.Total, 3)}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.SH, 'CONSTITUENCY', row.ac, 'SH')}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.MDR, 'CONSTITUENCY', row.ac, 'MDR')}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.ODR, 'CONSTITUENCY', row.ac, 'ODR')}</td>
+          <td class="p-2 border border-slate-300">${makeClickableLen(row.SCR, 'CONSTITUENCY', row.ac, 'SCR')}</td>
+          <td class="p-2 border border-slate-300 font-black text-indigo-900 bg-indigo-50/50">${makeClickableLen(row.Total, 'CONSTITUENCY', row.ac, 'ALL', 'font-black text-indigo-950')}</td>
         `;
         acTbody.appendChild(tr);
       });
@@ -2420,12 +2719,148 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       acTfoot.innerHTML = `
         <tr class="bg-slate-900 text-white font-black text-[11px] uppercase">
           <td colspan="2" class="p-2 border border-slate-800 text-right pr-4">Total Length:</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.SH, 3)}</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.MDR, 3)}</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.ODR, 3)}</td>
-          <td class="p-2 border border-slate-800">${toFixedNum(totals.SCR, 3)}</td>
-          <td class="p-2 border border-slate-800 bg-emerald-700 text-white">${toFixedNum(totals.TOTAL, 3)}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.SH, 'ALL', 'ALL', 'SH', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.MDR, 'ALL', 'ALL', 'MDR', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.ODR, 'ALL', 'ALL', 'ODR', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800">${makeClickableLen(totals.SCR, 'ALL', 'ALL', 'SCR', '!text-white hover:!text-amber-300')}</td>
+          <td class="p-2 border border-slate-800 bg-emerald-700 text-white">${makeClickableLen(totals.TOTAL, 'ALL', 'ALL', 'ALL', '!text-white hover:!text-amber-300')}</td>
         </tr>`;
+    }
+
+    function openAbstractBreakdown(filterType, filterKey, catFilter) {
+      const selectedSub = document.getElementById("subdivisionSelect").value;
+      const selectedSec = document.getElementById("sectionSelect") ? document.getElementById("sectionSelect").value : "ALL";
+
+      const matchedEntries = [];
+      let grandKm = 0;
+
+      masterRoads.forEach(road => {
+        const cat = (road.cat || 'ODR').toUpperCase().trim();
+        if (catFilter !== 'ALL' && cat !== catFilter) return;
+
+        if (road.jurisdiction) {
+          road.jurisdiction.forEach(j => {
+            const sub = j.sub || 'Trichy';
+            const sec = j.sec || sub;
+            const ac = j.ac || 'Unspecified';
+            const len = parseFloat(j.len) || 0;
+
+            if (currentUser && currentUser.role === "subdivision" && sub !== currentUser.subdivision) return;
+            if (selectedSub !== "ALL" && sub !== selectedSub) return;
+            if (selectedSec !== "ALL" && sec !== selectedSec) return;
+
+            if (filterType === 'SECTION' && `${sub}__${sec}` !== filterKey) return;
+            if (filterType === 'CONSTITUENCY' && ac !== filterKey) return;
+
+            grandKm += len;
+            const taName = road.nameTa || findTamilRoadName(road.name) || road.name;
+            matchedEntries.push({
+              cat,
+              roadNameEn: road.name,
+              roadNameTa: taName,
+              sub,
+              sec,
+              ac,
+              start: parseFloat(j.start) || 0,
+              end: parseFloat(j.end) || 0,
+              len
+            });
+          });
+        }
+      });
+
+      matchedEntries.sort((a, b) => getCategoryRank(a.cat) - getCategoryRank(b.cat) || b.len - a.len);
+
+      let scopeDesc = "Division Master";
+      if (filterType === 'SECTION') {
+        const parts = filterKey.split("__");
+        scopeDesc = `${parts[0]} Subdivision — ${parts[1]} Section`;
+      } else if (filterType === 'CONSTITUENCY') {
+        scopeDesc = `${filterKey} Assembly Constituency`;
+      }
+      const catDesc = catFilter === 'ALL' ? 'All Categories (SH / MDR / ODR / SCR)' : `${catFilter} Roads`;
+
+      document.getElementById('modalTitle').textContent = `${scopeDesc} | ${catDesc} — Total: ${toFixedNum(grandKm, 3)} Km (${matchedEntries.length} Stretches)`;
+
+      let rowsHtml = '';
+      if (matchedEntries.length === 0) {
+        rowsHtml = `<tr><td colspan="8" class="ctr p-4 text-slate-500">No roads found for this selection.</td></tr>`;
+      } else {
+        matchedEntries.forEach((item, idx) => {
+          rowsHtml += `
+            <tr>
+              <td class="ctr font-bold">${idx + 1}</td>
+              <td class="ctr font-bold">${item.cat}</td>
+              <td><strong>${item.roadNameEn}</strong>${item.roadNameTa ? `<br><span class="text-[11px] text-slate-600">${item.roadNameTa}</span>` : ''}</td>
+              <td class="ctr">${item.sub}</td>
+              <td class="ctr">${item.sec}</td>
+              <td class="ctr">${item.ac}</td>
+              <td class="ctr whitespace-nowrap font-semibold">Km ${toFixedNum(item.start, 3)} – ${toFixedNum(item.end, 3)}</td>
+              <td class="num font-black text-blue-900">${toFixedNum(item.len, 3)}</td>
+            </tr>`;
+        });
+      }
+
+      window._lastAbstractBreakdown = { scopeDesc, catDesc, grandKm, matchedEntries };
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3 bg-blue-50 p-2.5 rounded-xl border border-blue-200 text-xs">
+          <div>
+            <strong>Jurisdiction:</strong> ${scopeDesc} &nbsp;|&nbsp;
+            <strong>Category:</strong> ${catDesc} &nbsp;|&nbsp;
+            <strong>Total Length:</strong> <span class="text-blue-900 font-black">${toFixedNum(grandKm, 3)} Km</span>
+          </div>
+          <button onclick="exportAbstractBreakdownExcel()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow transition">
+            📥 Export This List (Excel)
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Class</th>
+                <th>Name of the Road (English / Tamil)</th>
+                <th>Sub Division</th>
+                <th>Section</th>
+                <th>Constituency</th>
+                <th>Chainage Limit</th>
+                <th>Length (Km)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr class="grand-total">
+                <td colspan="7" class="ctr">மொத்தம் / TOTAL (${matchedEntries.length} Stretches)</td>
+                <td class="num">${toFixedNum(grandKm, 3)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+
+      document.getElementById('splitModal').classList.add('open');
+    }
+
+    function exportAbstractBreakdownExcel() {
+      const info = window._lastAbstractBreakdown;
+      if (!info || !info.matchedEntries) return;
+      const rows = info.matchedEntries.map((item, i) => ({
+        "S.No": i + 1,
+        "Class": item.cat,
+        "Name of Road (English)": item.roadNameEn,
+        "Name of Road (Tamil)": item.roadNameTa,
+        "Sub Division": item.sub,
+        "Section": item.sec,
+        "Constituency": item.ac,
+        "From Km": Number(toFixedNum(item.start, 3)),
+        "To Km": Number(toFixedNum(item.end, 3)),
+        "Length (Km)": Number(toFixedNum(item.len, 3))
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Road_Breakdown");
+      const safeTitle = info.scopeDesc.replace(/[^a-zA-Z0-9_-]+/g, "_");
+      XLSX.writeFile(wb, `${safeTitle}_Breakdown.xlsx`);
     }
 
     function exportAllEligibleToExcel() {
@@ -2522,6 +2957,39 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       return html;
     }
 
+    function triggerSingleRoadBooklet(mode) {
+      const roadSelect = document.getElementById("roadSelect");
+      if (!roadSelect || !roadSelect.value) {
+        showToast("Please select a road first!", true);
+        return;
+      }
+      const roadObj = masterRoads.find(r => String(r.id) === String(roadSelect.value));
+      if (!roadObj) return;
+
+      const printArea = document.getElementById("bookletPrintArea");
+      printArea.innerHTML = buildBookletHtml([roadObj]);
+      printArea.classList.remove("hidden");
+
+      const safeName = (roadObj.name || "Road_Chart").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      if (mode === "print") {
+        window.print();
+        setTimeout(() => printArea.classList.add("hidden"), 1000);
+      } else {
+        html2pdf().from(printArea).set({
+          margin: [8, 6, 8, 6],
+          filename: `${safeName}_Road_Chart.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 1.5, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).save().then(() => {
+          printArea.classList.add("hidden");
+          showToast("Selected Road PDF downloaded!");
+        }).catch(() => {
+          printArea.classList.add("hidden");
+        });
+      }
+    }
+
     function triggerBookletPrint(mode) {
       const list = getFilteredRoadsList();
       if (list.length === 0) return;
@@ -2572,9 +3040,53 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       }
     }
 
+    function getActiveGovSubTa() {
+      if (currentUser && currentUser.role === "subdivision") {
+        return EN_TO_TA_SUB[currentUser.subdivision] || currentUser.subdivision;
+      }
+      return null;
+    }
+
+    function getScopedGovRoads(cat) {
+      const subTa = getActiveGovSubTa();
+      const all = roadDB[cat] || [];
+      if (!subTa) return all;
+      const out = [];
+      all.forEach((r, origIdx) => {
+        const matchingSplits = r.splits.filter(s => s.sub === subTa);
+        if (matchingSplits.length > 0) {
+          const sumLen = Math.round(matchingSplits.reduce((a, s) => a + (Number(s.kmTot) || 0), 0) * 10000) / 10000;
+          out.push({
+            ...r,
+            _origIdx: origIdx,
+            kmFrom: matchingSplits[0].kmFrom,
+            kmTo: matchingSplits[matchingSplits.length - 1].kmTo,
+            kmTot: sumLen,
+            splits: matchingSplits
+          });
+        }
+      });
+      return out;
+    }
+
+    function getScopedSubSections() {
+      const subTa = getActiveGovSubTa();
+      if (!subTa) return SUB_SECTIONS;
+      return SUB_SECTIONS.filter(sg => sg.sub === subTa);
+    }
+
+    function toggleGovSplitRows() {
+      showSplitRows = !showSplitRows;
+      const btn = document.getElementById("toggleSplitsBtn");
+      if (btn) {
+        btn.textContent = showSplitRows ? "👁️ Hide Sub-Splits (பகுதிகள்)" : "👁️ Show Sub-Splits (பகுதிகள்)";
+      }
+      renderGovFormsMain();
+    }
+
     function sumCategory(cat) {
       const m = emptyMetrics();
-      for (const r of (roadDB[cat] || [])) {
+      for (const r of getScopedGovRoads(cat)) {
         for (const s of r.splits) addMetrics(m, s);
       }
       return m;
@@ -2582,7 +3094,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
 
     function sumByFilter(cat, pred) {
       const m = emptyMetrics();
-      for (const r of (roadDB[cat] || [])) {
+      for (const r of getScopedGovRoads(cat)) {
         for (const s of r.splits) {
           if (pred(s)) addMetrics(m, s);
         }
@@ -2604,9 +3116,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     }
 
     function renderFormHeaderBlock(formNo, subtitle) {
+      const subTa = getActiveGovSubTa();
+      const leftLabel = subTa ? `உட்கோட்டம்: ${subTa} | கோட்டம்: திருச்சி (நெ) க(ம)ப` : `கோட்டம்: திருச்சி (நெ) க(ம)ப`;
       return `
         <div class="flex justify-between items-end border-b-2 border-red-800 pb-2 mb-3">
-          <div class="font-bold text-xs">கோட்டம்: திருச்சி (நெ) க(ம)ப</div>
+          <div class="font-bold text-xs">${leftLabel}</div>
           <div class="text-center flex-1">
             <h2 class="text-base font-black text-red-900 m-0">${formNo}</h2>
             <p class="text-xs font-bold m-0">${subtitle}</p>
@@ -2699,7 +3213,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
 
       cats.forEach((cat, cIdx) => {
         const catGrand = emptyMetrics();
-        SUB_SECTIONS.forEach((sg, sIdx) => {
+        getScopedSubSections().forEach((sg, sIdx) => {
           const subTot = emptyMetrics();
           sg.secs.forEach((sec, secIdx) => {
             const m = sumByFilter(cat, s => s.sub === sg.sub && s.sec === sec);
@@ -2778,7 +3292,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     function renderForm4(cat) {
       const hasShu = (cat === 'SH' || cat === 'MDR');
       const isAdmin = (currentUser && currentUser.role === 'admin');
-      const roads = roadDB[cat] || [];
+      const roads = getScopedGovRoads(cat);
       const catGrand = emptyMetrics();
       let rows = '';
 
@@ -2916,8 +3430,8 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
     }
 
     function renderForm7() {
-      const subs = SUB_SECTIONS.map(x => x.sub);
-      const grandCols = new Array(25).fill(0);
+      const subs = getScopedSubSections().map(x => x.sub);
+      const grandCols = new Array((subs.length + 1) * 4 + 1).fill(0);
       let rows = '';
       CONSTITUENCIES.forEach(c => {
         let rowCells = '', rSH = 0, rMDR = 0, rODR = 0, rSCR = 0, colIdx = 0;
@@ -2931,11 +3445,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           rowCells += `<td class="num">${f3(sh)}</td><td class="num">${f3(mdr)}</td><td class="num">${f3(odr)}</td><td class="num">${f3(scr)}</td>`;
         });
         const rAll = rSH + rMDR + rODR + rSCR;
-        grandCols[20] += rSH; grandCols[21] += rMDR; grandCols[22] += rODR; grandCols[23] += rSCR; grandCols[24] += rAll;
+        const baseTotIdx = subs.length * 4; grandCols[baseTotIdx] += rSH; grandCols[baseTotIdx+1] += rMDR; grandCols[baseTotIdx+2] += rODR; grandCols[baseTotIdx+3] += rSCR; grandCols[baseTotIdx+4] += rAll;
         rows += `<tr><td class="ctr">${c.sno}</td><td><strong>${c.name}</strong></td>${rowCells}<td class="num"><strong>${f3(rSH)}</strong></td><td class="num"><strong>${f3(rMDR)}</strong></td><td class="num"><strong>${f3(rODR)}</strong></td><td class="num"><strong>${f3(rSCR)}</strong></td><td class="num" style="background:#fff4cc;"><strong>${f3(rAll)}</strong></td></tr>`;
       });
       const subHdrs = subs.map(s => `<th colspan="4">உட்கோட்டம்: ${s}</th>`).join('');
-      const catSubHdrs = new Array(6).fill('<th>SH</th><th>MDR</th><th>ODR</th><th>SCR</th>').join('');
+      const catSubHdrs = new Array(subs.length + 1).fill('<th>SH</th><th>MDR</th><th>ODR</th><th>SCR</th>').join('');
       const grandCells = grandCols.map(v => `<td class="num">${f3(v)}</td>`).join('');
       return renderFormHeaderBlock("படிவம் - 7", "சுருக்கம் — சட்டமன்ற தொகுதி மற்றும் உட்கோட்டங்களின் வாரியாக சாலைகளின் சுருக்கம்") + `
       <table class="gov-table">
@@ -2958,7 +3472,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       const allTot = emptyMetrics();
       cats.forEach((cat, cIdx) => {
         const catTot = emptyMetrics();
-        SUB_SECTIONS.forEach((sg, sIdx) => {
+        getScopedSubSections().forEach((sg, sIdx) => {
           const subTot = emptyMetrics();
           sg.secs.forEach((sec, secIdx) => {
             const m = sumByFilter(cat, s => s.sub === sg.sub && s.sec === sec);
@@ -3033,7 +3547,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       };
       makePie('chartCat', cats.map(c => `${c} (${f3(sumCategory(c).kmTot)} Km)`), cats.map(c => sumCategory(c).kmTot), 'pie');
       const subLabels = [], subVals = [];
-      SUB_SECTIONS.forEach(sg => {
+      getScopedSubSections().forEach(sg => {
         let tot = 0; cats.forEach(c => { tot += sumByFilter(c, s => s.sub === sg.sub).kmTot; });
         subLabels.push(`${sg.sub} (${f3(tot)} Km)`); subVals.push(Math.round(tot*1000)/1000);
       });
@@ -3365,10 +3879,14 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
 
     function onSrRoadSelectAutoFill() {
       const val = document.getElementById("srRoadNameEn").value.trim();
-      const found = masterRoads.find(r => r.name.toLowerCase() === val.toLowerCase());
+      const normVal = val.toLowerCase().replace(/\s+/g, " ");
+      const found = masterRoads.find(r => r.name.toLowerCase().replace(/\s+/g, " ") === normVal);
+      const taName = (found && found.nameTa) ? found.nameTa : findTamilRoadName(val);
+      if (taName) {
+        document.getElementById("srRoadNameTa").value = taName;
+      }
       if (found) {
         document.getElementById("srClass").value = found.cat === "SCR" ? "ODR - SCR" : found.cat;
-        if (found.nameTa) document.getElementById("srRoadNameTa").value = found.nameTa;
         if (currentUser && currentUser.role === "subdivision") {
           document.getElementById("srSubDiv").value = currentUser.subdivision;
         } else if (found.subs && found.subs[0]) {
@@ -3593,24 +4111,33 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       const formHeading = document.getElementById("srFormHeading");
       const reportSubTitle = document.getElementById("srReportSubTitle");
 
-      // Both Admin and Subdivision users can add/upload proposals; ONLY Admin can edit/delete existing works
+      const canEditDelete = isAdmin || srSubUserEditDeleteEnabled;
+      const hdrSubEditBtn = document.getElementById("srHeaderToggleSubEditBtn");
+
       if (entryBox) entryBox.classList.remove("hidden");
       if (uploadLabel) uploadLabel.classList.remove("hidden");
+      if (actHdr) {
+        if (canEditDelete) actHdr.classList.remove("hidden");
+        else actHdr.classList.add("hidden");
+      }
 
       if (isAdmin) {
-        if (roleLabel) roleLabel.textContent = "Super Admin (Full View, Edit & Delete)";
+        if (roleLabel) roleLabel.textContent = "Super Admin (All Subdivisions View, Edit & Delete)";
         if (formHeading) formHeading.textContent = "Add / Edit Special Repairs Proposal Work (Super Admin)";
-        if (actHdr) actHdr.classList.remove("hidden");
         if (clearAllBtn) clearAllBtn.classList.remove("hidden");
+        if (hdrSubEditBtn) hdrSubEditBtn.classList.remove("hidden");
         if (subSelect) subSelect.disabled = false;
         if (filterSubSelect) filterSubSelect.disabled = false;
         if (reportSubTitle) reportSubTitle.textContent = "Special Repairs & Periodical Renewal (SR / PR) Proposal Statement & Abstract — Division Master";
       } else {
-        if (roleLabel) roleLabel.textContent = `${userSub} Subdivision (Add & Upload Own Proposals Only)`;
+        if (roleLabel) {
+          roleLabel.textContent = srSubUserEditDeleteEnabled
+            ? `${userSub} Subdivision (Add, Upload, Edit & Delete Own Proposals)`
+            : `${userSub} Subdivision (Add & Upload Own Proposals — Edit/Delete Locked by Admin)`;
+        }
         if (formHeading) formHeading.textContent = `Submit Special Repairs Proposal Work (${userSub} Subdivision)`;
-        // Only Admin has Edit/Delete permission on submitted works
-        if (actHdr) actHdr.classList.add("hidden");
         if (clearAllBtn) clearAllBtn.classList.add("hidden");
+        if (hdrSubEditBtn) hdrSubEditBtn.classList.add("hidden");
         if (subSelect) {
           subSelect.value = userSub;
           subSelect.disabled = true;
@@ -3626,7 +4153,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       const filterClass = document.getElementById("srFilterClass").value;
       const searchQ = document.getElementById("srSearchInput").value.trim().toLowerCase();
 
-      // Strictly scope proposals: Subdivision users see ONLY their own subdivision's works!
+      // Strictly scope proposals: Subdivision users see ONLY their own subdivision's works & abstract!
       const visibleBase = isSubUser
         ? srProposals.map((item, idx) => ({ ...item, _idx: idx })).filter(it => it.subDivision.toLowerCase() === userSub.toLowerCase())
         : srProposals.map((item, idx) => ({ ...item, _idx: idx }));
@@ -3641,10 +4168,10 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
         return true;
       });
 
-      // 1. Render Subdivision Abstract Table (`Abs`)
+      // 1. Render Subdivision Abstract Table (`Abs`) — Only Trichy Division Subdivisions (Musiri & Thuraiyur removed)
       const subOrder = isSubUser
         ? [userSub]
-        : ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai", "Musiri", "Thuraiyur"];
+        : (filterSub !== "ALL" ? [filterSub] : ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai"]);
 
       const absBody = document.getElementById("srAbsRows");
       const absFoot = document.getElementById("srAbsFoot");
@@ -3735,8 +4262,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       dataBody.innerHTML = ""; dataFoot.innerHTML = "";
 
       if (filtered.length === 0) {
-        const colSpan = isAdmin ? 12 : 11;
-        dataBody.innerHTML = `<tr><td colspan="${colSpan}" class="border border-slate-400 p-4 text-center text-slate-500 font-semibold">No Special Repairs proposals added yet. Use the form above or Upload Proposal Excel.</td></tr>`;
+        dataBody.innerHTML = `<tr><td colspan="12" class="border border-slate-400 p-4 text-center text-slate-500 font-semibold">No Special Repairs proposals added yet. Use the form above or Upload Proposal Excel.</td></tr>`;
       }
 
       let sumLen = 0, sumEst = 0, sumCont = 0;
@@ -3767,7 +4293,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           <td class="border border-slate-400 p-1.5 text-right font-bold text-emerald-800">${c.toFixed(2)}</td>
           <td class="border border-slate-400 p-1.5 text-center text-[10px]">${it.prevRenewal || '-'}</td>
           <td class="border border-slate-400 p-1.5 text-center no-print">${eligBadgeHtml}</td>
-          ${isAdmin ? `
+          ${canEditDelete ? `
             <td class="border border-slate-400 p-1.5 text-center whitespace-nowrap no-print space-x-1">
               <button onclick="editSrProposal(${it._idx})" class="bg-amber-500 hover:bg-amber-600 text-white px-2 py-0.5 rounded text-[10px] font-bold">Edit</button>
               <button onclick="deleteSrProposal(${it._idx})" class="bg-rose-600 hover:bg-rose-700 text-white px-2 py-0.5 rounded text-[10px] font-bold">Del</button>
@@ -3784,7 +4310,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
           <td class="border border-slate-600 p-2 text-right text-emerald-300">₹${sumCont.toFixed(2)} L</td>
           <td class="border border-slate-600 p-2"></td>
           <td class="border border-slate-600 p-2 no-print"></td>
-          ${isAdmin ? `<td class="border border-slate-600 p-2 no-print"></td>` : ''}
+          ${canEditDelete ? `<td class="border border-slate-600 p-2 no-print"></td>` : ''}
         </tr>`;
 
       const badges = document.getElementById("srSummaryBadges");
@@ -3815,10 +4341,16 @@ input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rg
       const isAdmin = (currentUser.role === "admin");
       const editIdx = document.getElementById("srEditIndex").value;
 
-      // Only Admin can update an existing submitted work
       if (editIdx !== "" && !isAdmin) {
-        showToast("Only Super Admin has permission to edit submitted proposal works.", true);
-        return;
+        if (!srSubUserEditDeleteEnabled) {
+          showToast("Edit permission is currently disabled by Super Admin.", true);
+          return;
+        }
+        const target = srProposals[parseInt(editIdx)];
+        if (!target || target.subDivision.toLowerCase() !== currentUser.subdivision.toLowerCase()) {
+          showToast("You can only edit your own subdivision's proposal works.", true);
+          return;
+        }
       }
 
       const subDivision = isAdmin ? document.getElementById("srSubDiv").value : currentUser.subdivision;
@@ -3856,12 +4388,12 @@ Do you still want to add this work to the proposal list?`)) {
       const record = {
         id: editIdx !== "" ? srProposals[parseInt(editIdx)].id : `sr_${Date.now()}_${Math.floor(Math.random()*1000)}`,
         slNo: editIdx !== "" ? srProposals[parseInt(editIdx)].slNo : srProposals.length + 1,
-        subDivision, constituency, classification, roadNameEn, roadChainage,
+        subDivision, constituency, classification, roadNameEn, roadNameTa, roadChainage,
         bridgeChainage: "", workTypeEn, nameOfWorkEn, workTypeTa, nameOfWorkTa,
         length, estimateAmount, contractValue, prevRenewal
       };
 
-      if (editIdx !== "" && isAdmin) {
+      if (editIdx !== "") {
         srProposals[parseInt(editIdx)] = record;
         cancelSrEdit();
         showToast("SR Proposal updated!");
@@ -3877,19 +4409,26 @@ Do you still want to add this work to the proposal list?`)) {
     }
 
     function editSrProposal(idx) {
-      if (!currentUser || currentUser.role !== "admin") {
-        showToast("Only Super Admin can edit proposal works.", true);
-        return;
-      }
+      if (!currentUser) return;
       const it = srProposals[idx];
       if (!it) return;
+      if (currentUser.role !== "admin") {
+        if (!srSubUserEditDeleteEnabled) {
+          showToast("Edit permission is currently disabled by Super Admin.", true);
+          return;
+        }
+        if (it.subDivision.toLowerCase() !== currentUser.subdivision.toLowerCase()) {
+          showToast("You can only edit your own subdivision's proposal works.", true);
+          return;
+        }
+      }
       document.getElementById("srEditIndex").value = idx;
       document.getElementById("srSubDiv").value = it.subDivision;
       document.getElementById("srConstituency").value = it.constituency;
       document.getElementById("srClass").value = it.classification;
       document.getElementById("srWorkType").value = it.workTypeEn || "Special Repairs at";
       document.getElementById("srRoadNameEn").value = it.roadNameEn;
-      document.getElementById("srRoadNameTa").value = it.roadNameEn;
+      document.getElementById("srRoadNameTa").value = it.roadNameTa || findTamilRoadName(it.roadNameEn) || it.roadNameEn;
       document.getElementById("srChainage").value = (it.roadChainage || "").replace(/,$/, "");
       document.getElementById("srLength").value = it.length;
       document.getElementById("srEstimate").value = it.estimateAmount;
@@ -3918,9 +4457,18 @@ Do you still want to add this work to the proposal list?`)) {
     }
 
     async function deleteSrProposal(idx) {
-      if (!currentUser || currentUser.role !== "admin") {
-        showToast("Only Super Admin can delete proposal works.", true);
-        return;
+      if (!currentUser) return;
+      const it = srProposals[idx];
+      if (!it) return;
+      if (currentUser.role !== "admin") {
+        if (!srSubUserEditDeleteEnabled) {
+          showToast("Delete permission is currently disabled by Super Admin.", true);
+          return;
+        }
+        if (it.subDivision.toLowerCase() !== currentUser.subdivision.toLowerCase()) {
+          showToast("You can only delete your own subdivision's proposal works.", true);
+          return;
+        }
       }
       if (!confirm("Delete this Special Repairs proposal entry?")) return;
       srProposals.splice(idx, 1);
@@ -3958,6 +4506,8 @@ Do you still want to add this work to the proposal list?`)) {
             const r = rows[i];
             if (!r || !r[1] || String(r[1]).toLowerCase().startsWith("subtotal") || String(r[1]).toLowerCase() === "total") continue;
             const rowSub = String(r[1] || "").trim();
+            // Exclude Musiri & Thuraiyur subdivisions (not part of Trichy C&M Division)
+            if (rowSub.toLowerCase() === "musiri" || rowSub.toLowerCase() === "thuraiyur") continue;
             // Subdivision users can only import rows for their own subdivision
             if (isSubUser && rowSub.toLowerCase() !== userSub.toLowerCase()) continue;
 
