@@ -387,6 +387,24 @@ input:not([type=file]):focus,select:focus,textarea:focus{
 @media print{.bg-blue-700,.bg-slate-800,.bg-slate-900,.bg-emerald-600,.bg-amber-600{background:revert!important}}
 </style>
 
+  <!-- Leaflet.js Interactive GIS Map + PDF.js Auto-Renderer -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin=""></script>
+  <style>
+    #divisionGisMap { height: 560px; width: 100%; border-radius: 16px; z-index: 1; border: 2px solid #1e3a8a; }
+    .gis-pin-handle {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #fbbf24; border: 3px solid #0f172a;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 900; color: #0f172a; cursor: move;
+    }
+    .gis-km-pin {
+      padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 900;
+      white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,0.45); border: 2px solid #fff;
+    }
+  </style>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800">
 
@@ -710,6 +728,24 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             <span>→</span>
           </div>
         </div>
+
+        <!-- BOX 7: GIS DIVISION MAP, GOOGLE MAP ALIGNMENT & STRETCH DETECTOR -->
+        <div id="gisMapCard" onclick="switchModule('map')" class="group cursor-pointer rounded-2xl p-5 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="hub-card-icon w-12 h-12 rounded-xl flex items-center justify-center font-black text-lg">MAP</div>
+              <span class="hub-card-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full">Google Satellite + PDF/Img</span>
+            </div>
+            <h3 class="text-base font-black transition">GIS Division Map &amp; Stretch Alignment</h3>
+            <p class="text-xs mt-1.5 leading-relaxed">
+              Division Map (PDF / Image) Upload &amp; Auto-Detect, Google Map உடன் Corner Pins Alignment, சாலை Start/End Stretch &amp; DLP Live View.
+            </p>
+          </div>
+          <div class="hub-card-footer mt-4 pt-3 flex items-center justify-between text-xs font-bold">
+            <span>Open Interactive Division Map</span>
+            <span>→</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -721,6 +757,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       <button id="navBtn_eligible" onclick="switchModule('eligible')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Eligible Stretches & DLP</button>
       <button id="navBtn_abstract" onclick="switchModule('abstract')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Road Length Abstracts</button>
       <button id="navBtn_sr" onclick="openSrProposalModule()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Special Repairs (SR) Proposal</button>
+      <button id="navBtn_map" onclick="switchModule('map')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">🗺️ GIS Division Map</button>
       <button id="navBtn_users" onclick="switchModule('users')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Users &amp; Password Control</button>
     </div>
 
@@ -1290,7 +1327,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
   <!-- =================================================================== -->
     <!-- 10. MODULE: USER MANAGEMENT, POWERS & PASSWORD CHANGE / RESET       -->
     <!-- =================================================================== -->
-    <div id="sectionUsersContainer" class="hidden space-y-4">
+    <div id="sectionUsersContainer" class="hidden max-w-7xl mx-auto px-4 pb-6 space-y-4">
       <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-4 rounded-xl border border-amber-400/40 shadow flex flex-wrap justify-between items-center gap-3">
         <div>
           <div class="flex items-center gap-2">
@@ -1434,6 +1471,153 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             </thead>
             <tbody id="usersDirectoryRows"></tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+  <!-- =================================================================== -->
+    <!-- 11. MODULE: GIS DIVISION MAP, GOOGLE MAP ALIGNMENT & STRETCH VIEWER -->
+    <!-- =================================================================== -->
+    <div id="sectionMapContainer" class="hidden max-w-7xl mx-auto px-4 pb-6 space-y-4">
+      <!-- Uniform Double-Colour Top Header -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-4 rounded-xl border border-amber-400/40 shadow flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">GIS Map &amp; Alignment</span>
+            <h2 class="text-base font-black">Trichy (H) C&amp;M Division Map — Google Map Sync &amp; Road Stretch Viewer</h2>
+          </div>
+          <p class="text-xs text-sky-200 mt-0.5">
+            Upload your Division Map (PDF / Image) → Auto-Detect &amp; Align with Google Map → View Road Start/End Stretches &amp; DLP Status
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow cursor-pointer transition flex items-center gap-1.5">
+            📂 Upload Division Map (PDF / Image)
+            <input type="file" id="gisMapFileInput" accept="image/*,.pdf" class="hidden" onchange="handleGisMapFileUpload(event)">
+          </label>
+          <button onclick="saveGisAlignmentSettings()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs font-black shadow transition">
+            💾 Save Map Alignment
+          </button>
+          <button onclick="resetGisOverlayBounds()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 px-3 py-2 rounded-xl text-xs font-bold transition">
+            ↺ Reset Trichy Bounds
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Controls & Road Stretch Selector Bar -->
+      <div class="bg-white p-4 rounded-xl shadow-sm border-2 border-blue-900/20 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">1. Base Google Map Layer</label>
+            <select id="gisBaseLayerSelect" class="w-full border border-slate-300 p-2 rounded-lg bg-slate-50 font-bold" onchange="switchGisBaseLayer()">
+              <option value="hybrid">Google Hybrid (Satellite + Road Names)</option>
+              <option value="streets">Google Streets (Clean Road Map)</option>
+              <option value="satellite">Google Pure Satellite View</option>
+              <option value="terrain">Google Terrain &amp; Contours</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">2. Subdivision Filter</label>
+            <select id="gisSubFilter" class="w-full border border-slate-300 p-2 rounded-lg bg-slate-50 font-bold" onchange="onGisSubFilterChange()">
+              <option value="ALL">All 5 Subdivisions (Division Master)</option>
+              <option value="Trichy">Trichy Subdivision</option>
+              <option value="Srirangam">Srirangam Subdivision</option>
+              <option value="Thiruverumbur">Thiruverumbur Subdivision</option>
+              <option value="Lalgudi">Lalgudi Subdivision</option>
+              <option value="Manapparai">Manapparai Subdivision</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">3. Select Road to View Start / End Stretch &amp; DLP on Map</label>
+            <select id="gisRoadSelect" class="w-full border border-slate-300 p-2 rounded-lg bg-slate-50 font-bold text-blue-950" onchange="onGisRoadSelected()"></select>
+          </div>
+        </div>
+
+        <!-- Overlay Opacity, Rotation/Stretch Fine-Tune & Auto-Fetch Status -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2 border-t border-slate-200 items-center text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-700 whitespace-nowrap">Map Opacity:</span>
+            <input type="range" id="gisOpacitySlider" min="0" max="100" value="65" class="w-full accent-blue-700" oninput="updateGisOverlayOpacity(this.value)">
+            <span id="gisOpacityVal" class="font-black text-blue-900 w-9">65%</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex items-center gap-1.5 cursor-pointer bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-slate-800">
+              <input type="checkbox" id="gisLockPinsChk" onchange="toggleGisCornerPins()" class="accent-blue-700">
+              <span>Lock Corner Pins</span>
+            </label>
+            <button onclick="toggleGisTraceMode()" id="gisTraceBtn" class="bg-indigo-700 hover:bg-indigo-800 text-white px-3 py-1.5 rounded-lg font-bold shadow-xs transition">
+              ✏️ Trace Road Alignment
+            </button>
+          </div>
+
+          <div class="md:col-span-2 flex flex-wrap items-center justify-end gap-2">
+            <span id="gisFileStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+              Default Division Schematic Ready — Upload PDF/Image to Overlay &amp; Align
+            </span>
+            <button onclick="clearGisTracedRoad()" id="gisClearTraceBtn" class="hidden bg-rose-700 hover:bg-rose-600 text-white px-2.5 py-1 rounded-lg font-bold text-[11px]">
+              Clear Trace
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Map + Live Road Start/End Stretch Details Side-by-Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Left 2 Cols: Interactive Google Satellite + Division Map Canvas -->
+        <div class="lg:col-span-2 bg-white p-3 rounded-xl shadow-sm border border-slate-200 space-y-2">
+          <div id="divisionGisMap"></div>
+          <div class="flex flex-wrap justify-between items-center text-[11px] text-slate-600 px-1 gap-2">
+            <span>💡 <strong>How to Align:</strong> Drag the <strong>NW (Top-Left)</strong> &amp; <strong>SE (Bottom-Right)</strong> yellow pins on the map to stretch and match your uploaded Division Map with Google Satellite roads.</span>
+            <span id="gisTracedKmBadge" class="font-black text-emerald-700"></span>
+          </div>
+        </div>
+
+        <!-- Right 1 Col: Selected Road Start Stretch, End Stretch, Jurisdiction & DLP Breakdown -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border-2 border-blue-900/20 flex flex-col justify-between space-y-3">
+          <div class="space-y-3">
+            <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white p-3 rounded-xl border border-amber-400/40">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Selected Road Stretch Details</div>
+              <h3 id="gisRoadCardTitle" class="text-sm font-black mt-0.5 leading-snug">Select a road from dropdown</h3>
+              <div id="gisRoadCardSubTitle" class="text-[11px] text-sky-200 mt-0.5"></div>
+            </div>
+
+            <!-- Start & End Chainage Summary Boxes -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-blue-50 border border-blue-200 p-2 rounded-xl">
+                <div class="text-[10px] font-bold uppercase text-slate-500">Starting Stretch</div>
+                <div id="gisStartKmVal" class="text-sm font-black text-blue-950 mt-0.5">Km 0.000</div>
+              </div>
+              <div class="bg-blue-50 border border-blue-200 p-2 rounded-xl">
+                <div class="text-[10px] font-bold uppercase text-slate-500">Ending Stretch</div>
+                <div id="gisEndKmVal" class="text-sm font-black text-blue-950 mt-0.5">Km 0.000</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-300 p-2 rounded-xl">
+                <div class="text-[10px] font-bold uppercase text-amber-800">Total Length</div>
+                <div id="gisTotalKmVal" class="text-sm font-black text-amber-950 mt-0.5">0.000 Km</div>
+              </div>
+            </div>
+
+            <!-- Jurisdiction / Section Splits for Selected Road -->
+            <div>
+              <div class="text-[11px] font-black uppercase text-slate-700 mb-1">Subdivision &amp; Section Limits:</div>
+              <div id="gisRoadJurisList" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></div>
+            </div>
+
+            <!-- Stretch-by-Stretch DLP & Eligibility Breakdown -->
+            <div>
+              <div class="text-[11px] font-black uppercase text-slate-700 mb-1">Stretch-Wise Eligibility &amp; DLP Status:</div>
+              <div id="gisRoadStretchesList" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex gap-2">
+            <button onclick="jumpFromMapToChart()" class="w-full bg-blue-700 hover:bg-blue-800 text-white py-2 rounded-xl text-xs font-black shadow transition">
+              📊 Open in Visual Road Chart
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1834,6 +2018,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       const secForms = document.getElementById("sectionFormsContainer");
       const secSr = document.getElementById("sectionSrContainer");
       const secUsers = document.getElementById("sectionUsersContainer");
+      const secMap = document.getElementById("sectionMapContainer");
 
       hub.classList.add("hidden");
       navBar.classList.add("hidden");
@@ -1846,8 +2031,9 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       secForms.classList.add("hidden");
       secSr.classList.add("hidden");
       if (secUsers) secUsers.classList.add("hidden");
+      if (secMap) secMap.classList.add("hidden");
 
-      ['forms', 'chart', 'eligible', 'abstract', 'sr', 'users'].forEach(k => {
+      ['forms', 'chart', 'eligible', 'abstract', 'sr', 'map', 'users'].forEach(k => {
         const btn = document.getElementById("navBtn_" + k);
         if (btn) {
           btn.className = (k === mod)
@@ -1892,6 +2078,9 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       } else if (mod === "sr") {
         secSr.classList.remove("hidden");
         renderSrProposalModule();
+      } else if (mod === "map") {
+        if (secMap) secMap.classList.remove("hidden");
+        initGisDivisionMapModule();
       } else if (mod === "users") {
         if (secUsers) secUsers.classList.remove("hidden");
         renderUserManagementModule();
@@ -5433,7 +5622,505 @@ document.addEventListener('pointerdown',function(e){
   s.className='ui-ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
   b.appendChild(s);setTimeout(function(){s.remove()},700);
 },{passive:true});
-</script>
+
+
+// =========================================================================
+    // K. GIS DIVISION MAP, GOOGLE MAP ALIGNMENT & PDF/IMAGE AUTO-DETECT ENGINE
+    // =========================================================================
+    let gisMapInstance = null;
+    let gisBaseTileLayer = null;
+    let gisImageOverlay = null;
+    let gisNwMarker = null;
+    let gisSeMarker = null;
+    let gisRoadStretchLayerGroup = null;
+    let gisTracedLayerGroup = null;
+    let gisTracedLatLngs = [];
+    let gisTraceModeActive = false;
+
+    const DEFAULT_TRICHY_BOUNDS = [
+      [10.4200, 78.2200], // South-West (Manapparai / Thuvarankurichi border)
+      [11.1200, 79.1000]  // North-East (Lalgudi / Pullambadi / Kollidam border)
+    ];
+
+    const SUBDIVISION_COORDS = {
+      "Trichy":        [10.8050, 78.6856],
+      "Srirangam":     [10.8626, 78.6932],
+      "Thiruverumbur": [10.7850, 78.7780],
+      "Lalgudi":       [10.8732, 78.8180],
+      "Manapparai":    [10.6075, 78.4254]
+    };
+
+    // Default clean schematic SVG overlay so map works immediately even before uploading custom PDF/Image
+    function getDefaultDivisionSchematicDataUrl() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780">
+        <rect width="1000" height="780" fill="rgba(15,23,42,0.12)" stroke="#fbbf24" stroke-width="8" stroke-dasharray="18,10"/>
+        <text x="500" y="45" text-anchor="middle" font-size="22" font-weight="900" fill="#fef08a" stroke="#0f172a" stroke-width="1">TRICHY (H) C&amp;M DIVISION — SCHEMATIC OVERLAY</text>
+        <!-- Cauvery & Kollidam Rivers -->
+        <path d="M120,340 Q450,310 920,360" stroke="#38bdf8" stroke-width="10" fill="none" opacity="0.65"/>
+        <path d="M220,315 Q520,285 930,335" stroke="#0284c7" stroke-width="7" fill="none" opacity="0.65"/>
+        <!-- Major Arterial Schematic Lines -->
+        <polyline points="540,390 480,290 440,140" stroke="#ef4444" stroke-width="6" fill="none"/>
+        <polyline points="540,390 680,300 840,180" stroke="#ef4444" stroke-width="6" fill="none"/>
+        <polyline points="540,390 660,420 880,460" stroke="#ef4444" stroke-width="6" fill="none"/>
+        <polyline points="540,390 320,560 210,690" stroke="#ef4444" stroke-width="6" fill="none"/>
+        <circle cx="540" cy="390" r="14" fill="#fbbf24" stroke="#0f172a" stroke-width="4"/>
+        <text x="540" y="422" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff" stroke="#0f172a" stroke-width="0.8">Trichy HQ</text>
+        <circle cx="480" cy="295" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+        <text x="455" y="280" text-anchor="end" font-size="15" font-weight="900" fill="#ffffff">Srirangam</text>
+        <circle cx="685" cy="295" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+        <text x="705" y="290" font-size="15" font-weight="900" fill="#ffffff">Lalgudi</text>
+        <circle cx="660" cy="420" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+        <text x="675" y="445" font-size="15" font-weight="900" fill="#ffffff">Thiruverumbur</text>
+        <circle cx="315" cy="560" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+        <text x="295" y="555" text-anchor="end" font-size="15" font-weight="900" fill="#ffffff">Manapparai</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function getSavedGisState() {
+      try {
+        const raw = localStorage.getItem("highways_gis_overlay_state_v1");
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        imageDataUrl: getDefaultDivisionSchematicDataUrl(),
+        fileName: "Default Trichy Division Schematic",
+        bounds: DEFAULT_TRICHY_BOUNDS,
+        opacity: 0.65,
+        tracedRoads: {}
+      };
+    }
+
+    function initGisDivisionMapModule() {
+      populateGisSubAndRoadDropdowns();
+
+      if (!gisMapInstance) {
+        gisMapInstance = L.map("divisionGisMap", {
+          center: [10.8050, 78.6856],
+          zoom: 10,
+          zoomControl: true
+        });
+
+        gisRoadStretchLayerGroup = L.layerGroup().addTo(gisMapInstance);
+        gisTracedLayerGroup = L.layerGroup().addTo(gisMapInstance);
+        switchGisBaseLayer();
+
+        const st = getSavedGisState();
+        applyGisImageOverlay(st.imageDataUrl, st.bounds, st.opacity, st.fileName);
+
+        gisMapInstance.on("click", function(e) {
+          if (!gisTraceModeActive) return;
+          gisTracedLatLngs.push([e.latlng.lat, e.latlng.lng]);
+          redrawTracedPolyline();
+        });
+      }
+
+      setTimeout(() => {
+        if (gisMapInstance) gisMapInstance.invalidateSize();
+        onGisRoadSelected();
+      }, 220);
+    }
+
+    function switchGisBaseLayer() {
+      if (!gisMapInstance) return;
+      const mode = document.getElementById("gisBaseLayerSelect")?.value || "hybrid";
+      if (gisBaseTileLayer) gisMapInstance.removeLayer(gisBaseTileLayer);
+
+      const lyrsMap = {
+        hybrid: "s,h",
+        streets: "m",
+        satellite: "s",
+        terrain: "p"
+      };
+      const lyrCode = lyrsMap[mode] || "s,h";
+      gisBaseTileLayer = L.tileLayer(`https://mt1.google.com/vt/lyrs=${lyrCode}&x={x}&y={y}&z={z}`, {
+        maxZoom: 20,
+        attribution: "Google Maps ©2026 | Trichy (H) C&M GIS"
+      }).addTo(gisMapInstance);
+    }
+
+    function applyGisImageOverlay(dataUrl, bounds, opacityVal = 0.65, labelName = "") {
+      if (!gisMapInstance) return;
+      if (gisImageOverlay) gisMapInstance.removeLayer(gisImageOverlay);
+      if (gisNwMarker) gisMapInstance.removeLayer(gisNwMarker);
+      if (gisSeMarker) gisMapInstance.removeLayer(gisSeMarker);
+
+      const latLngBounds = L.latLngBounds(bounds[0], bounds[1]);
+      gisImageOverlay = L.imageOverlay(dataUrl, latLngBounds, {
+        opacity: opacityVal,
+        interactive: false
+      }).addTo(gisMapInstance);
+
+      const nw = latLngBounds.getNorthWest();
+      const se = latLngBounds.getSouthEast();
+
+      const makePinIcon = (txt) => L.divIcon({
+        className: "",
+        html: `<div class="gis-pin-handle" title="Drag to align Division Map corner">${txt}</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+
+      gisNwMarker = L.marker(nw, { draggable: true, icon: makePinIcon("NW") }).addTo(gisMapInstance);
+      gisSeMarker = L.marker(se, { draggable: true, icon: makePinIcon("SE") }).addTo(gisMapInstance);
+
+      const syncOverlayBoundsFromPins = () => {
+        const p1 = gisNwMarker.getLatLng();
+        const p2 = gisSeMarker.getLatLng();
+        const newBounds = L.latLngBounds(
+          [Math.min(p1.lat, p2.lat), Math.min(p1.lng, p2.lng)],
+          [Math.max(p1.lat, p2.lat), Math.max(p1.lng, p2.lng)]
+        );
+        gisImageOverlay.setBounds(newBounds);
+      };
+
+      gisNwMarker.on("drag", syncOverlayBoundsFromPins);
+      gisSeMarker.on("drag", syncOverlayBoundsFromPins);
+
+      const lockChk = document.getElementById("gisLockPinsChk");
+      if (lockChk && lockChk.checked) toggleGisCornerPins();
+
+      const slider = document.getElementById("gisOpacitySlider");
+      const valBadge = document.getElementById("gisOpacityVal");
+      const pct = Math.round(opacityVal * 100);
+      if (slider) slider.value = pct;
+      if (valBadge) valBadge.textContent = pct + "%";
+
+      const fileBadge = document.getElementById("gisFileStatusBadge");
+      if (fileBadge && labelName) {
+        fileBadge.textContent = `Active Map Layer: ${labelName}`;
+      }
+    }
+
+    function updateGisOverlayOpacity(pct) {
+      const val = Math.max(0, Math.min(1, (parseFloat(pct) || 0) / 100));
+      const valBadge = document.getElementById("gisOpacityVal");
+      if (valBadge) valBadge.textContent = Math.round(val * 100) + "%";
+      if (gisImageOverlay) gisImageOverlay.setOpacity(val);
+    }
+
+    function toggleGisCornerPins() {
+      const locked = document.getElementById("gisLockPinsChk")?.checked;
+      if (gisNwMarker) {
+        if (locked) { gisNwMarker.dragging.disable(); gisNwMarker.setOpacity(0.25); }
+        else { gisNwMarker.dragging.enable(); gisNwMarker.setOpacity(1); }
+      }
+      if (gisSeMarker) {
+        if (locked) { gisSeMarker.dragging.disable(); gisSeMarker.setOpacity(0.25); }
+        else { gisSeMarker.dragging.enable(); gisSeMarker.setOpacity(1); }
+      }
+    }
+
+    function resetGisOverlayBounds() {
+      const st = getSavedGisState();
+      applyGisImageOverlay(st.imageDataUrl, DEFAULT_TRICHY_BOUNDS, (parseFloat(document.getElementById("gisOpacitySlider")?.value) || 65) / 100, st.fileName);
+      if (gisMapInstance) gisMapInstance.fitBounds(DEFAULT_TRICHY_BOUNDS);
+      showToast("Division Map bounds reset to Trichy Division area!");
+    }
+
+    function saveGisAlignmentSettings() {
+      if (!gisImageOverlay) return;
+      const b = gisImageOverlay.getBounds();
+      const st = getSavedGisState();
+      st.bounds = [
+        [b.getSouth(), b.getWest()],
+        [b.getNorth(), b.getEast()]
+      ];
+      st.opacity = (parseFloat(document.getElementById("gisOpacitySlider")?.value) || 65) / 100;
+
+      const selRoadId = document.getElementById("gisRoadSelect")?.value;
+      if (selRoadId && gisTracedLatLngs.length >= 2) {
+        if (!st.tracedRoads) st.tracedRoads = {};
+        st.tracedRoads[selRoadId] = gisTracedLatLngs;
+      }
+
+      try {
+        localStorage.setItem("highways_gis_overlay_state_v1", JSON.stringify(st));
+        showToast("Division Map Alignment & Traced Stretch saved!");
+      } catch (e) {
+        showToast("Map file is large for browser storage — Alignment active in current session!", true);
+      }
+    }
+
+    // PDF or Image Upload + Auto-Detect Road Names/Chainages & Auto-Overlay
+    async function handleGisMapFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const fileBadge = document.getElementById("gisFileStatusBadge");
+      if (fileBadge) fileBadge.textContent = `Processing & Auto-Detecting: ${file.name}...`;
+
+      try {
+        let finalDataUrl = "";
+        let detectedText = "";
+
+        if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+          if (typeof pdfjsLib === "undefined") {
+            showToast("PDF engine loading, please try again in 2 seconds!", true);
+            return;
+          }
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const arrayBuf = await file.arrayBuffer();
+          const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+          const page = await pdfDoc.getPage(1);
+
+          // Extract embedded text from PDF to auto-detect matching road / subdivision
+          try {
+            const textContent = await page.getTextContent();
+            detectedText = textContent.items.map(it => it.str).join(" ");
+          } catch (te) {}
+
+          const viewport = page.getViewport({ scale: 1.8 });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          finalDataUrl = canvas.toDataURL("image/png");
+        } else {
+          // Image file (PNG / JPG / WEBP)
+          finalDataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+          detectedText = file.name.replace(/[_-]+/g, " ");
+        }
+
+        const currentBounds = gisImageOverlay
+          ? [[gisImageOverlay.getBounds().getSouth(), gisImageOverlay.getBounds().getWest()],
+             [gisImageOverlay.getBounds().getNorth(), gisImageOverlay.getBounds().getEast()]]
+          : DEFAULT_TRICHY_BOUNDS;
+
+        const opacityVal = (parseFloat(document.getElementById("gisOpacitySlider")?.value) || 70) / 100;
+        applyGisImageOverlay(finalDataUrl, currentBounds, opacityVal, file.name);
+
+        // Save image + bounds to local state
+        const st = getSavedGisState();
+        st.imageDataUrl = finalDataUrl;
+        st.fileName = file.name;
+        st.bounds = currentBounds;
+        st.opacity = opacityVal;
+        try { localStorage.setItem("highways_gis_overlay_state_v1", JSON.stringify(st)); } catch (e) {}
+
+        // Auto-detect matching road from filename or PDF text
+        const autoMatchedRoad = autoDetectRoadFromTextOrFilename(file.name + " " + detectedText);
+        if (autoMatchedRoad) {
+          const roadSel = document.getElementById("gisRoadSelect");
+          if (roadSel) {
+            roadSel.value = String(autoMatchedRoad.id);
+            onGisRoadSelected();
+          }
+          showToast(`Map Loaded & Auto-Detected Road: [${autoMatchedRoad.cat}] ${autoMatchedRoad.name}!`);
+        } else {
+          showToast(`Division Map "${file.name}" loaded! Drag NW & SE yellow pins to align with Google Map.`);
+        }
+      } catch (err) {
+        console.error("GIS map upload error:", err);
+        showToast("Error reading map file. Please upload a valid PNG/JPG/PDF.", true);
+      }
+      event.target.value = "";
+    }
+
+    function autoDetectRoadFromTextOrFilename(rawStr) {
+      if (!rawStr || !masterRoads || masterRoads.length === 0) return null;
+      const clean = rawStr.toLowerCase();
+      // 1. Check SH/MDR code match first (e.g., SH 71A, MD 729, SH 25)
+      for (const r of masterRoads) {
+        const codeMatch = r.name.match(/\((SHU?\s*\d+[A-Z]?|MD\.?\s*\d+[A-Z]?|M\s*\d+)\)/i);
+        if (codeMatch && clean.includes(codeMatch[1].toLowerCase().replace(/\s+/g, ""))) {
+          return r;
+        }
+      }
+      // 2. Check road name token match
+      for (const r of masterRoads) {
+        const words = r.name.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 5);
+        const hits = words.filter(w => clean.includes(w));
+        if (hits.length >= 2) return r;
+      }
+      return null;
+    }
+
+    function populateGisSubAndRoadDropdowns() {
+      const subSel = document.getElementById("gisSubFilter");
+      if (!subSel) return;
+      if (currentUser && currentUser.role === "subdivision") {
+        subSel.innerHTML = `<option value="${currentUser.subdivision}">${currentUser.subdivision} Subdivision</option>`;
+      }
+      onGisSubFilterChange();
+    }
+
+    function onGisSubFilterChange() {
+      const subVal = document.getElementById("gisSubFilter")?.value || "ALL";
+      const roadSel = document.getElementById("gisRoadSelect");
+      if (!roadSel) return;
+
+      let list = masterRoads;
+      if (subVal !== "ALL") {
+        list = list.filter(r => r.subs && r.subs.includes(subVal));
+      }
+      list = getSortedRoads(list);
+
+      roadSel.innerHTML = list.map(r =>
+        `<option value="${r.id}">[${r.cat}] ${r.name} (Km ${toFixedNum(r.start, 3)} – ${toFixedNum(r.end, 3)} | ${toFixedNum(r.len, 3)} Km)</option>`
+      ).join("");
+
+      onGisRoadSelected();
+    }
+
+    function onGisRoadSelected() {
+      const roadId = document.getElementById("gisRoadSelect")?.value;
+      const roadObj = masterRoads.find(r => String(r.id) === String(roadId));
+      if (!roadObj) return;
+
+      const titleEl = document.getElementById("gisRoadCardTitle");
+      const subTitleEl = document.getElementById("gisRoadCardSubTitle");
+      const startEl = document.getElementById("gisStartKmVal");
+      const endEl = document.getElementById("gisEndKmVal");
+      const totEl = document.getElementById("gisTotalKmVal");
+      const jurisEl = document.getElementById("gisRoadJurisList");
+      const stretchesEl = document.getElementById("gisRoadStretchesList");
+
+      if (titleEl) titleEl.textContent = `[${roadObj.cat}] ${roadObj.name}`;
+      if (subTitleEl) subTitleEl.textContent = roadObj.nameTa || findTamilRoadName(roadObj.name) || "";
+      if (startEl) startEl.textContent = `Km ${toFixedNum(roadObj.start, 3)}`;
+      if (endEl) endEl.textContent = `Km ${toFixedNum(roadObj.end, 3)}`;
+      if (totEl) totEl.textContent = `${toFixedNum(roadObj.len, 3)} Km`;
+
+      if (jurisEl) {
+        jurisEl.innerHTML = (roadObj.jurisdiction || []).map(j => `
+          <div class="bg-slate-50 border border-slate-200 p-2 rounded-lg flex justify-between items-center">
+            <div>
+              <span class="font-black text-slate-900">${j.sub}</span> <span class="text-slate-500">(${j.sec})</span>
+              <div class="text-[11px] text-slate-600">Constituency: ${j.ac || 'N/A'}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-blue-900">Km ${toFixedNum(j.start, 3)} – ${toFixedNum(j.end, 3)}</div>
+              <div class="text-[11px] font-black text-emerald-700">${toFixedNum(j.len, 3)} Km</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const stretches = getRoadStretchesAnalysis(roadObj);
+      if (stretchesEl) {
+        stretchesEl.innerHTML = stretches.map((st, idx) => {
+          const sLen = Math.round((st.end - st.start) * 1000) / 1000;
+          const badge = st.isEligible
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white">ELIGIBLE</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white">DLP (${st.work?.dlpExpiryYear || 'Active'})</span>`;
+          return `
+            <div class="${st.isEligible ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} border p-2 rounded-lg flex justify-between items-center">
+              <div>
+                <div class="font-black text-slate-900">${idx + 1}. Km ${toFixedNum(st.start, 3)} – ${toFixedNum(st.end, 3)}</div>
+                <div class="text-[10px] text-slate-600">${st.work ? `${st.work.scheme} (${st.work.year})` : 'No active DLP'}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-black text-xs text-slate-900">${toFixedNum(sLen, 3)} Km</div>
+                ${badge}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      // Draw Start Stretch & End Stretch Pins on Map + Saved Traced Polyline if available
+      if (gisMapInstance && gisRoadStretchLayerGroup) {
+        gisRoadStretchLayerGroup.clearLayers();
+        const st = getSavedGisState();
+        const savedCoords = st.tracedRoads && st.tracedRoads[String(roadObj.id)];
+
+        if (savedCoords && savedCoords.length >= 2) {
+          gisTracedLatLngs = savedCoords;
+          redrawTracedPolyline();
+          const startPt = savedCoords[0];
+          const endPt = savedCoords[savedCoords.length - 1];
+          L.marker(startPt, {
+            icon: L.divIcon({ className: "", html: `<div class="gis-km-pin bg-emerald-600 text-white">START Km ${toFixedNum(roadObj.start, 3)}</div>` })
+          }).addTo(gisRoadStretchLayerGroup);
+          L.marker(endPt, {
+            icon: L.divIcon({ className: "", html: `<div class="gis-km-pin bg-rose-600 text-white">END Km ${toFixedNum(roadObj.end, 3)}</div>` })
+          }).addTo(gisRoadStretchLayerGroup);
+          gisMapInstance.fitBounds(L.latLngBounds(savedCoords), { padding: [40, 40] });
+        } else {
+          gisTracedLatLngs = [];
+          if (gisTracedLayerGroup) gisTracedLayerGroup.clearLayers();
+          const primarySub = (roadObj.jurisdiction && roadObj.jurisdiction[0]?.sub) || "Trichy";
+          const baseCoord = SUBDIVISION_COORDS[primarySub] || [10.8050, 78.6856];
+          const startPt = [baseCoord[0] - 0.012, baseCoord[1] - 0.015];
+          const endPt = [baseCoord[0] + 0.012, baseCoord[1] + 0.015];
+
+          L.marker(startPt, {
+            icon: L.divIcon({ className: "", html: `<div class="gis-km-pin bg-emerald-600 text-white">START: Km ${toFixedNum(roadObj.start, 3)}</div>` })
+          }).bindPopup(`<strong>${roadObj.name}</strong><br>Starting Stretch: Km ${toFixedNum(roadObj.start, 3)}`).addTo(gisRoadStretchLayerGroup);
+
+          L.marker(endPt, {
+            icon: L.divIcon({ className: "", html: `<div class="gis-km-pin bg-rose-600 text-white">END: Km ${toFixedNum(roadObj.end, 3)}</div>` })
+          }).bindPopup(`<strong>${roadObj.name}</strong><br>Ending Stretch: Km ${toFixedNum(roadObj.end, 3)}<br>Length: ${toFixedNum(roadObj.len, 3)} Km`).addTo(gisRoadStretchLayerGroup);
+        }
+      }
+    }
+
+    function toggleGisTraceMode() {
+      gisTraceModeActive = !gisTraceModeActive;
+      const btn = document.getElementById("gisTraceBtn");
+      const clrBtn = document.getElementById("gisClearTraceBtn");
+      if (gisTraceModeActive) {
+        if (btn) {
+          btn.textContent = "✅ Finish Tracing";
+          btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-black shadow-xs transition";
+        }
+        if (clrBtn) clrBtn.classList.remove("hidden");
+        showToast("Click along the road on Google Map to trace Start → End alignment!");
+      } else {
+        if (btn) {
+          btn.textContent = "✏️ Trace Road Alignment";
+          btn.className = "bg-indigo-700 hover:bg-indigo-800 text-white px-3 py-1.5 rounded-lg font-bold shadow-xs transition";
+        }
+        if (gisTracedLatLngs.length >= 2) saveGisAlignmentSettings();
+      }
+    }
+
+    function redrawTracedPolyline() {
+      if (!gisTracedLayerGroup) return;
+      gisTracedLayerGroup.clearLayers();
+      if (gisTracedLatLngs.length === 0) return;
+
+      L.polyline(gisTracedLatLngs, { color: "#fbbf24", weight: 6, opacity: 0.95 }).addTo(gisTracedLayerGroup);
+      let distMeters = 0;
+      for (let i = 1; i < gisTracedLatLngs.length; i++) {
+        distMeters += gisMapInstance.distance(gisTracedLatLngs[i - 1], gisTracedLatLngs[i]);
+      }
+      const badge = document.getElementById("gisTracedKmBadge");
+      if (badge) badge.textContent = `Traced Length: ${(distMeters / 1000).toFixed(3)} Km (${gisTracedLatLngs.length} pts)`;
+    }
+
+    function clearGisTracedRoad() {
+      gisTracedLatLngs = [];
+      if (gisTracedLayerGroup) gisTracedLayerGroup.clearLayers();
+      const badge = document.getElementById("gisTracedKmBadge");
+      if (badge) badge.textContent = "";
+      const st = getSavedGisState();
+      const roadId = document.getElementById("gisRoadSelect")?.value;
+      if (st.tracedRoads && roadId) {
+        delete st.tracedRoads[roadId];
+        localStorage.setItem("highways_gis_overlay_state_v1", JSON.stringify(st));
+      }
+      showToast("Traced road line cleared!");
+    }
+
+    function jumpFromMapToChart() {
+      const roadId = document.getElementById("gisRoadSelect")?.value;
+      switchModule("chart");
+      if (roadId) {
+        const mainSel = document.getElementById("roadSelect");
+        if (mainSel) {
+          mainSel.value = String(roadId);
+          renderCurrentTab();
+        }
+      }
+    }
+  </script>
 
 </body>
 </html>
