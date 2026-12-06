@@ -593,32 +593,32 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       <!-- Admin Control Banner -->
       <div id="adminSrControlBanner" class="hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-2 border-amber-400/70 p-4 rounded-2xl shadow-md space-y-3 text-slate-100">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Super Admin Control</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded shrink-0">Super Admin Control</span>
               <h3 class="text-sm font-black text-white">Special Repairs (SR / PR) Proposal Box Visibility</h3>
             </div>
             <p class="text-xs text-slate-300 mt-0.5">
               Enable செய்தால் அனைத்து Subdivision &amp; Viewer பயனர்களுக்கும் Special Repairs Proposal Box தெரியும். Disable செய்தால் Admin-க்கு மட்டுமே தெரியும்.
             </p>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="srStatusPill" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">ENABLED FOR ALL USERS</span>
-            <button id="toggleSrModuleBtn" onclick="toggleSrModuleAvailability()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2 rounded-xl text-xs font-black shadow transition">
+          <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+            <span id="srStatusPill" class="text-xs font-black px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 whitespace-nowrap">ENABLED FOR ALL USERS</span>
+            <button id="toggleSrModuleBtn" onclick="toggleSrModuleAvailability()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-2 rounded-xl text-xs font-black shadow transition whitespace-nowrap shrink-0">
               Disable Box
             </button>
           </div>
         </div>
         <div class="pt-3 border-t border-slate-700 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-          <div>
+          <div class="flex-1 min-w-0">
             <h4 class="text-xs font-black text-white">Subdivision Users Proposal Edit &amp; Delete Action Permission</h4>
             <p class="text-[11px] text-slate-300 mt-0.5">
               Enable செய்தால் Subdivision users தங்கள் Proposal works-ஐ Edit / Delete செய்யலாம். Disable செய்தால் அவர்களுக்கு Edit / Delete பட்டன்கள் மறைக்கப்படும்.
             </p>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="srSubEditPill" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">SUB-USER EDIT/DEL: ENABLED</span>
-            <button id="toggleSrSubEditBtn" onclick="toggleSrSubUserEditDelete()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 px-4 py-2 rounded-xl text-xs font-black shadow transition">
+          <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+            <span id="srSubEditPill" class="text-xs font-black px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 whitespace-nowrap">SUB-USER EDIT/DEL: ENABLED</span>
+            <button id="toggleSrSubEditBtn" onclick="toggleSrSubUserEditDelete()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 px-4 py-2 rounded-xl text-xs font-black shadow transition whitespace-nowrap shrink-0">
               Disable Edit/Del for Users
             </button>
           </div>
@@ -1101,6 +1101,9 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="srHeaderGuidelinesBtn" onclick="openSrGuidelinesPopup(true)" class="hidden bg-amber-300 hover:bg-amber-200 text-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow transition flex items-center gap-1.5">
+            📋 Proposal Guidelines (PDF)
+          </button>
           <button id="srHeaderToggleSubEditBtn" onclick="toggleSrSubUserEditDelete()" class="hidden bg-indigo-900 hover:bg-indigo-950 text-white border border-amber-300 px-3.5 py-2 rounded-xl text-xs font-black shadow transition">
             🔒 Sub-User Edit/Del: ON
           </button>
@@ -1118,6 +1121,153 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         </div>
       </div>
 
+      <!-- SUPER ADMIN ONLY: CUSTOM PROPOSAL HEADINGS & OPTIONAL BUDGET ALLOTMENT -->
+      <div id="srSuperAdminBudgetHeadingBox" class="hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white border-2 border-amber-400/70 p-4 rounded-xl shadow-sm space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-700 pb-2.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Super Admin Only</span>
+              <h3 class="text-xs sm:text-sm font-black uppercase text-white">Proposal Custom Headings &amp; Budget Allotment (₹ Lakhs)</h3>
+            </div>
+            <p class="text-[11px] text-sky-200 mt-0.5">
+              Custom Proposal Headings set செய்யலாம்; Budget-க்கு <strong>Option 1 (Subdivision-wise Total)</strong> அல்லது <strong>Option 2 (Subdivision × SH / MDR / ODR / SCR)</strong> — எது வேண்டுமானாலும் பயன்படுத்தலாம்.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-sky-400/40 cursor-pointer font-bold">
+              <input type="radio" name="srBudgetModeRadio" id="srBudgetModeSub" value="subdivision" checked onchange="onSrBudgetModeChange()" class="accent-amber-400">
+              <span>1. Subdivision Budget</span>
+            </label>
+            <label class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-sky-400/40 cursor-pointer font-bold">
+              <input type="radio" name="srBudgetModeRadio" id="srBudgetModeCat" value="category" onchange="onSrBudgetModeChange()" class="accent-amber-400">
+              <span>2. Subdivision × SH/MDR/ODR/SCR</span>
+            </label>
+            <button onclick="saveSrAdminHeadingAndBudget()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-4 py-1.5 rounded-lg font-black shadow transition whitespace-nowrap">
+              💾 Save Headings &amp; Budget
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Proposal Headings Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label class="block font-bold text-amber-300 mb-1">Proposal Main Title (English / Report)</label>
+            <input type="text" id="srCustomTitleInput" placeholder="e.g. Special Repairs & Periodical Renewal (SR / PR) Proposal 2026-27" class="w-full border border-slate-600 p-2 rounded-lg bg-slate-800 text-white font-semibold" oninput="livePreviewSrHeadings()">
+          </div>
+          <div>
+            <label class="block font-bold text-amber-300 mb-1">Abstract Section Heading</label>
+            <input type="text" id="srCustomAbsHeadingInput" placeholder="e.g. 1. Subdivision & Category-Wise Abstract — Amount in ₹ Lakhs" class="w-full border border-slate-600 p-2 rounded-lg bg-slate-800 text-white font-semibold" oninput="livePreviewSrHeadings()">
+          </div>
+          <div>
+            <label class="block font-bold text-amber-300 mb-1">Works List Section Heading</label>
+            <input type="text" id="srCustomListHeadingInput" placeholder="e.g. 2. List of Proposed Special Repairs Works" class="w-full border border-slate-600 p-2 rounded-lg bg-slate-800 text-white font-semibold" oninput="livePreviewSrHeadings()">
+          </div>
+        </div>
+
+        <!-- OPTION 1: Subdivision-Wise Total Budget (₹ Lakhs) -->
+        <div id="srBudgetSubModePanel" class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="text-[11px] font-black uppercase text-amber-300">Option 1: Subdivision-Wise Budget Allotment (₹ Lakhs)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-xs">
+            <div>
+              <label class="block font-bold text-sky-200 mb-1">Trichy (₹ L)</label>
+              <input type="number" step="0.01" id="srSubBud_Trichy" placeholder="0.00" class="w-full border border-slate-600 p-1.5 rounded-lg bg-slate-900 text-white font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-sky-200 mb-1">Lalgudi (₹ L)</label>
+              <input type="number" step="0.01" id="srSubBud_Lalgudi" placeholder="0.00" class="w-full border border-slate-600 p-1.5 rounded-lg bg-slate-900 text-white font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-sky-200 mb-1">Srirangam (₹ L)</label>
+              <input type="number" step="0.01" id="srSubBud_Srirangam" placeholder="0.00" class="w-full border border-slate-600 p-1.5 rounded-lg bg-slate-900 text-white font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-sky-200 mb-1">Thiruverumbur (₹ L)</label>
+              <input type="number" step="0.01" id="srSubBud_Thiruverumbur" placeholder="0.00" class="w-full border border-slate-600 p-1.5 rounded-lg bg-slate-900 text-white font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-sky-200 mb-1">Manapparai (₹ L)</label>
+              <input type="number" step="0.01" id="srSubBud_Manapparai" placeholder="0.00" class="w-full border border-slate-600 p-1.5 rounded-lg bg-slate-900 text-white font-bold">
+            </div>
+          </div>
+        </div>
+
+        <!-- Proposal Guidelines PDF Upload (Super Admin Only) -->
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-2.5 text-xs">
+          <div>
+            <div class="text-[11px] font-black uppercase text-amber-300">Proposal Guidelines PDF (Auto-Popups on Proposal Click for Subdivisions)</div>
+            <div id="srAdminGuidelinesStatus" class="text-[11px] text-slate-300 mt-0.5">No guidelines PDF uploaded yet.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-black cursor-pointer shadow transition whitespace-nowrap">
+              📄 Upload Guidelines PDF
+              <input type="file" id="srGuidelinesPdfInput" accept="application/pdf,.pdf" class="hidden" onchange="handleSrGuidelinesPdfUpload(event)">
+            </label>
+            <button id="srAdminPreviewPdfBtn" onclick="openSrGuidelinesPopup(true)" class="hidden bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-lg font-bold transition whitespace-nowrap">
+              👁️ Preview / Download PDF
+            </button>
+            <button id="srAdminClearPdfBtn" onclick="clearSrGuidelinesPdf()" class="hidden bg-rose-700 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-lg font-bold transition whitespace-nowrap">
+              🗑️ Remove PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- OPTION 2: Subdivision × SH / MDR / ODR / SCR Budget (₹ Lakhs) -->
+        <div id="srBudgetCatModePanel" class="hidden bg-slate-800/80 border border-slate-700 rounded-xl p-3 space-y-2 overflow-x-auto">
+          <div class="text-[11px] font-black uppercase text-amber-300">Option 2: Subdivision &amp; Road Category-Wise Budget Allotment — SH / MDR / ODR / SCR (₹ Lakhs)</div>
+          <table class="w-full text-[11px] border-collapse border border-slate-600 text-center">
+            <thead>
+              <tr class="bg-slate-900 text-amber-300 font-bold">
+                <th class="border border-slate-600 p-1.5 text-left">Sub Division</th>
+                <th class="border border-slate-600 p-1.5 bg-blue-950">SH (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-cyan-950">MDR (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-amber-950">ODR (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-purple-950">ODR - SCR (₹ L)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-slate-600 p-1 font-bold text-left text-white">Trichy</td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Trichy_SH" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Trichy_MDR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Trichy_ODR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Trichy_SCR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-600 p-1 font-bold text-left text-white">Lalgudi</td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Lalgudi_SH" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Lalgudi_MDR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Lalgudi_ODR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Lalgudi_SCR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-600 p-1 font-bold text-left text-white">Srirangam</td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Srirangam_SH" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Srirangam_MDR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Srirangam_ODR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Srirangam_SCR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-600 p-1 font-bold text-left text-white">Thiruverumbur</td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Thiruverumbur_SH" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Thiruverumbur_MDR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Thiruverumbur_ODR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Thiruverumbur_SCR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+              </tr>
+              <tr>
+                <td class="border border-slate-600 p-1 font-bold text-left text-white">Manapparai</td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Manapparai_SH" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Manapparai_MDR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Manapparai_ODR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+                <td class="border border-slate-600 p-1"><input type="number" step="0.01" id="srCatBud_Manapparai_SCR" placeholder="0.00" class="w-full border border-slate-600 p-1 rounded bg-slate-900 text-white text-right"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMPACT ALLOTTED BUDGET DISPLAY BOX (SHOWS SUBDIVISION-WISE OR SH/MDR/ODR/SCR ALLOTTED BUDGET) -->
+      <div id="srSubAllottedBudgetBox" class="hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white border-2 border-amber-400/80 p-3.5 rounded-xl shadow-sm"></div>
+
       <!-- PROPOSAL ENTRY & ELIGIBILITY ANALYZER FORM (ADMIN & SUBDIVISION USERS) -->
       <div id="srAdminEntryBox" class="bg-amber-50 border-2 border-amber-300 p-4 rounded-xl shadow-sm space-y-3">
         <div class="flex flex-wrap justify-between items-center gap-2">
@@ -1134,7 +1284,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 text-xs">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Sub Division</label>
-            <select id="srSubDiv" class="w-full border p-2 rounded-lg bg-white font-semibold" onchange="analyzeSrProposalEligibility()">
+            <select id="srSubDiv" class="w-full border p-2 rounded-lg bg-white font-semibold" onchange="analyzeSrProposalEligibility(); renderSubdivisionAllottedBudgetBox(this.value);">
               <option value="Trichy">Trichy</option>
               <option value="Lalgudi">Lalgudi</option>
               <option value="Srirangam">Srirangam</option>
@@ -1259,7 +1409,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
 
         <!-- 1. SUBDIVISION-WISE ABSTRACT TABLE (`Abs` Sheet Format) -->
         <div>
-          <h4 class="text-xs font-black uppercase text-slate-800 mb-2">1. Subdivision & Category-Wise Abstract — Amount in ₹ Lakhs</h4>
+          <h4 id="srAbsSectionHeading" class="text-xs font-black uppercase text-slate-800 mb-2">1. Subdivision &amp; Category-Wise Abstract — Amount in ₹ Lakhs</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-[11px] border-collapse border border-slate-700 text-center" id="srAbstractTable">
               <thead>
@@ -1286,9 +1436,18 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           </div>
         </div>
 
+        <!-- SUPER ADMIN BUDGET ALLOTMENT VS PROPOSED STATEMENT -->
+        <div id="srBudgetAllotmentStatement" class="hidden space-y-2 pt-2 border-t border-slate-300">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h4 id="srBudgetStmtHeading" class="text-xs font-black uppercase text-slate-800">Budget Allotment vs Proposal Statement (₹ Lakhs)</h4>
+            <span id="srBudgetModeTag" class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900"></span>
+          </div>
+          <div id="srBudgetStmtContent" class="overflow-x-auto"></div>
+        </div>
+
         <!-- 2. DETAILED PROPOSAL LIST (`Data` Sheet Format) -->
         <div>
-          <h4 class="text-xs font-black uppercase text-slate-800 mb-2">2. List of Proposed Special Repairs Works</h4>
+          <h4 id="srListSectionHeading" class="text-xs font-black uppercase text-slate-800 mb-2">2. List of Proposed Special Repairs Works</h4>
           <div class="overflow-x-auto">
             <table class="w-full text-[11px] border-collapse border border-slate-700 text-left" id="srDataTable">
               <thead>
@@ -2484,12 +2643,17 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       }).join("");
     }
 
-    function openSrProposalModule() {
+    async function openSrProposalModule() {
       if (!srModuleEnabled && (!currentUser || currentUser.role !== "admin")) {
         showToast("Special Repairs Proposal Box is currently disabled by Super Admin.", true);
         return;
       }
       switchModule("sr");
+      await loadSrPdfFromStorage();
+      updateSrGuidelinesUiStatus();
+      if (srGuidelinesPdfState && srGuidelinesPdfState.dataUrl && currentUser && currentUser.role !== "admin") {
+        openSrGuidelinesPopup(false);
+      }
     }
 
     async function toggleSrModuleAvailability() {
@@ -2619,6 +2783,12 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         const totEst = srProposals.reduce((acc, x) => acc + (parseFloat(x.estimateAmount) || 0), 0);
         srBadge.textContent = `${srProposals.length} Works | ₹${totEst.toFixed(0)} L`;
       }
+      const srHubTitle = document.querySelector("#srProposalCard h3");
+      if (srHubTitle) {
+        srHubTitle.textContent = (typeof srAdminConfig !== "undefined" && srAdminConfig.customTitle)
+          ? srAdminConfig.customTitle
+          : "Special Repairs (SR / PR) Proposal";
+      }
     }
 
     // =========================================================================
@@ -2700,6 +2870,22 @@ input:not([type=file]):focus,select:focus,textarea:focus{
               try {
                 userPasswords = JSON.parse(row.value);
                 localStorage.setItem("highways_user_passwords_v2", row.value);
+              } catch (e) {}
+            }
+            if (row.key === "sr_admin_config_v1") {
+              try {
+                const pCfg = JSON.parse(row.value);
+                srAdminConfig = { ...JSON.parse(JSON.stringify(DEFAULT_SR_CONFIG)), ...pCfg };
+                localStorage.setItem("highways_sr_admin_config_v1", row.value);
+              } catch (e) {}
+            }
+            if (row.key === "sr_guidelines_pdf_v1" && row.value) {
+              try {
+                const pPdf = JSON.parse(row.value);
+                if (pPdf && pPdf.dataUrl) {
+                  srGuidelinesPdfState = pPdf;
+                  saveSrPdfToIndexedDb(pPdf);
+                }
               } catch (e) {}
             }
           });
@@ -5102,6 +5288,680 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       }
     }
 
+    
+
+    // =========================================================================
+    // SR GUIDELINES PDF (INDEXEDDB + LOCALSTORAGE) & STRICT BUDGET ENFORCEMENT
+    // =========================================================================
+    const SR_PDF_DB_NAME = "highways_sr_guidelines_db";
+    const SR_PDF_STORE = "pdfs";
+    let srGuidelinesPdfState = { fileName: "", dataUrl: "", updatedAt: 0 };
+
+    function openSrPdfDb() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(SR_PDF_DB_NAME, 1);
+          req.onupgradeneeded = () => req.result.createObjectStore(SR_PDF_STORE);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (e) { reject(e); }
+      });
+    }
+
+    async function saveSrPdfToIndexedDb(obj) {
+      try {
+        const db = await openSrPdfDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(SR_PDF_STORE, "readwrite");
+          tx.objectStore(SR_PDF_STORE).put(obj, "active_guidelines_pdf");
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      } catch (e) {}
+      try {
+        localStorage.setItem("highways_sr_guidelines_meta", JSON.stringify({ fileName: obj.fileName, updatedAt: obj.updatedAt }));
+        if (obj.dataUrl && obj.dataUrl.length < 3500000) {
+          localStorage.setItem("highways_sr_guidelines_dataurl", obj.dataUrl);
+        }
+      } catch (e) {}
+    }
+
+    async function loadSrPdfFromStorage() {
+      try {
+        const db = await openSrPdfDb();
+        const rec = await new Promise((resolve) => {
+          const tx = db.transaction(SR_PDF_STORE, "readonly");
+          const rq = tx.objectStore(SR_PDF_STORE).get("active_guidelines_pdf");
+          rq.onsuccess = () => { db.close(); resolve(rq.result || null); };
+          rq.onerror = () => { db.close(); resolve(null); };
+        });
+        if (rec && rec.dataUrl) {
+          srGuidelinesPdfState = rec;
+          return srGuidelinesPdfState;
+        }
+      } catch (e) {}
+      try {
+        const meta = JSON.parse(localStorage.getItem("highways_sr_guidelines_meta") || "null");
+        const dUrl = localStorage.getItem("highways_sr_guidelines_dataurl") || "";
+        if (meta && dUrl) {
+          srGuidelinesPdfState = { fileName: meta.fileName || "Proposal_Guidelines.pdf", dataUrl: dUrl, updatedAt: meta.updatedAt || Date.now() };
+        }
+      } catch (e) {}
+      return srGuidelinesPdfState;
+    }
+
+    function updateSrGuidelinesUiStatus() {
+      const hasPdf = !!(srGuidelinesPdfState && srGuidelinesPdfState.dataUrl);
+      const statusEl = document.getElementById("srAdminGuidelinesStatus");
+      const prevBtn = document.getElementById("srAdminPreviewPdfBtn");
+      const clrBtn = document.getElementById("srAdminClearPdfBtn");
+      const hdrBtn = document.getElementById("srHeaderGuidelinesBtn");
+
+      if (statusEl) {
+        statusEl.textContent = hasPdf
+          ? `✅ Active Guidelines PDF: ${srGuidelinesPdfState.fileName} (Auto-popups when users open SR Proposal)`
+          : "No guidelines PDF uploaded yet.";
+      }
+      if (prevBtn) prevBtn.classList.toggle("hidden", !hasPdf);
+      if (clrBtn) clrBtn.classList.toggle("hidden", !hasPdf);
+      if (hdrBtn) hdrBtn.classList.toggle("hidden", !hasPdf);
+    }
+
+    async function handleSrGuidelinesPdfUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        showToast("Please upload a valid PDF file (.pdf)!", true);
+        event.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const dataUrl = e.target.result;
+        srGuidelinesPdfState = {
+          fileName: file.name,
+          dataUrl: dataUrl,
+          updatedAt: Date.now()
+        };
+        await saveSrPdfToIndexedDb(srGuidelinesPdfState);
+        if (supabaseClient && dataUrl.length < 3500000) {
+          try {
+            await supabaseClient.from("portal_settings").upsert([{
+              key: "sr_guidelines_pdf_v1",
+              value: JSON.stringify(srGuidelinesPdfState)
+            }]);
+          } catch (err) {}
+        }
+        updateSrGuidelinesUiStatus();
+        showToast(`Guidelines PDF "${file.name}" uploaded! Users will see popup & download option.`);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    async function clearSrGuidelinesPdf() {
+      if (!confirm("Remove the uploaded Proposal Guidelines PDF?")) return;
+      srGuidelinesPdfState = { fileName: "", dataUrl: "", updatedAt: 0 };
+      try {
+        const db = await openSrPdfDb();
+        const tx = db.transaction(SR_PDF_STORE, "readwrite");
+        tx.objectStore(SR_PDF_STORE).delete("active_guidelines_pdf");
+        tx.oncomplete = () => db.close();
+      } catch (e) {}
+      localStorage.removeItem("highways_sr_guidelines_meta");
+      localStorage.removeItem("highways_sr_guidelines_dataurl");
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from("portal_settings").upsert([{ key: "sr_guidelines_pdf_v1", value: "" }]);
+        } catch (e) {}
+      }
+      updateSrGuidelinesUiStatus();
+      showToast("Guidelines PDF removed.");
+    }
+
+    function downloadSrGuidelinesPdf() {
+      if (!srGuidelinesPdfState || !srGuidelinesPdfState.dataUrl) {
+        showToast("No Guidelines PDF available to download!", true);
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = srGuidelinesPdfState.dataUrl;
+      a.download = srGuidelinesPdfState.fileName || "SR_Proposal_Guidelines.pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function openSrGuidelinesPopup(forceOpen = false) {
+      if (!srGuidelinesPdfState || !srGuidelinesPdfState.dataUrl) {
+        await loadSrPdfFromStorage();
+      }
+      updateSrGuidelinesUiStatus();
+      if (!srGuidelinesPdfState || !srGuidelinesPdfState.dataUrl) {
+        if (forceOpen) showToast("No Proposal Guidelines PDF uploaded by Super Admin yet.", true);
+        return;
+      }
+      const modal = document.getElementById("splitModal");
+      const titleEl = document.getElementById("modalTitle");
+      const bodyEl = document.getElementById("modalBody");
+      if (!modal || !titleEl || !bodyEl) return;
+
+      titleEl.textContent = `📋 Proposal Guidelines — ${srGuidelinesPdfState.fileName}`;
+      bodyEl.innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2 bg-amber-50 border border-amber-300 p-2.5 rounded-xl">
+            <span class="font-bold text-amber-950">Please review the Proposal Guidelines before entering or uploading Special Repairs works.</span>
+            <button onclick="downloadSrGuidelinesPdf()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg font-black shadow transition flex items-center gap-1.5">
+              📥 Download Guidelines PDF
+            </button>
+          </div>
+          <div class="w-full h-[68vh] border border-slate-300 rounded-xl overflow-hidden bg-slate-100">
+            <iframe src="${srGuidelinesPdfState.dataUrl}" class="w-full h-full" title="Proposal Guidelines PDF"></iframe>
+          </div>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function normalizeSrCategoryKey(cls) {
+      const c = String(cls || "ODR").trim().toUpperCase();
+      if (c === "SH") return "SH";
+      if (c === "MDR") return "MDR";
+      if (c === "ODR - SCR" || c === "SCR" || c === "ODR-SCR") return "ODR - SCR";
+      return "ODR";
+    }
+
+    function getBudgetCheckForProposal(subDivision, classification, newEstAmount, excludeIdx = -1) {
+      const mode = srAdminConfig.budgetMode === "category" ? "category" : "subdivision";
+      const subKey = ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai"].find(
+        s => s.toLowerCase() === String(subDivision || "").trim().toLowerCase()
+      ) || subDivision;
+
+      if (mode === "subdivision") {
+        const allotted = parseFloat(srAdminConfig.subdivisionBudgets?.[subKey]) || 0;
+        if (allotted <= 0) return { enforced: false, allowed: true };
+        const used = srProposals.reduce((acc, item, idx) => {
+          if (idx === excludeIdx) return acc;
+          if (String(item.subDivision || "").toLowerCase() !== subKey.toLowerCase()) return acc;
+          return acc + (parseFloat(item.estimateAmount) || 0);
+        }, 0);
+        const totalAfter = Math.round((used + newEstAmount) * 100) / 100;
+        const balance = Math.round((allotted - used) * 100) / 100;
+        return {
+          enforced: true,
+          mode: "subdivision",
+          label: `${subKey} Subdivision`,
+          allotted,
+          used,
+          balance,
+          totalAfter,
+          allowed: totalAfter <= allotted + 0.001
+        };
+      } else {
+        const catKey = normalizeSrCategoryKey(classification);
+        const allotted = parseFloat(srAdminConfig.categoryBudgets?.[subKey]?.[catKey]) || 0;
+        if (allotted <= 0) return { enforced: false, allowed: true };
+        const used = srProposals.reduce((acc, item, idx) => {
+          if (idx === excludeIdx) return acc;
+          if (String(item.subDivision || "").toLowerCase() !== subKey.toLowerCase()) return acc;
+          if (normalizeSrCategoryKey(item.classification) !== catKey) return acc;
+          return acc + (parseFloat(item.estimateAmount) || 0);
+        }, 0);
+        const totalAfter = Math.round((used + newEstAmount) * 100) / 100;
+        const balance = Math.round((allotted - used) * 100) / 100;
+        return {
+          enforced: true,
+          mode: "category",
+          label: `${subKey} Subdivision — ${catKey}`,
+          allotted,
+          used,
+          balance,
+          totalAfter,
+          allowed: totalAfter <= allotted + 0.001
+        };
+      }
+    }
+
+    function renderSubdivisionAllottedBudgetBox(targetSub) {
+      const box = document.getElementById("srSubAllottedBudgetBox");
+      if (!box) return;
+
+      const subKey = ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai"].find(
+        s => s.toLowerCase() === String(targetSub || "").trim().toLowerCase()
+      );
+      if (!subKey) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const mode = srAdminConfig.budgetMode === "category" ? "category" : "subdivision";
+      if (mode === "subdivision") {
+        const allotted = parseFloat(srAdminConfig.subdivisionBudgets?.[subKey]) || 0;
+        if (allotted <= 0) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+          return;
+        }
+        const used = srProposals
+          .filter(it => String(it.subDivision || "").toLowerCase() === subKey.toLowerCase())
+          .reduce((acc, it) => acc + (parseFloat(it.estimateAmount) || 0), 0);
+        const bal = Math.round((allotted - used) * 100) / 100;
+
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Allotted Budget</span>
+              <span class="font-black text-sm text-white">${subKey} Subdivision — Fixed Budget Limit</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-slate-800/90 border border-sky-400/40 px-3 py-1.5 rounded-lg">
+                <span class="text-[10px] text-sky-200 uppercase font-bold block">Allotted Budget</span>
+                <span class="font-black text-amber-300 text-sm">₹${allotted.toFixed(2)} Lakhs</span>
+              </div>
+              <div class="bg-slate-800/90 border border-slate-600 px-3 py-1.5 rounded-lg">
+                <span class="text-[10px] text-slate-300 uppercase font-bold block">Proposed Used</span>
+                <span class="font-black text-white text-sm">₹${used.toFixed(2)} Lakhs</span>
+              </div>
+              <div class="bg-slate-800/90 border ${bal < 0 ? 'border-rose-400' : 'border-emerald-400/50'} px-3 py-1.5 rounded-lg">
+                <span class="text-[10px] text-slate-300 uppercase font-bold block">Available Balance</span>
+                <span class="font-black ${bal < 0 ? 'text-rose-400' : 'text-emerald-300'} text-sm">₹${bal.toFixed(2)} Lakhs</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const cb = srAdminConfig.categoryBudgets?.[subKey] || {};
+        const cats = ["SH", "MDR", "ODR", "ODR - SCR"];
+        const totalAllot = cats.reduce((a, c) => a + (parseFloat(cb[c]) || 0), 0);
+        if (totalAllot <= 0) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+          return;
+        }
+        const cardsHtml = cats.map(c => {
+          const allot = parseFloat(cb[c]) || 0;
+          const used = srProposals
+            .filter(it => String(it.subDivision || "").toLowerCase() === subKey.toLowerCase() && normalizeSrCategoryKey(it.classification) === c)
+            .reduce((acc, it) => acc + (parseFloat(it.estimateAmount) || 0), 0);
+          const bal = Math.round((allot - used) * 100) / 100;
+          return `
+            <div class="bg-slate-800/90 border border-slate-600 p-2 rounded-lg">
+              <div class="flex justify-between items-center border-b border-slate-700 pb-1 mb-1">
+                <span class="font-black text-amber-300 text-[11px]">${c}</span>
+                <span class="text-[10px] font-bold text-sky-200">Allot: ₹${allot.toFixed(2)} L</span>
+              </div>
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-300">Used: <strong>₹${used.toFixed(2)}</strong></span>
+                <span class="${bal < 0 ? 'text-rose-400' : 'text-emerald-300'} font-black">Bal: ₹${bal.toFixed(2)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div class="space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Category-Wise Allotted Budget</span>
+                <span class="font-black text-sm text-white">${subKey} Subdivision — SH / MDR / ODR / SCR Limit</span>
+              </div>
+              <span class="text-xs font-black text-amber-300">Total Allotted: ₹${totalAllot.toFixed(2)} Lakhs</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">${cardsHtml}</div>
+          </div>
+        `;
+      }
+    }
+
+    const DEFAULT_SR_CONFIG = {
+      customTitle: "",
+      customAbsHeading: "",
+      customListHeading: "",
+      budgetMode: "subdivision",
+      subdivisionBudgets: {
+        "Trichy": 0,
+        "Lalgudi": 0,
+        "Srirangam": 0,
+        "Thiruverumbur": 0,
+        "Manapparai": 0
+      },
+      categoryBudgets: {
+        "Trichy":        { "SH": 0, "MDR": 0, "ODR": 0, "ODR - SCR": 0 },
+        "Lalgudi":       { "SH": 0, "MDR": 0, "ODR": 0, "ODR - SCR": 0 },
+        "Srirangam":     { "SH": 0, "MDR": 0, "ODR": 0, "ODR - SCR": 0 },
+        "Thiruverumbur": { "SH": 0, "MDR": 0, "ODR": 0, "ODR - SCR": 0 },
+        "Manapparai":    { "SH": 0, "MDR": 0, "ODR": 0, "ODR - SCR": 0 }
+      }
+    };
+
+    let srAdminConfig = JSON.parse(JSON.stringify(DEFAULT_SR_CONFIG));
+    try {
+      const savedSrCfg = localStorage.getItem("highways_sr_admin_config_v1");
+      if (savedSrCfg) {
+        const parsedCfg = JSON.parse(savedSrCfg);
+        srAdminConfig = {
+          ...JSON.parse(JSON.stringify(DEFAULT_SR_CONFIG)),
+          ...parsedCfg,
+          subdivisionBudgets: {
+            ...JSON.parse(JSON.stringify(DEFAULT_SR_CONFIG.subdivisionBudgets)),
+            ...(parsedCfg.subdivisionBudgets || {})
+          },
+          categoryBudgets: {
+            ...JSON.parse(JSON.stringify(DEFAULT_SR_CONFIG.categoryBudgets)),
+            ...(parsedCfg.categoryBudgets || {})
+          }
+        };
+      }
+    } catch (e) {}
+
+    function syncSrConfigInputsFromState() {
+      const tEl = document.getElementById("srCustomTitleInput");
+      const aEl = document.getElementById("srCustomAbsHeadingInput");
+      const lEl = document.getElementById("srCustomListHeadingInput");
+      if (tEl) tEl.value = srAdminConfig.customTitle || "";
+      if (aEl) aEl.value = srAdminConfig.customAbsHeading || "";
+      if (lEl) lEl.value = srAdminConfig.customListHeading || "";
+
+      const mode = srAdminConfig.budgetMode === "category" ? "category" : "subdivision";
+      const rSub = document.getElementById("srBudgetModeSub");
+      const rCat = document.getElementById("srBudgetModeCat");
+      if (rSub) rSub.checked = (mode === "subdivision");
+      if (rCat) rCat.checked = (mode === "category");
+
+      ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai"].forEach(sub => {
+        const sInp = document.getElementById("srSubBud_" + sub);
+        if (sInp) sInp.value = (Number(srAdminConfig.subdivisionBudgets?.[sub]) || 0) || "";
+        ["SH", "MDR", "ODR", "SCR"].forEach(catKey => {
+          const propKey = catKey === "SCR" ? "ODR - SCR" : catKey;
+          const cInp = document.getElementById(`srCatBud_${sub}_${catKey}`);
+          if (cInp) cInp.value = (Number(srAdminConfig.categoryBudgets?.[sub]?.[propKey]) || 0) || "";
+        });
+      });
+      onSrBudgetModeChange();
+    }
+
+    function onSrBudgetModeChange() {
+      const isCat = !!document.getElementById("srBudgetModeCat")?.checked;
+      const pSub = document.getElementById("srBudgetSubModePanel");
+      const pCat = document.getElementById("srBudgetCatModePanel");
+      if (pSub) pSub.classList.toggle("hidden", isCat);
+      if (pCat) pCat.classList.toggle("hidden", !isCat);
+    }
+
+    function livePreviewSrHeadings() {
+      const isAdmin = !!(currentUser && currentUser.role === "admin");
+      if (!isAdmin) return;
+      const tVal = (document.getElementById("srCustomTitleInput")?.value || "").trim();
+      const aVal = (document.getElementById("srCustomAbsHeadingInput")?.value || "").trim();
+      const lVal = (document.getElementById("srCustomListHeadingInput")?.value || "").trim();
+      const subTitleEl = document.getElementById("srReportSubTitle");
+      const absHdrEl = document.getElementById("srAbsSectionHeading");
+      const listHdrEl = document.getElementById("srListSectionHeading");
+      if (subTitleEl) {
+        subTitleEl.textContent = tVal || "Special Repairs & Periodical Renewal (SR / PR) Proposal Statement & Abstract — Division Master";
+      }
+      if (absHdrEl) {
+        absHdrEl.textContent = aVal || "1. Subdivision & Category-Wise Abstract — Amount in ₹ Lakhs";
+      }
+      if (listHdrEl) {
+        listHdrEl.textContent = lVal || "2. List of Proposed Special Repairs Works";
+      }
+    }
+
+    async function saveSrAdminHeadingAndBudget() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      const isCat = !!document.getElementById("srBudgetModeCat")?.checked;
+      const subBuds = {};
+      const catBuds = {};
+
+      ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai"].forEach(sub => {
+        subBuds[sub] = parseFloat(document.getElementById("srSubBud_" + sub)?.value) || 0;
+        catBuds[sub] = {
+          "SH": parseFloat(document.getElementById(`srCatBud_${sub}_SH`)?.value) || 0,
+          "MDR": parseFloat(document.getElementById(`srCatBud_${sub}_MDR`)?.value) || 0,
+          "ODR": parseFloat(document.getElementById(`srCatBud_${sub}_ODR`)?.value) || 0,
+          "ODR - SCR": parseFloat(document.getElementById(`srCatBud_${sub}_SCR`)?.value) || 0
+        };
+      });
+
+      srAdminConfig = {
+        customTitle: (document.getElementById("srCustomTitleInput")?.value || "").trim(),
+        customAbsHeading: (document.getElementById("srCustomAbsHeadingInput")?.value || "").trim(),
+        customListHeading: (document.getElementById("srCustomListHeadingInput")?.value || "").trim(),
+        budgetMode: isCat ? "category" : "subdivision",
+        subdivisionBudgets: subBuds,
+        categoryBudgets: catBuds
+      };
+
+      localStorage.setItem("highways_sr_admin_config_v1", JSON.stringify(srAdminConfig));
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from("portal_settings").upsert([{
+            key: "sr_admin_config_v1",
+            value: JSON.stringify(srAdminConfig)
+          }]);
+        } catch (e) {}
+      }
+      renderSrProposalModule();
+      showToast("Custom Proposal Headings & Budget Allotment saved (Super Admin)!");
+    }
+
+    function renderSrBudgetStatement(subOrder, visibleBase) {
+      const stmtWrap = document.getElementById("srBudgetAllotmentStatement");
+      const stmtContent = document.getElementById("srBudgetStmtContent");
+      const modeTag = document.getElementById("srBudgetModeTag");
+      if (!stmtWrap || !stmtContent) return;
+
+      const isAdmin = !!(currentUser && currentUser.role === "admin");
+      if (!isAdmin) {
+        stmtWrap.classList.add("hidden");
+        stmtContent.innerHTML = "";
+        return;
+      }
+
+      const mode = srAdminConfig.budgetMode === "category" ? "category" : "subdivision";
+      let hasAnyBudget = false;
+      if (mode === "subdivision") {
+        hasAnyBudget = subOrder.some(sub => (parseFloat(srAdminConfig.subdivisionBudgets?.[sub]) || 0) > 0);
+      } else {
+        hasAnyBudget = subOrder.some(sub => {
+          const cb = srAdminConfig.categoryBudgets?.[sub] || {};
+          return ((parseFloat(cb["SH"]) || 0) + (parseFloat(cb["MDR"]) || 0) + (parseFloat(cb["ODR"]) || 0) + (parseFloat(cb["ODR - SCR"]) || 0)) > 0;
+        });
+      }
+
+      if (!hasAnyBudget) {
+        stmtWrap.classList.add("hidden");
+        stmtContent.innerHTML = "";
+        return;
+      }
+
+      stmtWrap.classList.remove("hidden");
+      if (mode === "subdivision") {
+        if (modeTag) modeTag.textContent = "Option 1: Subdivision-Wise Budget";
+        let totBud = 0, totEst = 0, totBal = 0;
+        let rowsHtml = "";
+        subOrder.forEach((sub, idx) => {
+          const bud = parseFloat(srAdminConfig.subdivisionBudgets?.[sub]) || 0;
+          const est = visibleBase
+            .filter(x => x.subDivision.toLowerCase() === sub.toLowerCase())
+            .reduce((acc, it) => acc + (parseFloat(it.estimateAmount) || 0), 0);
+          const bal = bud - est;
+          totBud += bud; totEst += est; totBal += bal;
+          rowsHtml += `
+            <tr>
+              <td class="border border-slate-600 p-1.5 text-center font-bold">${idx + 1}</td>
+              <td class="border border-slate-600 p-1.5 font-bold">${sub}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-bold text-blue-900">${bud.toFixed(2)}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-bold text-slate-900">${est.toFixed(2)}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-black ${bal < 0 ? 'text-rose-700' : 'text-emerald-800'}">${bal.toFixed(2)}</td>
+            </tr>`;
+        });
+        stmtContent.innerHTML = `
+          <table class="w-full text-[11px] border-collapse border border-slate-700">
+            <thead>
+              <tr class="bg-slate-800 text-white font-bold text-center">
+                <th class="border border-slate-600 p-1.5 w-12">S.No</th>
+                <th class="border border-slate-600 p-1.5 text-left">Sub Division</th>
+                <th class="border border-slate-600 p-1.5">Budget Allotted (₹ Lakhs)</th>
+                <th class="border border-slate-600 p-1.5">Proposed Estimate (₹ Lakhs)</th>
+                <th class="border border-slate-600 p-1.5">Balance / Variance (₹ Lakhs)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-900 text-amber-300 font-black">
+                <td colspan="2" class="border border-slate-600 p-1.5 text-right pr-3">TOTAL BUDGET:</td>
+                <td class="border border-slate-600 p-1.5 text-right">${totBud.toFixed(2)}</td>
+                <td class="border border-slate-600 p-1.5 text-right text-white">${totEst.toFixed(2)}</td>
+                <td class="border border-slate-600 p-1.5 text-right ${totBal < 0 ? 'text-rose-400' : 'text-emerald-300'}">${totBal.toFixed(2)}</td>
+              </tr>
+            </tfoot>
+          </table>`;
+      } else {
+        if (modeTag) modeTag.textContent = "Option 2: Subdivision × SH / MDR / ODR / SCR";
+        const cats = ["SH", "MDR", "ODR", "ODR - SCR"];
+        const totCat = { "SH": 0, "MDR": 0, "ODR": 0, "ODR - SCR": 0 };
+        let totAll = 0;
+        let rowsHtml = "";
+        subOrder.forEach((sub, idx) => {
+          const cb = srAdminConfig.categoryBudgets?.[sub] || {};
+          const vSH = parseFloat(cb["SH"]) || 0;
+          const vMDR = parseFloat(cb["MDR"]) || 0;
+          const vODR = parseFloat(cb["ODR"]) || 0;
+          const vSCR = parseFloat(cb["ODR - SCR"]) || 0;
+          const rTot = vSH + vMDR + vODR + vSCR;
+          totCat["SH"] += vSH; totCat["MDR"] += vMDR; totCat["ODR"] += vODR; totCat["ODR - SCR"] += vSCR;
+          totAll += rTot;
+          rowsHtml += `
+            <tr>
+              <td class="border border-slate-600 p-1.5 text-center font-bold">${idx + 1}</td>
+              <td class="border border-slate-600 p-1.5 font-bold">${sub}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-semibold">${vSH.toFixed(2)}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-semibold">${vMDR.toFixed(2)}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-semibold">${vODR.toFixed(2)}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-semibold">${vSCR.toFixed(2)}</td>
+              <td class="border border-slate-600 p-1.5 text-right font-black bg-emerald-50 text-emerald-950">${rTot.toFixed(2)}</td>
+            </tr>`;
+        });
+        stmtContent.innerHTML = `
+          <table class="w-full text-[11px] border-collapse border border-slate-700">
+            <thead>
+              <tr class="bg-slate-800 text-white font-bold text-center">
+                <th class="border border-slate-600 p-1.5 w-12">S.No</th>
+                <th class="border border-slate-600 p-1.5 text-left">Sub Division</th>
+                <th class="border border-slate-600 p-1.5 bg-blue-900">SH Budget (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-cyan-900">MDR Budget (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-amber-900">ODR Budget (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-purple-900">ODR - SCR Budget (₹ L)</th>
+                <th class="border border-slate-600 p-1.5 bg-emerald-900">Total Budget (₹ L)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-900 text-amber-300 font-black">
+                <td colspan="2" class="border border-slate-600 p-1.5 text-right pr-3">TOTAL BUDGET:</td>
+                <td class="border border-slate-600 p-1.5 text-right">${totCat["SH"].toFixed(2)}</td>
+                <td class="border border-slate-600 p-1.5 text-right">${totCat["MDR"].toFixed(2)}</td>
+                <td class="border border-slate-600 p-1.5 text-right">${totCat["ODR"].toFixed(2)}</td>
+                <td class="border border-slate-600 p-1.5 text-right">${totCat["ODR - SCR"].toFixed(2)}</td>
+                <td class="border border-slate-600 p-1.5 text-right text-emerald-300">${totAll.toFixed(2)}</td>
+              </tr>
+            </tfoot>
+          </table>`;
+      }
+    }
+
+    
+    function openSrAbstractWorksModal(subFilter, catFilter) {
+      const isSubUser = (currentUser && currentUser.role === "subdivision");
+      const userSub = isSubUser ? currentUser.subdivision : "ALL";
+      const effectiveSub = isSubUser ? userSub : subFilter;
+
+      const items = srProposals.filter(it => {
+        if (effectiveSub && effectiveSub !== "ALL" && String(it.subDivision || "").toLowerCase() !== effectiveSub.toLowerCase()) return false;
+        if (catFilter && catFilter !== "ALL" && normalizeSrCategoryKey(it.classification) !== catFilter) return false;
+        return true;
+      });
+
+      const subLabel = (!effectiveSub || effectiveSub === "ALL") ? "All Subdivisions" : `${effectiveSub} Subdivision`;
+      const catLabel = (!catFilter || catFilter === "ALL") ? "All Categories (SH / MDR / ODR / ODR - SCR)" : `${catFilter} Category`;
+
+      let totLen = 0, totEst = 0, totCont = 0;
+      const rowsHtml = items.length === 0
+        ? `<tr><td colspan="9" class="ctr p-4 text-slate-500">No proposed works found for this selection.</td></tr>`
+        : items.map((it, idx) => {
+            const l = parseFloat(it.length) || 0;
+            const e = parseFloat(it.estimateAmount) || 0;
+            const c = parseFloat(it.contractValue) || 0;
+            totLen += l; totEst += e; totCont += c;
+            return `
+              <tr>
+                <td class="ctr font-bold">${idx + 1}</td>
+                <td class="ctr font-semibold">${it.subDivision}</td>
+                <td class="ctr">${it.constituency || "-"}</td>
+                <td class="ctr font-bold">${it.classification}</td>
+                <td><strong>${it.nameOfWorkEn}</strong>${it.nameOfWorkTa ? `<br><span class="text-[11px] text-slate-600" style="font-family:'Noto Sans Tamil',sans-serif;">${it.nameOfWorkTa}</span>` : ""}</td>
+                <td class="num font-bold">${l > 0 ? l.toFixed(3) : "-"}</td>
+                <td class="num font-black text-blue-900">₹${e.toFixed(2)}</td>
+                <td class="num font-bold text-emerald-800">₹${c.toFixed(2)}</td>
+                <td class="ctr text-[11px]">${it.prevRenewal || "-"}</td>
+              </tr>`;
+          }).join("");
+
+      const modal = document.getElementById("splitModal");
+      const titleEl = document.getElementById("modalTitle");
+      const bodyEl = document.getElementById("modalBody");
+      if (!modal || !titleEl || !bodyEl) return;
+
+      titleEl.textContent = `Proposed Works Details — ${subLabel} | ${catLabel} (${items.length} Works)`;
+      bodyEl.innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2 bg-amber-50 border border-amber-300 p-2.5 rounded-xl font-bold text-slate-800">
+            <div>
+              <span>Scope: <strong class="text-blue-950">${subLabel}</strong></span> &nbsp;|&nbsp;
+              <span>Class: <strong class="text-blue-950">${catLabel}</strong></span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-blue-100 text-blue-900 px-2.5 py-1 rounded-lg">Length: ${totLen.toFixed(3)} Km</span>
+              <span class="bg-amber-200 text-amber-950 px-2.5 py-1 rounded-lg">Estimate: ₹${totEst.toFixed(2)} Lakhs</span>
+              <span class="bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg">Contract: ₹${totCont.toFixed(2)} Lakhs</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="gov-table">
+              <thead>
+                <tr>
+                  <th>Sl.No</th>
+                  <th>Sub Division</th>
+                  <th>Constituency</th>
+                  <th>Class</th>
+                  <th>Name of Work (English / Tamil)</th>
+                  <th>Length (Km)</th>
+                  <th>Estimate (₹ Lakhs)</th>
+                  <th>Contract (₹ Lakhs)</th>
+                  <th>Previous Renewal</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr class="grand-total">
+                  <td colspan="5" class="ctr">TOTAL (${items.length} Works)</td>
+                  <td class="num">${totLen.toFixed(3)}</td>
+                  <td class="num">₹${totEst.toFixed(2)}</td>
+                  <td class="num">₹${totCont.toFixed(2)}</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      modal.classList.add("open");
+    }
+
     function renderSrProposalModule() {
       const isAdmin = (currentUser && currentUser.role === "admin");
       const isViewer = (currentUser && currentUser.role === "viewer");
@@ -5129,6 +5989,35 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         else actHdr.classList.add("hidden");
       }
 
+      const adminCfgBox = document.getElementById("srSuperAdminBudgetHeadingBox");
+      const absHdrEl = document.getElementById("srAbsSectionHeading");
+      const listHdrEl = document.getElementById("srListSectionHeading");
+      if (adminCfgBox) {
+        adminCfgBox.classList.toggle("hidden", !isAdmin);
+        if (isAdmin && !adminCfgBox.dataset.hydrated) {
+          adminCfgBox.dataset.hydrated = "1";
+          syncSrConfigInputsFromState();
+        }
+      }
+
+      // Apply Super Admin Custom Headings for ALL users (Admin, Subdivision & Viewer)
+      const topBannerTitleEl = document.querySelector("#sectionSrContainer h2");
+      if (topBannerTitleEl) {
+        topBannerTitleEl.textContent = srAdminConfig.customTitle
+          ? srAdminConfig.customTitle
+          : "Special Repairs & Periodical Renewal (SR / PR) Proposal Statement";
+      }
+      if (absHdrEl) {
+        absHdrEl.textContent = srAdminConfig.customAbsHeading
+          ? srAdminConfig.customAbsHeading
+          : "1. Subdivision & Category-Wise Abstract — Amount in ₹ Lakhs";
+      }
+      if (listHdrEl) {
+        listHdrEl.textContent = srAdminConfig.customListHeading
+          ? srAdminConfig.customListHeading
+          : "2. List of Proposed Special Repairs Works";
+      }
+
       if (isAdmin) {
         if (roleLabel) roleLabel.textContent = "Super Admin (All Subdivisions View, Edit & Delete)";
         if (formHeading) formHeading.textContent = "Add / Edit Special Repairs Proposal Work (Super Admin)";
@@ -5136,26 +6025,40 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         if (hdrSubEditBtn) hdrSubEditBtn.classList.remove("hidden");
         if (subSelect) subSelect.disabled = false;
         if (filterSubSelect) filterSubSelect.disabled = false;
-        if (reportSubTitle) reportSubTitle.textContent = "Special Repairs & Periodical Renewal (SR / PR) Proposal Statement & Abstract — Division Master";
+        if (reportSubTitle) {
+          reportSubTitle.textContent = srAdminConfig.customTitle
+            ? srAdminConfig.customTitle
+            : "Special Repairs & Periodical Renewal (SR / PR) Proposal Statement & Abstract — Division Master";
+        }
       } else {
         if (roleLabel) {
-          roleLabel.textContent = srSubUserEditDeleteEnabled
-            ? `${userSub} Subdivision (Add, Upload, Edit & Delete Own Proposals)`
-            : `${userSub} Subdivision (Add & Upload Own Proposals — Edit/Delete Locked by Admin)`;
+          roleLabel.textContent = isViewer
+            ? "Division Viewer (Read-Only View)"
+            : (srSubUserEditDeleteEnabled
+              ? `${userSub} Subdivision (Add, Upload, Edit & Delete Own Proposals)`
+              : `${userSub} Subdivision (Add & Upload Own Proposals — Edit/Delete Locked by Admin)`);
         }
         if (formHeading) formHeading.textContent = `Submit Special Repairs Proposal Work (${userSub} Subdivision)`;
         if (clearAllBtn) clearAllBtn.classList.add("hidden");
         if (hdrSubEditBtn) hdrSubEditBtn.classList.add("hidden");
-        if (subSelect) {
+        if (subSelect && isSubUser) {
           subSelect.value = userSub;
           subSelect.disabled = true;
         }
-        if (filterSubSelect) {
+        if (filterSubSelect && isSubUser) {
           filterSubSelect.value = userSub;
           filterSubSelect.disabled = true;
         }
-        if (reportSubTitle) reportSubTitle.textContent = `Special Repairs & Periodical Renewal (SR / PR) Proposal Statement — ${userSub} Subdivision`;
+        if (reportSubTitle) {
+          reportSubTitle.textContent = srAdminConfig.customTitle
+            ? `${srAdminConfig.customTitle}${isSubUser ? ` — ${userSub} Subdivision` : ""}`
+            : `Special Repairs & Periodical Renewal (SR / PR) Proposal Statement${isSubUser ? ` — ${userSub} Subdivision` : ""}`;
+        }
       }
+
+      const activeBudgetSub = isSubUser ? userSub : (document.getElementById("srSubDiv")?.value || "Trichy");
+      renderSubdivisionAllottedBudgetBox(activeBudgetSub);
+      loadSrPdfFromStorage().then(() => updateSrGuidelinesUiStatus());
 
       const filterSub = isSubUser ? userSub : document.getElementById("srFilterSub").value;
       const filterClass = document.getElementById("srFilterClass").value;
@@ -5225,44 +6128,55 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         grandAbs.TOT.e += rowStats.TOT.e;
         grandAbs.TOT.c += rowStats.TOT.c;
 
-        const cellGroup = g => `
-          <td class="border border-slate-400 p-1">${g.n}</td>
+        const makeSrAmtBtn = (valStr, nCount, subFilter, catFilter, extraCls = "") => {
+          if (!nCount || nCount <= 0) return `<span class="text-slate-400">${valStr}</span>`;
+          return `<button type="button" onclick="openSrAbstractWorksModal('${subFilter}', '${catFilter}')" title="Click to view ${nCount} proposed work(s)" class="underline decoration-dotted hover:decoration-solid text-blue-800 hover:text-indigo-950 font-bold cursor-pointer px-1 rounded hover:bg-amber-200/80 transition ${extraCls}">${valStr}</button>`;
+        };
+
+        const cellGroup = (g, catKey) => `
+          <td class="border border-slate-400 p-1">${makeSrAmtBtn(String(g.n), g.n, subName, catKey)}</td>
           <td class="border border-slate-400 p-1">${g.l.toFixed(2)}</td>
-          <td class="border border-slate-400 p-1">${g.e.toFixed(2)}</td>
-          <td class="border border-slate-400 p-1">${g.c.toFixed(2)}</td>`;
+          <td class="border border-slate-400 p-1">${makeSrAmtBtn(g.e.toFixed(2), g.n, subName, catKey)}</td>
+          <td class="border border-slate-400 p-1">${makeSrAmtBtn(g.c.toFixed(2), g.n, subName, catKey)}</td>`;
 
         const tr = document.createElement("tr");
         tr.className = "hover:bg-amber-50/50";
         tr.innerHTML = `
           <td class="border border-slate-400 p-1 font-bold">${absSno++}</td>
           <td class="border border-slate-400 p-1 font-bold text-left pl-2">${subName}</td>
-          ${cellGroup(rowStats.SH)}
-          ${cellGroup(rowStats.MDR)}
-          ${cellGroup(rowStats.ODR)}
-          ${cellGroup(rowStats["ODR - SCR"])}
-          <td class="border border-slate-400 p-1 font-black bg-emerald-50">${rowStats.TOT.n}</td>
+          ${cellGroup(rowStats.SH, "SH")}
+          ${cellGroup(rowStats.MDR, "MDR")}
+          ${cellGroup(rowStats.ODR, "ODR")}
+          ${cellGroup(rowStats["ODR - SCR"], "ODR - SCR")}
+          <td class="border border-slate-400 p-1 font-black bg-emerald-50">${makeSrAmtBtn(String(rowStats.TOT.n), rowStats.TOT.n, subName, "ALL", "font-black text-emerald-950")}</td>
           <td class="border border-slate-400 p-1 font-black bg-emerald-50">${rowStats.TOT.l.toFixed(2)}</td>
-          <td class="border border-slate-400 p-1 font-black bg-emerald-50">${rowStats.TOT.e.toFixed(2)}</td>
-          <td class="border border-slate-400 p-1 font-black bg-emerald-50">${rowStats.TOT.c.toFixed(2)}</td>
+          <td class="border border-slate-400 p-1 font-black bg-emerald-50">${makeSrAmtBtn(rowStats.TOT.e.toFixed(2), rowStats.TOT.n, subName, "ALL", "font-black text-emerald-950")}</td>
+          <td class="border border-slate-400 p-1 font-black bg-emerald-50">${makeSrAmtBtn(rowStats.TOT.c.toFixed(2), rowStats.TOT.n, subName, "ALL", "font-black text-emerald-950")}</td>
         `;
         absBody.appendChild(tr);
       });
 
-      const footGroup = g => `
-        <td class="border border-slate-600 p-1.5">${g.n}</td>
+      const makeSrFootBtn = (valStr, nCount, catFilter, extraCls = "") => {
+        if (!nCount || nCount <= 0) return `<span>${valStr}</span>`;
+        return `<button type="button" onclick="openSrAbstractWorksModal('ALL', '${catFilter}')" title="Click to view ${nCount} proposed work(s)" class="underline decoration-dotted hover:decoration-solid text-amber-300 hover:text-white font-black cursor-pointer px-1 rounded hover:bg-slate-700 transition ${extraCls}">${valStr}</button>`;
+      };
+
+      const footGroup = (g, catKey) => `
+        <td class="border border-slate-600 p-1.5">${makeSrFootBtn(String(g.n), g.n, catKey)}</td>
         <td class="border border-slate-600 p-1.5">${g.l.toFixed(2)}</td>
-        <td class="border border-slate-600 p-1.5">${g.e.toFixed(2)}</td>
-        <td class="border border-slate-600 p-1.5">${g.c.toFixed(2)}</td>`;
+        <td class="border border-slate-600 p-1.5">${makeSrFootBtn(g.e.toFixed(2), g.n, catKey)}</td>
+        <td class="border border-slate-600 p-1.5">${makeSrFootBtn(g.c.toFixed(2), g.n, catKey)}</td>`;
 
       absFoot.innerHTML = `
         <tr class="bg-slate-900 text-white font-black">
           <td colspan="2" class="border border-slate-600 p-1.5 text-right pr-3">TOTAL:</td>
-          ${footGroup(grandAbs.SH)}
-          ${footGroup(grandAbs.MDR)}
-          ${footGroup(grandAbs.ODR)}
-          ${footGroup(grandAbs["ODR - SCR"])}
-          ${footGroup(grandAbs.TOT)}
+          ${footGroup(grandAbs.SH, "SH")}
+          ${footGroup(grandAbs.MDR, "MDR")}
+          ${footGroup(grandAbs.ODR, "ODR")}
+          ${footGroup(grandAbs["ODR - SCR"], "ODR - SCR")}
+          ${footGroup(grandAbs.TOT, "ALL")}
         </tr>`;
+      renderSrBudgetStatement(subOrder, visibleBase);
 
       // 2. Render Detailed Proposal Rows (`Data`)
       const dataBody = document.getElementById("srDataRows");
@@ -5376,6 +6290,15 @@ input:not([type=file]):focus,select:focus,textarea:focus{
 
       if (!roadNameEn) {
         showToast("Please enter or select a Road Name!", true);
+        return;
+      }
+
+      const exclIdx = editIdx !== "" ? parseInt(editIdx) : -1;
+      const budCheck = getBudgetCheckForProposal(subDivision, classification, estimateAmount, exclIdx);
+      if (budCheck.enforced && !budCheck.allowed) {
+        const msg = `⛔ BUDGET LIMIT EXCEEDED (${budCheck.label})!\n\nAllotted Budget: ₹${budCheck.allotted.toFixed(2)} Lakhs\nAlready Used: ₹${budCheck.used.toFixed(2)} Lakhs\nAvailable Balance: ₹${budCheck.balance.toFixed(2)} Lakhs\nYour Entry: ₹${estimateAmount.toFixed(2)} Lakhs (Total would be ₹${budCheck.totalAfter.toFixed(2)} Lakhs)\n\nBudget allotment exceeded!`;
+        alert(msg);
+        showToast(`Budget Exceeded! Max available for ${budCheck.label}: ₹${budCheck.balance.toFixed(2)} Lakhs`, true);
         return;
       }
 
@@ -5539,12 +6462,43 @@ Do you still want to add this work to the proposal list?`)) {
             });
           }
           if (imported.length > 0) {
-            if (isSubUser) {
-              // Keep other subdivisions' proposals intact, replace only this subdivision's proposals
-              srProposals = srProposals.filter(x => x.subDivision.toLowerCase() !== userSub.toLowerCase()).concat(imported);
-            } else {
-              srProposals = imported;
+            const candidateList = isSubUser
+              ? srProposals.filter(x => x.subDivision.toLowerCase() !== userSub.toLowerCase()).concat(imported)
+              : imported;
+
+            // Validate against fixed budget allotment
+            const subsToVerify = isSubUser ? [userSub] : ["Trichy", "Lalgudi", "Srirangam", "Thiruverumbur", "Manapparai"];
+            for (const sName of subsToVerify) {
+              if (srAdminConfig.budgetMode === "category") {
+                for (const cKey of ["SH", "MDR", "ODR", "ODR - SCR"]) {
+                  const allot = parseFloat(srAdminConfig.categoryBudgets?.[sName]?.[cKey]) || 0;
+                  if (allot > 0) {
+                    const totCatEst = candidateList
+                      .filter(x => x.subDivision.toLowerCase() === sName.toLowerCase() && normalizeSrCategoryKey(x.classification) === cKey)
+                      .reduce((a, b) => a + (parseFloat(b.estimateAmount) || 0), 0);
+                    if (totCatEst > allot + 0.001) {
+                      alert(`⛔ EXCEL UPLOAD BLOCKED — BUDGET EXCEEDED!\n\n${sName} Subdivision (${cKey}):\nAllotted Budget: ₹${allot.toFixed(2)} Lakhs\nExcel Total Estimate: ₹${totCatEst.toFixed(2)} Lakhs\n\nBudget allotment exceeded!`);
+                      showToast(`Upload blocked: ${sName} (${cKey}) exceeds allotted ₹${allot.toFixed(2)} L!`, true);
+                      return;
+                    }
+                  }
+                }
+              } else {
+                const allot = parseFloat(srAdminConfig.subdivisionBudgets?.[sName]) || 0;
+                if (allot > 0) {
+                  const totSubEst = candidateList
+                    .filter(x => x.subDivision.toLowerCase() === sName.toLowerCase())
+                    .reduce((a, b) => a + (parseFloat(b.estimateAmount) || 0), 0);
+                  if (totSubEst > allot + 0.001) {
+                    alert(`⛔ EXCEL UPLOAD BLOCKED — BUDGET EXCEEDED!\n\n${sName} Subdivision:\nAllotted Budget: ₹${allot.toFixed(2)} Lakhs\nExcel Total Estimate: ₹${totSubEst.toFixed(2)} Lakhs\n\nBudget allotment exceeded!`);
+                    showToast(`Upload blocked: ${sName} exceeds allotted ₹${allot.toFixed(2)} L!`, true);
+                    return;
+                  }
+                }
+              }
             }
+
+            srProposals = candidateList;
             await syncSrProposalsToCloud();
             renderSrProposalModule();
             renderHubStats();
