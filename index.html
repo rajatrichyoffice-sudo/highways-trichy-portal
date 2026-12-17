@@ -8,6 +8,8 @@
   <!-- xlsx-js-style supports both standard XLSX read/write and styled A3 Excel export -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- Supabase Cloud Database Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -101,35 +103,54 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm 8mm 12mm 8mm;
+        margin: 8mm 6mm 8mm 6mm;
       }
-      body * {
-        visibility: hidden;
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
       }
-      #bookletPrintArea, #bookletPrintArea *, #abstractPrintArea, #abstractPrintArea *, #formsPrintWorkspace, #formsPrintWorkspace *, #srPrintArea, #srPrintArea * {
-        visibility: visible;
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
       }
-      #bookletPrintArea, #abstractPrintArea, #formsPrintWorkspace, #srPrintArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        background: white;
+      body > *:not(#bookletPrintArea):not(#dashboardScreen) {
+        display: none !important;
+      }
+      body.printing-booklet #dashboardScreen {
+        display: none !important;
+      }
+      body.printing-booklet #bookletPrintArea {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
       }
       .no-print, .no-print-col { display: none !important; }
       .road-booklet-page {
-        page-break-before: always;
-        break-before: page;
-        page-break-inside: auto;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: auto !important;
+        margin: 0 !important;
+        padding: 4px 2px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        border-bottom: none !important;
       }
-      .road-booklet-page:first-child {
-        page-break-before: avoid;
-        break-before: avoid;
+      .road-booklet-page:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
       }
-      thead { display: table-header-group; }
-      tr { page-break-inside: avoid; page-break-after: auto; }
+      thead { display: table-header-group !important; }
+      tr { page-break-inside: avoid !important; page-break-after: auto !important; }
     }
   </style>
 <style id="ui-enhance">
@@ -872,7 +893,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       <div class="flex flex-wrap justify-between items-center gap-2 bg-white p-3 rounded-xl border border-slate-200">
         <div class="text-xs font-bold text-slate-700 flex items-center gap-2">
           <span>Current Scope:</span>
-          <span id="chartScopeBadge" class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-lg font-black">Division Level</span>
+          <span id="chartScopeBadge" class="bg-amber-400 text-slate-950 border border-amber-200 px-3 py-1 rounded-lg font-black shadow-xs">Division Level</span>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="triggerBookletPrint('print')" class="bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-xl text-xs font-black shadow flex items-center gap-1.5 transition">Print / Save as PDF (All Roads A4 Portrait)</button>
@@ -3369,13 +3390,13 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       if (scopeBadge) {
         if (selectedSec !== "ALL") {
           scopeBadge.innerText = `${selectedSec} Section Limit`;
-          scopeBadge.className = "bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg font-black";
+          scopeBadge.className = "bg-indigo-600 text-white border border-indigo-300 px-3 py-1 rounded-lg font-black shadow-xs";
         } else if (selectedSub !== "ALL") {
           scopeBadge.innerText = `${selectedSub} Subdivision Limit`;
-          scopeBadge.className = "bg-blue-100 text-blue-800 px-2.5 py-1 rounded-lg font-black";
+          scopeBadge.className = "bg-sky-500 text-slate-950 border border-sky-200 px-3 py-1 rounded-lg font-black shadow-xs";
         } else {
           scopeBadge.innerText = "Division Level (All Roads)";
-          scopeBadge.className = "bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg font-black";
+          scopeBadge.className = "bg-emerald-400 text-slate-950 border border-emerald-200 px-3 py-1 rounded-lg font-black shadow-xs";
         }
       }
 
@@ -4061,12 +4082,15 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         const numVal = Number(val) || 0;
         const txt = numVal > 0.0004 ? numVal.toFixed(3) : "-";
         if (numVal <= 0.0004) {
-          return `<td class="p-1 border ${isDarkFoot ? 'border-slate-600' : 'border-slate-300'} ${extraCls}">${isDarkFoot ? '0.000' : '-'}</td>`;
+          return `<td class="p-1 border ${isDarkFoot ? 'border-slate-600 text-slate-200 font-bold' : 'border-slate-300 text-slate-600 font-semibold'} ${extraCls}">${isDarkFoot ? '0.000' : '-'}</td>`;
         }
-        const safeSec = String(secKey).replace(/'/g, "\'");
+        const safeSec = String(secKey).replace(/'/g, "\\'");
+        const isAmberGold = extraCls.includes("bg-amber-400");
         const btnCls = isDarkFoot
-          ? "underline decoration-dotted hover:decoration-solid text-amber-300 hover:text-white font-black cursor-pointer px-1 rounded hover:bg-slate-700 transition"
-          : "underline decoration-dotted hover:decoration-solid text-blue-800 hover:text-indigo-950 font-bold cursor-pointer px-1 rounded hover:bg-amber-200/80 transition";
+          ? (isAmberGold
+              ? "underline decoration-dotted hover:decoration-solid text-slate-950 hover:text-black font-black cursor-pointer px-1 rounded hover:bg-amber-300 transition"
+              : "underline decoration-dotted hover:decoration-solid text-amber-200 hover:text-white font-black cursor-pointer px-1 rounded hover:bg-white/10 transition")
+          : "underline decoration-dotted hover:decoration-solid text-slate-900 hover:text-blue-900 font-extrabold cursor-pointer px-1 rounded hover:bg-amber-200/80 transition";
         return `<td class="p-1 border ${isDarkFoot ? 'border-slate-600' : 'border-slate-300'} ${extraCls}"><button type="button" onclick="openEligibleAgeBreakdownModal('${safeSec}', '${bucketKey}', '${catKey}')" title="Click to view road & stretch details (${txt} Km)" class="${btnCls}">${txt}</button></td>`;
       };
 
@@ -4667,7 +4691,20 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       const years = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
       const stepKm = 0.2;
       const totalPages = list.length;
-      let html = `<div style="font-family: sans-serif; color: #1e293b; background: white;">`;
+      const legendItems = [
+        ["Widening & Strengthening", "#047857"],
+        ["Widening", "#0891b2"],
+        ["Strengthening", "#f59e0b"],
+        ["IRQP", "#9333ea"],
+        ["Special Repairs (SR)", "#ea580c"],
+        ["Periodical Renewal (PR)", "#3b82f6"]
+      ];
+      const legendHtml = legendItems.map(([lbl, hex]) =>
+        `<span style="display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:700;color:#1e293b;">` +
+        `<span style="display:inline-block;width:9px;height:9px;background:${hex} !important;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></span>${lbl}</span>`
+      ).join("&nbsp;&nbsp;");
+
+      let html = `<div style="font-family:'Inter','Noto Sans Tamil',sans-serif;color:#0f172a;background:#ffffff;">`;
 
       list.forEach((road, index) => {
         const pageNum = index + 1;
@@ -4676,48 +4713,460 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         const roadWorks = worksHistory.filter(w => String(w.roadId) === String(road.id));
 
         html += `
-          <div class="road-booklet-page" style="box-sizing: border-box; padding: 12px 10px; min-height: 1040px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 2px dashed #cbd5e1;">
-            <div>
-              <div style="text-align: center; border-bottom: 2px solid #1e40af; padding-bottom: 8px; margin-bottom: 10px;">
-                <h1 style="font-size: 13px; font-weight: 900; text-transform: uppercase; margin: 0;">HIGHWAYS DEPARTMENT, TAMIL NADU</h1>
-                <h2 style="font-size: 11px; font-weight: 700; color: #475569; margin: 2px 0 0 0; text-transform: uppercase;">Construction & Maintenance, Tiruchirappalli Division</h2>
-                <div style="display: inline-block; background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 9999px; border: 1px solid #bfdbfe; margin-top: 5px;">
-                  [${road.cat}] ${road.name} &nbsp;|&nbsp; Limits: Km ${toFixedNum(chartStart, 3)} - ${toFixedNum(chartEnd, 3)} &nbsp;|&nbsp; Length: ${toFixedNum(currentTotalLen, 3)} Km
-                </div>
+          <div class="road-booklet-page" style="box-sizing:border-box;padding:6px 4px;background:#ffffff;">
+            <div style="text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:5px;margin-bottom:6px;">
+              <h1 style="font-size:12px;font-weight:900;text-transform:uppercase;margin:0;color:#0f172a;">HIGHWAYS DEPARTMENT, TAMIL NADU</h1>
+              <h2 style="font-size:10px;font-weight:700;color:#334155;margin:1px 0 0 0;text-transform:uppercase;">Construction &amp; Maintenance, Tiruchirappalli Division</h2>
+              <div style="display:inline-block;background:#eff6ff !important;color:#1e3a8a;font-size:10px;font-weight:800;padding:2px 10px;border-radius:9999px;border:1px solid #93c5fd;margin-top:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
+                [${road.cat}] ${road.name} &nbsp;|&nbsp; Limits: Km ${toFixedNum(chartStart, 3)} - ${toFixedNum(chartEnd, 3)} &nbsp;|&nbsp; Length: ${toFixedNum(currentTotalLen, 3)} Km
               </div>
-              <table style="width: 100%; border-collapse: collapse; font-size: 9px; text-align: center; border: 1px solid #94a3b8; margin-bottom: 8px;">
-                <thead>
-                  <tr style="background: #e2e8f0; color: #0f172a; font-weight: 800; text-transform: uppercase;">
-                    <th style="border: 1px solid #94a3b8; padding: 4px 2px; width: 85px;">Chainage</th>
-                    ${years.map(yr => `<th style="border: 1px solid #94a3b8; padding: 4px 2px;">${yr}</th>`).join('')}
-                  </tr>
-                </thead>
-                <tbody>`;
+              <div style="margin-top:4px;text-align:center;">${legendHtml}</div>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:8.5px;text-align:center;border:1px solid #64748b;margin-bottom:5px;">
+              <thead>
+                <tr style="background:#0f172a !important;color:#ffffff !important;font-weight:800;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact;">
+                  <th style="border:1px solid #64748b;padding:3px 2px;width:78px;background:#0f172a !important;color:#fff !important;">Chainage</th>
+                  ${years.map(yr => `<th style="border:1px solid #64748b;padding:3px 2px;background:#0f172a !important;color:#fff !important;">${yr}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>`;
 
         for (let km = Math.floor(chartStart * 5) / 5; km < chartEnd - 0.001; km = Math.round((km + stepKm) * 10) / 10) {
           let bStart = km;
           let bEnd = Math.min(chartEnd, Math.round((km + stepKm) * 10) / 10);
-          html += `<tr><td style="border: 1px solid #94a3b8; padding: 2.5px 2px; font-weight: 800; background: #f8fafc;">${formatFurlong(bStart)} - ${formatFurlong(bEnd)}</td>`;
+          html += `<tr><td style="border:1px solid #94a3b8;padding:2px 2px;font-weight:800;background:#f1f5f9 !important;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact;">${formatFurlong(bStart)} - ${formatFurlong(bEnd)}</td>`;
           years.forEach(yr => {
             let matched = roadWorks.find(w => w.year === yr && Math.max(bStart, parseFloat(w.from) || 0) < Math.min(bEnd, parseFloat(w.to) || 0));
             if (matched) {
               let colorBg = typeHexMap[matched.type] || "#047857";
-              html += `<td style="border: 1px solid #94a3b8; padding: 2px 1px; font-weight: 800; font-size: 7.5px; background: ${colorBg}; color: white;">${matched.scheme}</td>`;
+              html += `<td style="border:1px solid #64748b;padding:2px 1px;font-weight:800;font-size:7.5px;background:${colorBg} !important;color:#ffffff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;">${matched.scheme}</td>`;
             } else {
-              html += `<td style="border: 1px solid #94a3b8; padding: 2.5px 2px; color: #cbd5e1;">—</td>`;
+              html += `<td style="border:1px solid #cbd5e1;padding:2px 2px;color:#94a3b8;background:#ffffff;">—</td>`;
             }
           });
           html += `</tr>`;
         }
-        html += `</tbody></table></div>
-            <div style="border-top: 1px solid #94a3b8; padding-top: 6px; font-size: 8.5px; color: #475569; display: flex; justify-content: space-between;">
-              <span>Highways Department Trichy (C&M) - ${viewLabel}</span>
+        html += `</tbody></table>
+            <div style="border-top:1px solid #94a3b8;padding-top:3px;font-size:8px;color:#475569;display:flex;justify-content:space-between;">
+              <span>Highways Department Trichy (C&amp;M) — ${viewLabel}</span>
               <span>Page ${pageNum} of ${totalPages}</span>
             </div>
           </div>`;
       });
       html += `</div>`;
       return html;
+    }
+
+    function hexToRgbTuple(hex) {
+      const clean = String(hex || "#047857").replace("#", "");
+      const num = parseInt(clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function sanitizePdfText(str) {
+      return String(str || "")
+        .replace(/\uFB00/g, "ff")
+        .replace(/\uFB01/g, "fi")
+        .replace(/\uFB02/g, "fl")
+        .replace(/\uFB03/g, "ffi")
+        .replace(/\uFB04/g, "ffl")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, "-")
+        .replace(/\u00A0/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function generateFastVectorBookletPdf(list, filename) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("Vector PDF library loading... Falling back to Save as PDF.", true);
+        return false;
+      }
+      const { jsPDF } = window.jspdf;
+      const years = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
+      const stepKm = 0.2;
+      const totalRoads = list.length;
+
+      const CAT_LABELS = {
+        SH: "State Highway Roads",
+        MDR: "Major District Roads",
+        ODR: "Other District Roads",
+        SCR: "Sugar Cane Roads"
+      };
+      const CAT_COLORS = {
+        SH: [30, 58, 138],
+        MDR: [14, 116, 144],
+        ODR: [180, 83, 9],
+        SCR: [107, 33, 168]
+      };
+
+      const legendItems = [
+        ["W&S", "#047857"],
+        ["Widening", "#0891b2"],
+        ["Strengthening", "#f59e0b"],
+        ["IRQP", "#9333ea"],
+        ["SR", "#ea580c"],
+        ["PR", "#3b82f6"]
+      ];
+
+      function drawCategoryDividerPage(doc, catCode) {
+        const label = CAT_LABELS[catCode] || (catCode + " Roads");
+        const rgb = CAT_COLORS[catCode] || [15, 23, 42];
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+
+        // Subtle clean frame
+        doc.setDrawColor(rgb[0], rgb[1], rgb[2]);
+        doc.setLineWidth(1.2);
+        doc.rect(12, 12, pageW - 24, pageH - 24);
+        doc.setLineWidth(0.35);
+        doc.rect(14.5, 14.5, pageW - 29, pageH - 29);
+
+        // Top header
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(15, 23, 42);
+        doc.text("HIGHWAYS DEPARTMENT, TAMIL NADU", pageW / 2, 42, { align: "center" });
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text("Construction & Maintenance — Tiruchirappalli Division", pageW / 2, 49, { align: "center" });
+
+        // Center banner
+        doc.setFillColor(rgb[0], rgb[1], rgb[2]);
+        doc.roundedRect(24, pageH / 2 - 22, pageW - 48, 36, 4, 4, "F");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(26);
+        doc.setTextColor(255, 255, 255);
+        doc.text(label.toUpperCase(), pageW / 2, pageH / 2 - 1, { align: "center", maxWidth: pageW - 58 });
+
+        doc.setFontSize(11);
+        doc.setTextColor(254, 240, 138);
+        doc.text(`Category: ${catCode}`, pageW / 2, pageH / 2 + 8.5, { align: "center" });
+
+        // Bottom note
+        doc.setFontSize(8.5);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(100, 116, 139);
+        doc.text("Visual Road Chart Booklet", pageW / 2, pageH - 26, { align: "center" });
+      }
+
+      // Build main content doc first to know exact Start & End page numbers for each road (EXCLUDING Index & Category Label pages)
+      const contentDoc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+      const indexEntries = [];
+
+      list.forEach((road, idx) => {
+        if (idx > 0) contentDoc.addPage("a4", "portrait");
+
+        const startPageLocal = contentDoc.internal.getNumberOfPages();
+        const { chartStart, chartEnd, viewLabel } = getRoadLimitsForUser(road);
+        const currentTotalLen = Math.round((chartEnd - chartStart) * 1000) / 1000;
+        const roadWorks = worksHistory.filter(w => String(w.roadId) === String(road.id));
+        const cleanRoadName = sanitizePdfText(road.name);
+
+        // Top Header Band
+        contentDoc.setFont("helvetica", "bold");
+        contentDoc.setFontSize(11);
+        contentDoc.setTextColor(15, 23, 42);
+        contentDoc.text("HIGHWAYS DEPARTMENT, TAMIL NADU", 105, 10, { align: "center" });
+
+        contentDoc.setFontSize(8.5);
+        contentDoc.setTextColor(51, 65, 85);
+        contentDoc.text("Construction & Maintenance — Tiruchirappalli Division", 105, 14.5, { align: "center" });
+
+        // Road title pill
+        contentDoc.setFillColor(239, 246, 255);
+        contentDoc.setDrawColor(147, 197, 253);
+        contentDoc.roundedRect(8, 17, 194, 7, 2, 2, "FD");
+        contentDoc.setFontSize(8);
+        contentDoc.setTextColor(30, 58, 138);
+        const titleTxt = `[${road.cat}] ${cleanRoadName}  |  Km ${toFixedNum(chartStart, 3)} - ${toFixedNum(chartEnd, 3)}  |  Length: ${toFixedNum(currentTotalLen, 3)} Km`;
+        contentDoc.text(titleTxt, 105, 21.8, { align: "center", maxWidth: 188 });
+
+        // Color Legend Row
+        let lx = 26;
+        contentDoc.setFontSize(6.8);
+        legendItems.forEach(([lbl, hex]) => {
+          const [r, g, b] = hexToRgbTuple(hex);
+          contentDoc.setFillColor(r, g, b);
+          contentDoc.rect(lx, 26.2, 3.2, 3.2, "F");
+          contentDoc.setTextColor(30, 41, 59);
+          contentDoc.text(lbl, lx + 4.2, 28.8);
+          lx += (lbl.length > 8 ? 30 : (lbl.length > 4 ? 22 : 16));
+        });
+
+        // Build rows & cell color matrix
+        const bodyRows = [];
+        const cellColors = [];
+        for (let km = Math.floor(chartStart * 5) / 5; km < chartEnd - 0.001; km = Math.round((km + stepKm) * 10) / 10) {
+          const bStart = km;
+          const bEnd = Math.min(chartEnd, Math.round((km + stepKm) * 10) / 10);
+          const row = [`${formatFurlong(bStart)} - ${formatFurlong(bEnd)}`];
+          const cRow = [null];
+          years.forEach(yr => {
+            const matched = roadWorks.find(w => w.year === yr && Math.max(bStart, parseFloat(w.from) || 0) < Math.min(bEnd, parseFloat(w.to) || 0));
+            if (matched) {
+              row.push(sanitizePdfText(matched.scheme || "WORK"));
+              cRow.push(hexToRgbTuple(typeHexMap[matched.type] || "#047857"));
+            } else {
+              row.push("-");
+              cRow.push(null);
+            }
+          });
+          bodyRows.push(row);
+          cellColors.push(cRow);
+        }
+
+        contentDoc.autoTable({
+          startY: 31.5,
+          margin: { left: 8, right: 8, top: 8, bottom: 10 },
+          head: [["Chainage", ...years]],
+          body: bodyRows,
+          theme: "grid",
+          styles: {
+            fontSize: 6.5,
+            cellPadding: 1.1,
+            halign: "center",
+            valign: "middle",
+            lineColor: [148, 163, 184],
+            lineWidth: 0.15,
+            textColor: [100, 116, 139]
+          },
+          headStyles: {
+            fillColor: [15, 23, 42],
+            textColor: [255, 255, 255],
+            fontStyle: "bold",
+            fontSize: 7
+          },
+          columnStyles: {
+            0: { cellWidth: 23, fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: "bold" }
+          },
+          didParseCell: function(data) {
+            if (data.section === "body" && data.column.index > 0) {
+              const rgb = cellColors[data.row.index]?.[data.column.index];
+              if (rgb) {
+                data.cell.styles.fillColor = rgb;
+                data.cell.styles.textColor = [255, 255, 255];
+                data.cell.styles.fontStyle = "bold";
+              }
+            }
+          }
+        });
+
+        const endPageLocal = contentDoc.internal.getNumberOfPages();
+        indexEntries.push({
+          sno: idx + 1,
+          name: `[${road.cat}] ${cleanRoadName} (Km ${formatFurlong(chartStart)} - ${formatFurlong(chartEnd)})`,
+          startPageLocal,
+          endPageLocal,
+          viewLabel
+        });
+      });
+
+      const includeIndex = (list.length > 1);
+      const totalChartPages = contentDoc.internal.getNumberOfPages();
+
+      // Build Final PDF: Index pages FIRST, then Category Label divider pages + Road Chart pages
+      // Page numbers are ONLY added to actual Road Chart pages (1..totalChartPages)
+      const finalDoc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+
+      if (includeIndex) {
+        finalDoc.setFont("helvetica", "bold");
+        finalDoc.setFontSize(12);
+        finalDoc.setTextColor(15, 23, 42);
+        finalDoc.text("HIGHWAYS DEPARTMENT, TAMIL NADU", 105, 10, { align: "center" });
+        finalDoc.setFontSize(9);
+        finalDoc.setTextColor(51, 65, 85);
+        finalDoc.text("Construction & Maintenance — Tiruchirappalli Division", 105, 14.5, { align: "center" });
+        finalDoc.setFontSize(9.5);
+        finalDoc.setTextColor(30, 58, 138);
+        finalDoc.text(`ROAD CHART BOOKLET — INDEX (${totalRoads} Roads)`, 105, 19.5, { align: "center" });
+
+        finalDoc.autoTable({
+          startY: 22,
+          margin: { left: 8, right: 8, top: 14, bottom: 10 },
+          head: [["S.No.", "Name of Road (with Chainage)", "Page Start", "Page End"]],
+          body: indexEntries.map(e => [
+            e.sno,
+            e.name,
+            e.startPageLocal,
+            e.endPageLocal
+          ]),
+          theme: "grid",
+          styles: {
+            font: "helvetica",
+            fontSize: 7.2,
+            cellPadding: 1.8,
+            valign: "middle",
+            overflow: "linebreak",
+            lineColor: [148, 163, 184],
+            lineWidth: 0.15,
+            textColor: [15, 23, 42]
+          },
+          headStyles: {
+            fillColor: [15, 23, 42],
+            textColor: [255, 255, 255],
+            fontStyle: "bold",
+            halign: "center"
+          },
+          columnStyles: {
+            0: { cellWidth: 13, halign: "center", fontStyle: "bold" },
+            1: { cellWidth: 139, halign: "left", overflow: "linebreak" },
+            2: { cellWidth: 21, halign: "center", fontStyle: "bold" },
+            3: { cellWidth: 21, halign: "center", fontStyle: "bold" }
+          }
+        });
+
+        // Track actual chart page number (excluding Index & Category Divider pages)
+        let lastCat = null;
+        let currentChartPageNum = 0;
+
+        list.forEach((road) => {
+          const catCode = String(road.cat || "ODR").toUpperCase().trim();
+          if (catCode !== lastCat) {
+            finalDoc.addPage("a4", "portrait");
+            drawCategoryDividerPage(finalDoc, catCode);
+            lastCat = catCode;
+          }
+
+          finalDoc.addPage("a4", "portrait");
+          const pageBeforeRoad = finalDoc.internal.getNumberOfPages();
+
+          const { chartStart, chartEnd } = getRoadLimitsForUser(road);
+          const currentTotalLen = Math.round((chartEnd - chartStart) * 1000) / 1000;
+          const roadWorks = worksHistory.filter(w => String(w.roadId) === String(road.id));
+          const cleanRoadName = sanitizePdfText(road.name);
+
+          finalDoc.setFont("helvetica", "bold");
+          finalDoc.setFontSize(11);
+          finalDoc.setTextColor(15, 23, 42);
+          finalDoc.text("HIGHWAYS DEPARTMENT, TAMIL NADU", 105, 10, { align: "center" });
+
+          finalDoc.setFontSize(8.5);
+          finalDoc.setTextColor(51, 65, 85);
+          finalDoc.text("Construction & Maintenance — Tiruchirappalli Division", 105, 14.5, { align: "center" });
+
+          finalDoc.setFillColor(239, 246, 255);
+          finalDoc.setDrawColor(147, 197, 253);
+          finalDoc.roundedRect(8, 17, 194, 7, 2, 2, "FD");
+          finalDoc.setFontSize(8);
+          finalDoc.setTextColor(30, 58, 138);
+          const titleTxt = `[${road.cat}] ${cleanRoadName}  |  Km ${toFixedNum(chartStart, 3)} - ${toFixedNum(chartEnd, 3)}  |  Length: ${toFixedNum(currentTotalLen, 3)} Km`;
+          finalDoc.text(titleTxt, 105, 21.8, { align: "center", maxWidth: 188 });
+
+          let lx = 26;
+          finalDoc.setFontSize(6.8);
+          legendItems.forEach(([lbl, hex]) => {
+            const [r, g, b] = hexToRgbTuple(hex);
+            finalDoc.setFillColor(r, g, b);
+            finalDoc.rect(lx, 26.2, 3.2, 3.2, "F");
+            finalDoc.setTextColor(30, 41, 59);
+            finalDoc.text(lbl, lx + 4.2, 28.8);
+            lx += (lbl.length > 8 ? 30 : (lbl.length > 4 ? 22 : 16));
+          });
+
+          const bodyRows = [];
+          const cellColors = [];
+          for (let km = Math.floor(chartStart * 5) / 5; km < chartEnd - 0.001; km = Math.round((km + stepKm) * 10) / 10) {
+            const bStart = km;
+            const bEnd = Math.min(chartEnd, Math.round((km + stepKm) * 10) / 10);
+            const row = [`${formatFurlong(bStart)} - ${formatFurlong(bEnd)}`];
+            const cRow = [null];
+            years.forEach(yr => {
+              const matched = roadWorks.find(w => w.year === yr && Math.max(bStart, parseFloat(w.from) || 0) < Math.min(bEnd, parseFloat(w.to) || 0));
+              if (matched) {
+                row.push(sanitizePdfText(matched.scheme || "WORK"));
+                cRow.push(hexToRgbTuple(typeHexMap[matched.type] || "#047857"));
+              } else {
+                row.push("-");
+                cRow.push(null);
+              }
+            });
+            bodyRows.push(row);
+            cellColors.push(cRow);
+          }
+
+          finalDoc.autoTable({
+            startY: 31.5,
+            margin: { left: 8, right: 8, top: 8, bottom: 10 },
+            head: [["Chainage", ...years]],
+            body: bodyRows,
+            theme: "grid",
+            styles: {
+              fontSize: 6.5,
+              cellPadding: 1.1,
+              halign: "center",
+              valign: "middle",
+              lineColor: [148, 163, 184],
+              lineWidth: 0.15,
+              textColor: [100, 116, 139]
+            },
+            headStyles: {
+              fillColor: [15, 23, 42],
+              textColor: [255, 255, 255],
+              fontStyle: "bold",
+              fontSize: 7
+            },
+            columnStyles: {
+              0: { cellWidth: 23, fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: "bold" }
+            },
+            didParseCell: function(data) {
+              if (data.section === "body" && data.column.index > 0) {
+                const rgb = cellColors[data.row.index]?.[data.column.index];
+                if (rgb) {
+                  data.cell.styles.fillColor = rgb;
+                  data.cell.styles.textColor = [255, 255, 255];
+                  data.cell.styles.fontStyle = "bold";
+                }
+              }
+            }
+          });
+
+          const pageAfterRoad = finalDoc.internal.getNumberOfPages();
+          for (let p = pageBeforeRoad; p <= pageAfterRoad; p++) {
+            currentChartPageNum++;
+            finalDoc.setPage(p);
+            const pageHeight = finalDoc.internal.pageSize.getHeight();
+            finalDoc.setFontSize(7);
+            finalDoc.setFont("helvetica", "normal");
+            finalDoc.setTextColor(71, 85, 105);
+            finalDoc.text("Highways Department Trichy (C&M)", 8, pageHeight - 4);
+            finalDoc.text(`Page ${currentChartPageNum} of ${totalChartPages}`, 202, pageHeight - 4, { align: "right" });
+          }
+        });
+
+        finalDoc.save(filename);
+      } else {
+        // Single-road PDF export: add Page X of Y on every page
+        const totalPagesSingle = contentDoc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPagesSingle; p++) {
+          contentDoc.setPage(p);
+          const pageHeight = contentDoc.internal.pageSize.getHeight();
+          contentDoc.setFontSize(7);
+          contentDoc.setFont("helvetica", "normal");
+          contentDoc.setTextColor(71, 85, 105);
+          contentDoc.text("Highways Department Trichy (C&M)", 8, pageHeight - 4);
+          contentDoc.text(`Page ${p} of ${totalPagesSingle}`, 202, pageHeight - 4, { align: "right" });
+        }
+        contentDoc.save(filename);
+      }
+      return true;
+    }
+
+    function openCleanPrintDialog(list) {
+      const printArea = document.getElementById("bookletPrintArea");
+      printArea.innerHTML = buildBookletHtml(list);
+      printArea.classList.remove("hidden");
+      document.body.classList.add("printing-booklet");
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove("printing-booklet");
+          printArea.classList.add("hidden");
+          printArea.innerHTML = "";
+        }, 500);
+      }, 80);
     }
 
     function triggerSingleRoadBooklet(mode) {
@@ -4729,50 +5178,34 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       const roadObj = masterRoads.find(r => String(r.id) === String(roadSelect.value));
       if (!roadObj) return;
 
-      const printArea = document.getElementById("bookletPrintArea");
-      printArea.innerHTML = buildBookletHtml([roadObj]);
-      printArea.classList.remove("hidden");
-
-      const safeName = (roadObj.name || "Road_Chart").replace(/[^a-zA-Z0-9_-]+/g, "_");
       if (mode === "print") {
-        window.print();
-        setTimeout(() => printArea.classList.add("hidden"), 1000);
+        openCleanPrintDialog([roadObj]);
       } else {
-        html2pdf().from(printArea).set({
-          margin: [8, 6, 8, 6],
-          filename: `${safeName}_Road_Chart.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 1.5, useCORS: true },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).save().then(() => {
-          printArea.classList.add("hidden");
-          showToast("Selected Road PDF downloaded!");
-        }).catch(() => {
-          printArea.classList.add("hidden");
-        });
+        const safeName = (roadObj.name || "Road_Chart").replace(/[^a-zA-Z0-9_-]+/g, "_");
+        const ok = generateFastVectorBookletPdf([roadObj], `${safeName}_Road_Chart.pdf`);
+        if (ok) showToast("Selected Road PDF downloaded instantly!");
       }
     }
 
     function triggerBookletPrint(mode) {
       const list = getFilteredRoadsList();
-      if (list.length === 0) return;
-      const printArea = document.getElementById("bookletPrintArea");
-      printArea.innerHTML = buildBookletHtml(list);
-      printArea.classList.remove("hidden");
+      if (list.length === 0) {
+        showToast("No roads found in current filter!", true);
+        return;
+      }
 
       if (mode === "print") {
-        window.print();
-        setTimeout(() => printArea.classList.add("hidden"), 1000);
+        openCleanPrintDialog(list);
       } else {
-        html2pdf().from(printArea).set({
-          margin: [8, 6, 8, 6], filename: `Trichy_Road_Chart_Booklet.pdf`,
-          image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 1.5, useCORS: true },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).save().then(() => printArea.classList.add("hidden"));
+        showToast(`Generating color PDF for ${list.length} roads...`, false);
+        setTimeout(() => {
+          const ok = generateFastVectorBookletPdf(list, `Trichy_Road_Chart_Booklet_${list.length}_Roads.pdf`);
+          if (ok) showToast(`All ${list.length} roads color PDF downloaded instantly!`);
+        }, 30);
       }
     }
 
-    function printSection(elementId, filePrefix) {
+        function printSection(elementId, filePrefix) {
       const element = document.getElementById(elementId);
       html2pdf().from(element).set({
         margin: [5, 5, 5, 5], filename: `${filePrefix}.pdf`,
