@@ -991,39 +991,103 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         </div>
 
         <!-- ELIGIBLE STRETCHES SUBDIVISION & SECTION WISE ABSTRACT (UNDER DLP | 3-5 YRS | 5-7 YRS | >7 YRS) -->
-        <div class="mt-6 pt-5 border-t-2 border-slate-300 space-y-3" id="eligibleAbstractSection">
+        <div class="mt-6 pt-5 border-t-2 border-slate-300 space-y-5" id="eligibleAbstractSection">
+          <!-- Header & Clarifying Rule Banner -->
           <div class="flex flex-wrap justify-between items-center gap-2">
             <div>
-              <h4 class="text-sm font-black uppercase tracking-wide text-slate-900">Subdivision &amp; Section-Wise Eligible Stretches &amp; Age-Bracket Abstract (in Km)</h4>
-              <p class="text-xs text-slate-600 mt-0.5">Category-wise (SH, MDR, ODR, SCR) length split into Under DLP (&lt;3 Yrs), 3 to 5 Years, 5 to 7 Years, and More than 7 Years (incl. No Recent Work).</p>
+              <h4 class="text-sm font-black uppercase tracking-wide text-slate-900">Division, Subdivision &amp; Section-Wise Eligible Stretches &amp; Age-Bracket Abstract (in Km)</h4>
+              <p class="text-xs text-slate-600 mt-0.5">
+                <strong>Non-Plan SR Rule:</strong> Special Repairs (SR) taken under Non-Plan head has a <strong>3-year DLP</strong> — after 3 years it becomes eligible again.
+                In <strong>3 to 5 Years</strong>, stretches are split into <strong>Eligible (Non-Plan SR / 3-Yr DLP Over)</strong> vs <strong>Not Eligible (Plan / 5-Yr DLP Active)</strong>.
+              </p>
             </div>
             <button onclick="exportEligibleAgeAbstractToExcel()" class="bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition no-print">
-              📥 Export Eligible Abstract (Excel)
+              📥 Export Eligible Abstracts (Excel)
             </button>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-[11px] border-collapse border border-slate-400 text-center" id="eligibleAgeAbstractTable">
-              <thead>
-                <tr class="bg-slate-900 text-white font-bold uppercase text-[10px]">
-                  <th rowspan="2" class="p-1.5 border border-slate-400">S.No</th>
-                  <th rowspan="2" class="p-1.5 border border-slate-400">Subdivision</th>
-                  <th rowspan="2" class="p-1.5 border border-slate-400">Section</th>
-                  <th colspan="5" class="p-1.5 border border-slate-400 bg-rose-900">Under DLP (&lt; 3 Yrs)</th>
-                  <th colspan="5" class="p-1.5 border border-slate-400 bg-amber-800">3 to 5 Years</th>
-                  <th colspan="5" class="p-1.5 border border-slate-400 bg-blue-900">5 to 7 Years</th>
-                  <th colspan="5" class="p-1.5 border border-slate-400 bg-emerald-900">More than 7 Years</th>
-                  <th rowspan="2" class="p-1.5 border border-slate-400 bg-slate-800">Total Length (Km)</th>
-                </tr>
-                <tr class="bg-slate-200 text-slate-900 font-bold text-[10px]">
-                  <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-rose-100">Tot</th>
-                  <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-amber-100">Tot</th>
-                  <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-blue-100">Tot</th>
-                  <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-emerald-100">Tot</th>
-                </tr>
-              </thead>
-              <tbody id="eligibleAgeAbstractBody"></tbody>
-              <tfoot id="eligibleAgeAbstractFoot"></tfoot>
-            </table>
+
+          <!-- 1. DIVISION LEVEL ABSTRACT (CLICK ANY VALUE -> SUBDIVISION WISE ABSTRACT) -->
+          <div class="bg-slate-50 border border-slate-300 rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h5 class="text-xs font-black uppercase text-slate-900">1. Division-Level Abstract (Click any value to view Subdivision-Wise breakdown)</h5>
+              <span class="text-[10px] font-bold bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-full">Drill-down: Division → Subdivision → Stretch Details</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[11px] border-collapse border border-slate-400 text-center" id="eligibleDivAbstractTable">
+                <thead>
+                  <tr class="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                    <th rowspan="2" class="p-1.5 border border-slate-400">Scope</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400 bg-rose-900">Under DLP<br>(&lt; 3 Yrs)</th>
+                    <th colspan="2" class="p-1.5 border border-slate-400 bg-amber-800">3 to 5 Years (Differentiated)</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400 bg-blue-900">5 to 7 Years<br>(Eligible)</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400 bg-emerald-900">More than 7 Yrs<br>(Eligible)</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400 bg-slate-800">Total Length<br>(Km)</th>
+                  </tr>
+                  <tr class="bg-slate-200 text-slate-900 font-bold text-[10px]">
+                    <th class="p-1 border border-slate-400 bg-emerald-100 text-emerald-950">Eligible (SR/3Yr Over)</th>
+                    <th class="p-1 border border-slate-400 bg-rose-100 text-rose-950">Not Eligible (5Yr DLP)</th>
+                  </tr>
+                </thead>
+                <tbody id="eligibleDivAbstractBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. SUBDIVISION WISE ABSTRACT (CLICK ANY VALUE -> FULL STRETCH DETAILS) -->
+          <div class="bg-slate-50 border border-slate-300 rounded-xl p-3 space-y-2">
+            <h5 class="text-xs font-black uppercase text-slate-900">2. Subdivision-Wise Abstract (Click any value to view detailed road stretches)</h5>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[11px] border-collapse border border-slate-400 text-center" id="eligibleSubAbstractTable">
+                <thead>
+                  <tr class="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                    <th rowspan="2" class="p-1.5 border border-slate-400">S.No</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400">Subdivision</th>
+                    <th colspan="5" class="p-1.5 border border-slate-400 bg-rose-900">Under DLP (&lt; 3 Yrs)</th>
+                    <th colspan="2" class="p-1.5 border border-slate-400 bg-amber-800">3 to 5 Years</th>
+                    <th colspan="5" class="p-1.5 border border-slate-400 bg-blue-900">5 to 7 Years</th>
+                    <th colspan="5" class="p-1.5 border border-slate-400 bg-emerald-900">More than 7 Years</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400 bg-slate-800">Total (Km)</th>
+                  </tr>
+                  <tr class="bg-slate-200 text-slate-900 font-bold text-[10px]">
+                    <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-rose-100">Tot</th>
+                    <th class="p-1 border border-slate-400 bg-emerald-100 text-emerald-950">Elig</th><th class="p-1 border border-slate-400 bg-rose-100 text-rose-950">Not Elig</th>
+                    <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-blue-100">Tot</th>
+                    <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-emerald-100">Tot</th>
+                  </tr>
+                </thead>
+                <tbody id="eligibleSubAbstractBody"></tbody>
+                <tfoot id="eligibleSubAbstractFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. SECTION WISE ABSTRACT -->
+          <div class="space-y-2">
+            <h5 class="text-xs font-black uppercase text-slate-900">3. Section-Wise Eligible Stretches &amp; Age-Bracket Abstract (in Km)</h5>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[11px] border-collapse border border-slate-400 text-center" id="eligibleAgeAbstractTable">
+                <thead>
+                  <tr class="bg-slate-900 text-white font-bold uppercase text-[10px]">
+                    <th rowspan="2" class="p-1.5 border border-slate-400">S.No</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400">Subdivision</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400">Section</th>
+                    <th colspan="5" class="p-1.5 border border-slate-400 bg-rose-900">Under DLP (&lt; 3 Yrs)</th>
+                    <th colspan="2" class="p-1.5 border border-slate-400 bg-amber-800">3 to 5 Years</th>
+                    <th colspan="5" class="p-1.5 border border-slate-400 bg-blue-900">5 to 7 Years</th>
+                    <th colspan="5" class="p-1.5 border border-slate-400 bg-emerald-900">More than 7 Years</th>
+                    <th rowspan="2" class="p-1.5 border border-slate-400 bg-slate-800">Total Length (Km)</th>
+                  </tr>
+                  <tr class="bg-slate-200 text-slate-900 font-bold text-[10px]">
+                    <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-rose-100">Tot</th>
+                    <th class="p-1 border border-slate-400 bg-emerald-100 text-emerald-950">Elig</th><th class="p-1 border border-slate-400 bg-rose-100 text-rose-950">Not Elig</th>
+                    <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-blue-100">Tot</th>
+                    <th class="p-1 border border-slate-400">SH</th><th class="p-1 border border-slate-400">MDR</th><th class="p-1 border border-slate-400">ODR</th><th class="p-1 border border-slate-400">SCR</th><th class="p-1 border border-slate-400 bg-emerald-100">Tot</th>
+                  </tr>
+                </thead>
+                <tbody id="eligibleAgeAbstractBody"></tbody>
+                <tfoot id="eligibleAgeAbstractFoot"></tfoot>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -3921,24 +3985,36 @@ input:not([type=file]):focus,select:focus,textarea:focus{
     }
 
     function renderEligibleAgeAbstract() {
+      const divBody = document.getElementById("eligibleDivAbstractBody");
+      const subBody = document.getElementById("eligibleSubAbstractBody");
+      const subFoot = document.getElementById("eligibleSubAbstractFoot");
       const tbody = document.getElementById("eligibleAgeAbstractBody");
       const tfoot = document.getElementById("eligibleAgeAbstractFoot");
       if (!tbody || !tfoot) return;
+      if (divBody) divBody.innerHTML = "";
+      if (subBody) subBody.innerHTML = "";
+      if (subFoot) subFoot.innerHTML = "";
       tbody.innerHTML = "";
       tfoot.innerHTML = "";
+
       window._eligibleAgeBreakdownMap = {};
+      window._eligibleSubAbstractData = {};
 
       const selectedSub = document.getElementById("subdivisionSelect")?.value || "ALL";
       const selectedSec = document.getElementById("sectionSelect")?.value || "ALL";
 
       const emptyCats = () => ({ SH: 0, MDR: 0, ODR: 0, SCR: 0, TOT: 0 });
       const rowMap = {};
+      const subMap = {};
 
-      const recordStretchItem = (secKey, bucket, cat, entry) => {
+      const recordStretchItem = (secKey, subName, bucket, cat, entry) => {
         const keysToAdd = [
           `${secKey}|${bucket}|${cat}`,
           `${secKey}|${bucket}|ALL`,
           `${secKey}|ALL|ALL`,
+          `SUB:${subName}|${bucket}|${cat}`,
+          `SUB:${subName}|${bucket}|ALL`,
+          `SUB:${subName}|ALL|ALL`,
           `ALL|${bucket}|${cat}`,
           `ALL|${bucket}|ALL`,
           `ALL|ALL|ALL`
@@ -3968,7 +4044,19 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             rowMap[key] = {
               sub, sec,
               dlp: emptyCats(),
-              b3_5: emptyCats(),
+              b3_5_elig: emptyCats(),
+              b3_5_not: emptyCats(),
+              b5_7: emptyCats(),
+              gt7: emptyCats(),
+              grand: 0
+            };
+          }
+          if (!subMap[sub]) {
+            subMap[sub] = {
+              sub,
+              dlp: emptyCats(),
+              b3_5_elig: emptyCats(),
+              b3_5_not: emptyCats(),
               b5_7: emptyCats(),
               gt7: emptyCats(),
               grand: 0
@@ -3980,7 +4068,6 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           const rawIntervalSpan = intervals.reduce((acc, rg) => acc + Math.max(0, rg[1] - rg[0]), 0);
           const scaleFactor = (rawIntervalSpan > 0.0001 && targetJurisLen > 0) ? (targetJurisLen / rawIntervalSpan) : 1;
 
-          // Collect fine 0.2 Km sub-blocks across exact intervals, then merge adjacent identical-bucket blocks
           const fineBlocks = [];
           intervals.forEach(([ivStart, ivEnd]) => {
             const firstTick = Math.floor(ivStart * 5) / 5;
@@ -3993,29 +4080,39 @@ input:not([type=file]):focus,select:focus,textarea:focus{
               let latestExecYear = null;
               let latestWorkLabel = "No Recent Work (Prior to 2020-21)";
               let activeDlp = false;
+              let latestWorkIsPlan5Yr = false;
 
               roadWorks.forEach(w => {
                 const wFrom = parseFloat(w.from) || 0;
                 const wTo = parseFloat(w.to) || 0;
                 if (Math.max(bStart, wFrom) < Math.min(bEnd, wTo)) {
                   const info = isWorkUnderDlp(w);
+                  const wTypeLow = String(w.type || "").toLowerCase();
+                  const isSrOrPr = wTypeLow.includes("special") || wTypeLow.includes("periodical") || String(w.scheme || "").toUpperCase().includes("SR") || String(w.scheme || "").toUpperCase().includes("PR");
+                  const is5YrNorm = !isSrOrPr && (wTypeLow.includes("irqp") || info.dlpYears >= 5);
+
                   if (info.underDlp) activeDlp = true;
                   if (latestExecYear === null || info.executionYear > latestExecYear) {
                     latestExecYear = info.executionYear;
-                    latestWorkLabel = `${w.scheme || "Work"} (${w.type || ""}) — ${w.year} [DLP till ${info.dlpExpiryYear}-${String(info.dlpExpiryYear + 1).slice(-2)}]`;
+                    latestWorkIsPlan5Yr = is5YrNorm;
+                    latestWorkLabel = `${w.scheme || "Work"} (${w.type || ""}) — ${w.year} [${isSrOrPr ? "Non-Plan SR: 3 Yr DLP" : (is5YrNorm ? "Plan: 5 Yr DLP" : "3 Yr DLP")}]`;
                   }
                 }
               });
 
               let bucket = "gt7";
-              if (activeDlp) {
-                bucket = "dlp";
-              } else if (latestExecYear !== null) {
+              if (latestExecYear !== null) {
                 const age = CURRENT_FY_START_YEAR - latestExecYear;
-                if (age < 3) bucket = "dlp";
-                else if (age <= 5) bucket = "b3_5";
-                else if (age <= 7) bucket = "b5_7";
-                else bucket = "gt7";
+                if (age < 3) {
+                  bucket = "dlp";
+                } else if (age <= 5) {
+                  // Differentiate 3 to 5 yrs: if 5-yr DLP/Plan still active -> Not Eligible, else (Non-Plan SR 3-yr DLP over) -> Eligible
+                  bucket = (activeDlp || latestWorkIsPlan5Yr) ? "b3_5_not" : "b3_5_elig";
+                } else if (age <= 7) {
+                  bucket = "b5_7";
+                } else {
+                  bucket = "gt7";
+                }
               }
 
               fineBlocks.push({
@@ -4028,7 +4125,6 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             }
           });
 
-          // Reconcile any floating-point rounding difference so sum of fineBlocks matches exact targetJurisLen (1323.833 Km total)
           if (fineBlocks.length > 0 && targetJurisLen > 0) {
             const currentSum = fineBlocks.reduce((a, b) => a + b.len, 0);
             const diff = targetJurisLen - currentSum;
@@ -4037,7 +4133,6 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             }
           }
 
-          // Merge contiguous blocks in the same bucket for clean modal listing
           const mergedStretches = [];
           fineBlocks.forEach(blk => {
             const last = mergedStretches[mergedStretches.length - 1];
@@ -4058,7 +4153,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             rowMap[key][st.bucket].TOT += cleanLen;
             rowMap[key].grand += cleanLen;
 
-            recordStretchItem(key, st.bucket, cat, {
+            subMap[sub][st.bucket][cat] += cleanLen;
+            subMap[sub][st.bucket].TOT += cleanLen;
+            subMap[sub].grand += cleanLen;
+
+            recordStretchItem(key, sub, st.bucket, cat, {
               sub,
               sec,
               cat,
@@ -4075,174 +4174,243 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         });
       });
 
+      const subRows = Object.values(subMap).sort((a, b) => a.sub.localeCompare(b.sub));
       const rows = Object.values(rowMap).sort((a, b) => a.sub.localeCompare(b.sub) || a.sec.localeCompare(b.sec));
-      const grandTot = { dlp: emptyCats(), b3_5: emptyCats(), b5_7: emptyCats(), gt7: emptyCats(), grand: 0 };
+      window._eligibleSubAbstractData = subMap;
 
-      const makeClickableAgeCell = (val, secKey, bucketKey, catKey, extraCls = "", isDarkFoot = false) => {
-        const numVal = Number(val) || 0;
-        const txt = numVal > 0.0004 ? numVal.toFixed(3) : "-";
-        if (numVal <= 0.0004) {
-          return `<td class="p-1 border ${isDarkFoot ? 'border-slate-600 text-slate-200 font-bold' : 'border-slate-300 text-slate-600 font-semibold'} ${extraCls}">${isDarkFoot ? '0.000' : '-'}</td>`;
-        }
-        const safeSec = String(secKey).replace(/'/g, "\\'");
-        const isAmberGold = extraCls.includes("bg-amber-400");
-        const btnCls = isDarkFoot
-          ? (isAmberGold
-              ? "underline decoration-dotted hover:decoration-solid text-slate-950 hover:text-black font-black cursor-pointer px-1 rounded hover:bg-amber-300 transition"
-              : "underline decoration-dotted hover:decoration-solid text-amber-200 hover:text-white font-black cursor-pointer px-1 rounded hover:bg-white/10 transition")
-          : "underline decoration-dotted hover:decoration-solid text-slate-900 hover:text-blue-900 font-extrabold cursor-pointer px-1 rounded hover:bg-amber-200/80 transition";
-        return `<td class="p-1 border ${isDarkFoot ? 'border-slate-600' : 'border-slate-300'} ${extraCls}"><button type="button" onclick="openEligibleAgeBreakdownModal('${safeSec}', '${bucketKey}', '${catKey}')" title="Click to view road & stretch details (${txt} Km)" class="${btnCls}">${txt}</button></td>`;
-      };
-
-      const renderBucketCells = (obj, secKey, bucketKey, totBg) =>
-        makeClickableAgeCell(obj.SH, secKey, bucketKey, "SH") +
-        makeClickableAgeCell(obj.MDR, secKey, bucketKey, "MDR") +
-        makeClickableAgeCell(obj.ODR, secKey, bucketKey, "ODR") +
-        makeClickableAgeCell(obj.SCR, secKey, bucketKey, "SCR") +
-        makeClickableAgeCell(obj.TOT, secKey, bucketKey, "ALL", `font-bold ${totBg}`);
-
-      rows.forEach((r, idx) => {
-        ["SH", "MDR", "ODR", "SCR", "TOT"].forEach(k => {
-          grandTot.dlp[k] += r.dlp[k];
-          grandTot.b3_5[k] += r.b3_5[k];
-          grandTot.b5_7[k] += r.b5_7[k];
-          grandTot.gt7[k] += r.gt7[k];
+      const grandTot = { dlp: emptyCats(), b3_5_elig: emptyCats(), b3_5_not: emptyCats(), b5_7: emptyCats(), gt7: emptyCats(), grand: 0 };
+      subRows.forEach(r => {
+        ["dlp", "b3_5_elig", "b3_5_not", "b5_7", "gt7"].forEach(bk => {
+          ["SH", "MDR", "ODR", "SCR", "TOT"].forEach(c => { grandTot[bk][c] += r[bk][c]; });
         });
         grandTot.grand += r.grand;
-
-        const secKey = `${r.sub}__${r.sec}`;
-        const tr = document.createElement("tr");
-        tr.className = idx % 2 === 0 ? "bg-white hover:bg-slate-50" : "bg-slate-50/70 hover:bg-slate-100/70";
-        tr.innerHTML = `
-          <td class="p-1.5 border border-slate-300 font-bold">${idx + 1}</td>
-          <td class="p-1.5 border border-slate-300 font-bold text-left">${r.sub}</td>
-          <td class="p-1.5 border border-slate-300 font-semibold text-left">${r.sec}</td>
-          ${renderBucketCells(r.dlp, secKey, "dlp", "bg-rose-50 text-rose-900")}
-          ${renderBucketCells(r.b3_5, secKey, "b3_5", "bg-amber-50 text-amber-900")}
-          ${renderBucketCells(r.b5_7, secKey, "b5_7", "bg-blue-50 text-blue-900")}
-          ${renderBucketCells(r.gt7, secKey, "gt7", "bg-emerald-50 text-emerald-900")}
-          ${makeClickableAgeCell(r.grand, secKey, "ALL", "ALL", "font-black bg-slate-100 text-slate-900")}
-        `;
-        tbody.appendChild(tr);
       });
 
-      const renderFootBucket = (obj, bucketKey, totCls) =>
-        makeClickableAgeCell(obj.SH, "ALL", bucketKey, "SH", "", true) +
-        makeClickableAgeCell(obj.MDR, "ALL", bucketKey, "MDR", "", true) +
-        makeClickableAgeCell(obj.ODR, "ALL", bucketKey, "ODR", "", true) +
-        makeClickableAgeCell(obj.SCR, "ALL", bucketKey, "SCR", "", true) +
-        makeClickableAgeCell(obj.TOT, "ALL", bucketKey, "ALL", totCls, true);
+      const makeDivCell = (val, bucket, bgCls) => {
+        if (!val || val <= 0.0001) return `<td class="p-2 border border-slate-400 text-slate-400 ${bgCls}">-</td>`;
+        return `<td class="p-2 border border-slate-400 font-black ${bgCls} cursor-pointer hover:bg-amber-200 underline decoration-dotted transition" title="Click for Subdivision-Wise Breakdown" onclick="openEligibleDivToSubModal('${bucket}')">${toFixedNum(val, 3)}</td>`;
+      };
 
-      tfoot.innerHTML = `
-        <tr class="bg-slate-900 text-white font-black text-[10px]">
-          <td colspan="3" class="p-1.5 border border-slate-600 text-right pr-3">TOTAL (Km):</td>
-          ${renderFootBucket(grandTot.dlp, "dlp", "bg-rose-900 text-rose-200")}
-          ${renderFootBucket(grandTot.b3_5, "b3_5", "bg-amber-800 text-amber-200")}
-          ${renderFootBucket(grandTot.b5_7, "b5_7", "bg-blue-900 text-blue-200")}
-          ${renderFootBucket(grandTot.gt7, "gt7", "bg-emerald-900 text-emerald-200")}
-          ${makeClickableAgeCell(grandTot.grand, "ALL", "ALL", "ALL", "bg-amber-400 text-slate-950", true)}
+      // 1. Render Division-Level Abstract
+      if (divBody) {
+        divBody.innerHTML = `<tr class="bg-white font-bold text-xs">
+          <td class="p-2 border border-slate-400 font-black text-slate-900 bg-slate-100">Trichy (H) C&amp;M Division</td>
+          ${makeDivCell(grandTot.dlp.TOT, "dlp", "text-rose-800 bg-rose-50")}
+          ${makeDivCell(grandTot.b3_5_elig.TOT, "b3_5_elig", "text-emerald-800 bg-emerald-50")}
+          ${makeDivCell(grandTot.b3_5_not.TOT, "b3_5_not", "text-rose-800 bg-rose-50")}
+          ${makeDivCell(grandTot.b5_7.TOT, "b5_7", "text-blue-800 bg-blue-50")}
+          ${makeDivCell(grandTot.gt7.TOT, "gt7", "text-emerald-900 bg-emerald-50")}
+          ${makeDivCell(grandTot.grand, "ALL", "text-slate-900 bg-amber-100")}
         </tr>`;
+      }
+
+      const makeClickCell = (val, scopeKey, bucket, cat, extraCls = "") => {
+        if (!val || val <= 0.0001) return `<td class="p-1.5 border border-slate-300 text-slate-400 ${extraCls}">-</td>`;
+        const escKey = String(scopeKey).replace(/'/g, "\\'");
+        return `<td class="p-1.5 border border-slate-300 ${extraCls} cursor-pointer hover:bg-amber-200 underline decoration-dotted transition" title="Click to view road stretches" onclick="openEligibleAgeDetailsModal('${escKey}', '${bucket}', '${cat}')">${toFixedNum(val, 3)}</td>`;
+      };
+
+      // 2. Render Subdivision-Wise Abstract
+      if (subBody && subFoot) {
+        let sHtml = "";
+        subRows.forEach((r, idx) => {
+          sHtml += `<tr class="hover:bg-blue-50 transition">
+            <td class="p-1.5 border border-slate-300 font-bold">${idx + 1}</td>
+            <td class="p-1.5 border border-slate-300 text-left font-bold text-slate-900">${r.sub}</td>
+            ${makeClickCell(r.dlp.SH, "SUB:" + r.sub, "dlp", "SH")}
+            ${makeClickCell(r.dlp.MDR, "SUB:" + r.sub, "dlp", "MDR")}
+            ${makeClickCell(r.dlp.ODR, "SUB:" + r.sub, "dlp", "ODR")}
+            ${makeClickCell(r.dlp.SCR, "SUB:" + r.sub, "dlp", "SCR")}
+            ${makeClickCell(r.dlp.TOT, "SUB:" + r.sub, "dlp", "ALL", "font-black bg-rose-50 text-rose-900")}
+            ${makeClickCell(r.b3_5_elig.TOT, "SUB:" + r.sub, "b3_5_elig", "ALL", "font-black bg-emerald-50 text-emerald-900")}
+            ${makeClickCell(r.b3_5_not.TOT, "SUB:" + r.sub, "b3_5_not", "ALL", "font-black bg-rose-50 text-rose-900")}
+            ${makeClickCell(r.b5_7.SH, "SUB:" + r.sub, "b5_7", "SH")}
+            ${makeClickCell(r.b5_7.MDR, "SUB:" + r.sub, "b5_7", "MDR")}
+            ${makeClickCell(r.b5_7.ODR, "SUB:" + r.sub, "b5_7", "ODR")}
+            ${makeClickCell(r.b5_7.SCR, "SUB:" + r.sub, "b5_7", "SCR")}
+            ${makeClickCell(r.b5_7.TOT, "SUB:" + r.sub, "b5_7", "ALL", "font-black bg-blue-50 text-blue-900")}
+            ${makeClickCell(r.gt7.SH, "SUB:" + r.sub, "gt7", "SH")}
+            ${makeClickCell(r.gt7.MDR, "SUB:" + r.sub, "gt7", "MDR")}
+            ${makeClickCell(r.gt7.ODR, "SUB:" + r.sub, "gt7", "ODR")}
+            ${makeClickCell(r.gt7.SCR, "SUB:" + r.sub, "gt7", "SCR")}
+            ${makeClickCell(r.gt7.TOT, "SUB:" + r.sub, "gt7", "ALL", "font-black bg-emerald-50 text-emerald-900")}
+            ${makeClickCell(r.grand, "SUB:" + r.sub, "ALL", "ALL", "font-black bg-slate-100 text-slate-900")}
+          </tr>`;
+        });
+        subBody.innerHTML = sHtml || `<tr><td colspan="20" class="p-3 text-slate-400">No data</td></tr>`;
+        subFoot.innerHTML = `<tr class="bg-slate-900 text-amber-300 font-black">
+          <td colspan="2" class="p-1.5 border border-slate-500 text-right">TOTAL (Km):</td>
+          ${makeClickCell(grandTot.dlp.SH, "ALL", "dlp", "SH", "border-slate-500")}
+          ${makeClickCell(grandTot.dlp.MDR, "ALL", "dlp", "MDR", "border-slate-500")}
+          ${makeClickCell(grandTot.dlp.ODR, "ALL", "dlp", "ODR", "border-slate-500")}
+          ${makeClickCell(grandTot.dlp.SCR, "ALL", "dlp", "SCR", "border-slate-500")}
+          ${makeClickCell(grandTot.dlp.TOT, "ALL", "dlp", "ALL", "border-slate-500 bg-rose-900 text-white")}
+          ${makeClickCell(grandTot.b3_5_elig.TOT, "ALL", "b3_5_elig", "ALL", "border-slate-500 bg-emerald-900 text-white")}
+          ${makeClickCell(grandTot.b3_5_not.TOT, "ALL", "b3_5_not", "ALL", "border-slate-500 bg-rose-900 text-white")}
+          ${makeClickCell(grandTot.b5_7.SH, "ALL", "b5_7", "SH", "border-slate-500")}
+          ${makeClickCell(grandTot.b5_7.MDR, "ALL", "b5_7", "MDR", "border-slate-500")}
+          ${makeClickCell(grandTot.b5_7.ODR, "ALL", "b5_7", "ODR", "border-slate-500")}
+          ${makeClickCell(grandTot.b5_7.SCR, "ALL", "b5_7", "SCR", "border-slate-500")}
+          ${makeClickCell(grandTot.b5_7.TOT, "ALL", "b5_7", "ALL", "border-slate-500 bg-blue-900 text-white")}
+          ${makeClickCell(grandTot.gt7.SH, "ALL", "gt7", "SH", "border-slate-500")}
+          ${makeClickCell(grandTot.gt7.MDR, "ALL", "gt7", "MDR", "border-slate-500")}
+          ${makeClickCell(grandTot.gt7.ODR, "ALL", "gt7", "ODR", "border-slate-500")}
+          ${makeClickCell(grandTot.gt7.SCR, "ALL", "gt7", "SCR", "border-slate-500")}
+          ${makeClickCell(grandTot.gt7.TOT, "ALL", "gt7", "ALL", "border-slate-500 bg-emerald-900 text-white")}
+          ${makeClickCell(grandTot.grand, "ALL", "ALL", "ALL", "border-slate-500 bg-amber-500 text-slate-950")}
+        </tr>`;
+      }
+
+      // 3. Render Section-Wise Abstract
+      let html = "";
+      rows.forEach((r, idx) => {
+        const key = `${r.sub}__${r.sec}`;
+        html += `<tr class="hover:bg-blue-50 transition">
+          <td class="p-1.5 border border-slate-300 font-bold">${idx + 1}</td>
+          <td class="p-1.5 border border-slate-300 text-left font-bold text-slate-800">${r.sub}</td>
+          <td class="p-1.5 border border-slate-300 text-left font-semibold">${r.sec}</td>
+          ${makeClickCell(r.dlp.SH, key, "dlp", "SH")}
+          ${makeClickCell(r.dlp.MDR, key, "dlp", "MDR")}
+          ${makeClickCell(r.dlp.ODR, key, "dlp", "ODR")}
+          ${makeClickCell(r.dlp.SCR, key, "dlp", "SCR")}
+          ${makeClickCell(r.dlp.TOT, key, "dlp", "ALL", "font-black bg-rose-50 text-rose-900")}
+          ${makeClickCell(r.b3_5_elig.TOT, key, "b3_5_elig", "ALL", "font-black bg-emerald-50 text-emerald-900")}
+          ${makeClickCell(r.b3_5_not.TOT, key, "b3_5_not", "ALL", "font-black bg-rose-50 text-rose-900")}
+          ${makeClickCell(r.b5_7.SH, key, "b5_7", "SH")}
+          ${makeClickCell(r.b5_7.MDR, key, "b5_7", "MDR")}
+          ${makeClickCell(r.b5_7.ODR, key, "b5_7", "ODR")}
+          ${makeClickCell(r.b5_7.SCR, key, "b5_7", "SCR")}
+          ${makeClickCell(r.b5_7.TOT, key, "b5_7", "ALL", "font-black bg-blue-50 text-blue-900")}
+          ${makeClickCell(r.gt7.SH, key, "gt7", "SH")}
+          ${makeClickCell(r.gt7.MDR, key, "gt7", "MDR")}
+          ${makeClickCell(r.gt7.ODR, key, "gt7", "ODR")}
+          ${makeClickCell(r.gt7.SCR, key, "gt7", "SCR")}
+          ${makeClickCell(r.gt7.TOT, key, "gt7", "ALL", "font-black bg-emerald-50 text-emerald-900")}
+          ${makeClickCell(r.grand, key, "ALL", "ALL", "font-black bg-slate-100 text-slate-900")}
+        </tr>`;
+      });
+      tbody.innerHTML = html || `<tr><td colspan="21" class="p-3 text-slate-400">No data</td></tr>`;
+      tfoot.innerHTML = `<tr class="bg-slate-900 text-amber-300 font-black">
+        <td colspan="3" class="p-1.5 border border-slate-500 text-right">TOTAL (Km):</td>
+        ${makeClickCell(grandTot.dlp.SH, "ALL", "dlp", "SH", "border-slate-500")}
+        ${makeClickCell(grandTot.dlp.MDR, "ALL", "dlp", "MDR", "border-slate-500")}
+        ${makeClickCell(grandTot.dlp.ODR, "ALL", "dlp", "ODR", "border-slate-500")}
+        ${makeClickCell(grandTot.dlp.SCR, "ALL", "dlp", "SCR", "border-slate-500")}
+        ${makeClickCell(grandTot.dlp.TOT, "ALL", "dlp", "ALL", "border-slate-500 bg-rose-900 text-white")}
+        ${makeClickCell(grandTot.b3_5_elig.TOT, "ALL", "b3_5_elig", "ALL", "border-slate-500 bg-emerald-900 text-white")}
+        ${makeClickCell(grandTot.b3_5_not.TOT, "ALL", "b3_5_not", "ALL", "border-slate-500 bg-rose-900 text-white")}
+        ${makeClickCell(grandTot.b5_7.SH, "ALL", "b5_7", "SH", "border-slate-500")}
+        ${makeClickCell(grandTot.b5_7.MDR, "ALL", "b5_7", "MDR", "border-slate-500")}
+        ${makeClickCell(grandTot.b5_7.ODR, "ALL", "b5_7", "ODR", "border-slate-500")}
+        ${makeClickCell(grandTot.b5_7.SCR, "ALL", "b5_7", "SCR", "border-slate-500")}
+        ${makeClickCell(grandTot.b5_7.TOT, "ALL", "b5_7", "ALL", "border-slate-500 bg-blue-900 text-white")}
+        ${makeClickCell(grandTot.gt7.SH, "ALL", "gt7", "SH", "border-slate-500")}
+        ${makeClickCell(grandTot.gt7.MDR, "ALL", "gt7", "MDR", "border-slate-500")}
+        ${makeClickCell(grandTot.gt7.ODR, "ALL", "gt7", "ODR", "border-slate-500")}
+        ${makeClickCell(grandTot.gt7.SCR, "ALL", "gt7", "SCR", "border-slate-500")}
+        ${makeClickCell(grandTot.gt7.TOT, "ALL", "gt7", "ALL", "border-slate-500 bg-emerald-900 text-white")}
+        ${makeClickCell(grandTot.grand, "ALL", "ALL", "ALL", "border-slate-500 bg-amber-500 text-slate-950")}
+      </tr>`;
     }
 
-    function openEligibleAgeBreakdownModal(secKey, bucketKey, catKey) {
-      const lookupKey = `${secKey}|${bucketKey}|${catKey}`;
-      const list = window._eligibleAgeBreakdownMap[lookupKey] || [];
-      const bucketNames = {
-        dlp: "Under DLP (< 3 Years Contractor Maintenance)",
-        b3_5: "3 to 5 Years (Eligible for Proposal)",
-        b5_7: "5 to 7 Years (Eligible for Proposal)",
-        gt7: "More than 7 Years / No Recent Work (Eligible)",
-        ALL: "All Age Categories (Total Network)"
-      };
-      const scopeLabel = secKey === "ALL"
-        ? "All Filtered Subdivisions & Sections"
-        : secKey.replace("__", " Subdivision — ") + " Section";
-      const catLabel = catKey === "ALL" ? "All Classes (SH / MDR / ODR / SCR)" : `${catKey} Roads`;
-      const bucketLabel = bucketNames[bucketKey] || bucketKey;
+    const ELIGIBLE_BUCKET_LABELS = {
+      dlp: "Under DLP (< 3 Yrs)",
+      b3_5_elig: "3 to 5 Years — Eligible (Non-Plan SR / 3-Yr DLP Over)",
+      b3_5_not: "3 to 5 Years — Not Eligible (Plan / 5-Yr DLP Active)",
+      b5_7: "5 to 7 Years (Eligible)",
+      gt7: "More than 7 Years (Eligible)",
+      ALL: "All Age Brackets"
+    };
+
+    function openEligibleDivToSubModal(bucket) {
+      const subData = window._eligibleSubAbstractData || {};
+      const subs = Object.values(subData).sort((a, b) => a.sub.localeCompare(b.sub));
+      const bLabel = ELIGIBLE_BUCKET_LABELS[bucket] || bucket;
+      document.getElementById("modalTitle").textContent = `Subdivision-Wise Abstract — ${bLabel}`;
 
       let totLen = 0;
-      const rowsHtml = list.length === 0
-        ? `<tr><td colspan="8" class="ctr p-4 text-slate-500">No stretches found for this selection.</td></tr>`
-        : list.map((it, idx) => {
-            totLen += it.len;
-            const bTag = it.bucket === "dlp"
-              ? `<span class="badge-err">UNDER DLP</span>`
-              : `<span class="badge-ok">${it.bucket === "b3_5" ? "3–5 YRS" : (it.bucket === "b5_7" ? "5–7 YRS" : "> 7 YRS")}</span>`;
-            return `
-              <tr>
-                <td class="ctr font-bold">${idx + 1}</td>
-                <td class="ctr font-semibold">${it.sub}<br><span class="text-[10px] text-slate-500">${it.sec}</span></td>
-                <td class="ctr font-bold">${it.cat}</td>
-                <td><strong>${it.roadName}</strong>${it.roadNameTa ? `<br><span class="text-[11px] text-slate-600" style="font-family:'Noto Sans Tamil',sans-serif;">${it.roadNameTa}</span>` : ""}</td>
-                <td class="num font-semibold">${toFixedNum(it.fromKm, 3)}</td>
-                <td class="num font-semibold">${toFixedNum(it.toKm, 3)}</td>
-                <td class="num font-black text-blue-900">${toFixedNum(it.len, 3)}</td>
-                <td class="text-[11px]">${bTag} <span class="ml-1 text-slate-700">${it.workLabel}</span></td>
-              </tr>`;
-          }).join("");
+      const rowsHtml = subs.map((r, i) => {
+        const val = (bucket === "ALL") ? r.grand : (r[bucket]?.TOT || 0);
+        totLen += val;
+        return `<tr class="hover:bg-blue-50">
+          <td class="ctr font-bold">${i + 1}</td>
+          <td class="font-bold text-slate-900">${r.sub}</td>
+          <td class="num font-black text-blue-900 cursor-pointer underline" onclick="openEligibleAgeDetailsModal('SUB:${r.sub}', '${bucket}', 'ALL')">${toFixedNum(val, 3)}</td>
+          <td class="ctr"><button class="bg-blue-700 text-white px-2.5 py-0.5 rounded text-[10px] font-bold" onclick="openEligibleAgeDetailsModal('SUB:${r.sub}', '${bucket}', 'ALL')">View Road Stretches →</button></td>
+        </tr>`;
+      }).join("");
 
-      const modal = document.getElementById("splitModal");
-      const titleEl = document.getElementById("modalTitle");
-      const bodyEl = document.getElementById("modalBody");
-      if (!modal || !titleEl || !bodyEl) return;
-
-      window._lastEligibleModalExport = { title: `${scopeLabel} | ${bucketLabel} | ${catLabel}`, rows: list };
-      titleEl.textContent = `Eligible Stretches Breakdown — ${scopeLabel} | ${bucketLabel} | ${catLabel}`;
-      bodyEl.innerHTML = `
+      document.getElementById("modalBody").innerHTML = `
         <div class="space-y-3 text-xs">
-          <div class="flex flex-wrap justify-between items-center gap-2 bg-amber-50 border border-amber-300 p-2.5 rounded-xl font-bold text-slate-800">
-            <div>
-              <span>Scope: <strong class="text-blue-950">${scopeLabel}</strong></span> &nbsp;|&nbsp;
-              <span>Category: <strong class="text-blue-950">${catLabel}</strong></span> &nbsp;|&nbsp;
-              <span>Age Bracket: <strong class="text-emerald-900">${bucketLabel}</strong></span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="bg-blue-900 text-white px-3 py-1 rounded-lg font-black">Total: ${toFixedNum(totLen, 3)} Km (${list.length} Stretches)</span>
-              <button onclick="exportCurrentEligibleModalToExcel()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-1 rounded-lg font-black shadow transition">📥 Export List (Excel)</button>
-            </div>
+          <div class="bg-amber-50 border border-amber-300 p-2.5 rounded-lg flex justify-between items-center">
+            <span class="font-bold text-amber-950">Total in ${bLabel}: <strong>${toFixedNum(totLen, 3)} Km</strong></span>
+            <button class="bg-emerald-700 text-white px-3 py-1 rounded font-bold" onclick="openEligibleAgeDetailsModal('ALL', '${bucket}', 'ALL')">View All Division Stretches</button>
           </div>
-          <div class="overflow-x-auto">
+          <table class="gov-table">
+            <thead>
+              <tr><th>S.No</th><th>Subdivision</th><th>Length (Km)</th><th>Action</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+      document.getElementById("splitModal").classList.add("open");
+    }
+
+    function openEligibleAgeDetailsModal(scopeKey, bucket, cat) {
+      const lookupKey = `${scopeKey}|${bucket}|${cat}`;
+      const list = (window._eligibleAgeBreakdownMap && window._eligibleAgeBreakdownMap[lookupKey]) || [];
+      window._currentModalStretches = list;
+      const bLabel = ELIGIBLE_BUCKET_LABELS[bucket] || bucket;
+      const scopeLabel = scopeKey === "ALL" ? "Full Division" : (scopeKey.startsWith("SUB:") ? scopeKey.replace("SUB:", "") + " Subdivision" : scopeKey.replace("__", " — "));
+
+      document.getElementById("modalTitle").textContent = `Road Stretches: ${scopeLabel} | ${bLabel} | ${cat}`;
+      const totalKm = list.reduce((a, b) => a + (parseFloat(b.len) || 0), 0);
+
+      const rowsHtml = list.map((it, idx) => `
+        <tr class="hover:bg-blue-50">
+          <td class="ctr font-bold">${idx + 1}</td>
+          <td class="ctr">${it.sub}</td>
+          <td class="ctr">${it.sec}</td>
+          <td class="ctr font-bold">${it.cat}</td>
+          <td class="font-semibold">${it.roadName}</td>
+          <td class="ctr">${toFixedNum(it.fromKm, 3)} - ${toFixedNum(it.toKm, 3)}</td>
+          <td class="num font-black">${toFixedNum(it.len, 3)}</td>
+          <td class="text-[10px]">${it.workLabel}</td>
+        </tr>`).join("");
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="bg-slate-900 text-white p-2.5 rounded-lg flex flex-wrap justify-between items-center gap-2">
+            <span><strong>${list.length}</strong> stretches | Total Length: <strong class="text-amber-300">${toFixedNum(totalKm, 3)} Km</strong></span>
+            <button class="bg-amber-400 text-slate-950 px-3 py-1 rounded font-black" onclick="exportCurrentModalStretchesExcel()">📥 Export to Excel</button>
+          </div>
+          <div class="overflow-x-auto max-h-[60vh]">
             <table class="gov-table">
               <thead>
                 <tr>
-                  <th>S.No</th>
-                  <th>Subdivision / Section</th>
-                  <th>Class</th>
-                  <th>Name of the Road (English / Tamil)</th>
-                  <th>Start (Km)</th>
-                  <th>End (Km)</th>
-                  <th>Stretch Length (Km)</th>
-                  <th>Age Bracket &amp; Last Scheme History</th>
+                  <th>S.No</th><th>Subdivision</th><th>Section</th><th>Cat</th><th>Name of Road</th><th>Chainage (Km)</th><th>Length (Km)</th><th>Last Work / DLP Rule</th>
                 </tr>
               </thead>
-              <tbody>
-                ${rowsHtml}
-                <tr class="grand-total">
-                  <td colspan="6" class="ctr">TOTAL (${list.length} Stretches)</td>
-                  <td class="num">${toFixedNum(totLen, 3)} Km</td>
-                  <td></td>
-                </tr>
-              </tbody>
+              <tbody>${rowsHtml || '<tr><td colspan="8" class="ctr p-4 text-slate-400">No stretches found.</td></tr>'}</tbody>
             </table>
           </div>
         </div>`;
-      modal.classList.add("open");
+      document.getElementById("splitModal").classList.add("open");
     }
 
-    function exportCurrentEligibleModalToExcel() {
-      const payload = window._lastEligibleModalExport;
-      if (!payload || !payload.rows || payload.rows.length === 0) return;
-      const rows = payload.rows.map((it, idx) => ({
-        "S.No": idx + 1,
-        "Sub Division": it.sub,
+    function exportCurrentModalStretchesExcel() {
+      const list = window._currentModalStretches || [];
+      if (!list.length) return;
+      const rows = list.map((it, i) => ({
+        "S.No": i + 1,
+        "Subdivision": it.sub,
         "Section": it.sec,
         "Category": it.cat,
-        "Name of Road (English)": it.roadName,
-        "Name of Road (Tamil)": it.roadNameTa,
-        "Start (Km)": Number(toFixedNum(it.fromKm, 3)),
-        "End (Km)": Number(toFixedNum(it.toKm, 3)),
-        "Stretch Length (Km)": Number(toFixedNum(it.len, 3)),
-        "Age Bucket": it.bucket === "dlp" ? "Under DLP (<3 Yrs)" : (it.bucket === "b3_5" ? "3 to 5 Years" : (it.bucket === "b5_7" ? "5 to 7 Years" : "More than 7 Years")),
+        "Road Name": it.roadName,
+        "From Km": Number(toFixedNum(it.fromKm, 3)),
+        "To Km": Number(toFixedNum(it.toKm, 3)),
+        "Length (Km)": Number(toFixedNum(it.len, 3)),
+        "Age / Eligibility Bucket": ELIGIBLE_BUCKET_LABELS[it.bucket] || it.bucket,
         "Last Work / DLP Details": it.workLabel
       }));
       const wb = XLSX.utils.book_new();
