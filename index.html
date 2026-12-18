@@ -1049,7 +1049,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
         </div>
       </div>
 
-      <div id="dlpToolsBlock" class="space-y-3">
+      <div id="dlpToolsBlock" class="space-y-3 hidden">
         <details id="dlpRulesPanel" class="bg-white rounded-xl border border-slate-200 p-3">
           <summary class="cursor-pointer text-xs font-black uppercase tracking-wide text-slate-800">📜 DLP Rules in force — Tamil Nadu Highways (CRIDP / IRQP / SR / PR)</summary>
           <div class="mt-3 overflow-x-auto">
@@ -9784,7 +9784,8 @@ Do you still want to add this work to the proposal list?`)) {
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function $(id){return document.getElementById(id)}
   function toast(m,err){if(typeof showToast==='function')showToast(m,err)}
-  function isAdmin(){try{return typeof hasUserPower==='function'&&!!hasUserPower('workHistory')}catch(e){return false}}
+  function isSuperAdmin(){try{return !!(typeof currentUser!=='undefined'&&currentUser&&currentUser.role==='admin')}catch(e){return false}}
+  function isAdmin(){return isSuperAdmin()}
   function userId(){try{return currentUser?currentUser.userId:'-'}catch(e){return '-'}}
   function fmtD(d){var p=function(n){return String(n).padStart(2,'0')};return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()}
 
@@ -10050,9 +10051,18 @@ Do you still want to add this work to the proposal list?`)) {
     if(typeof oDel==='function')window.deleteWorkEntry=async function(i){var w=worksHistory[i]?Object.assign({},worksHistory[i]):null,n0=worksHistory.length;
       await oDel.apply(this,arguments);if(w&&worksHistory.length<n0){audit('WORK DELETE',wdesc(w));delExtra(w)}};
     if(typeof oReset==='function')window.resetAllWorksHistory=async function(){var ref=worksHistory;await oReset.apply(this,arguments);if(worksHistory!==ref){audit('WORKS RESET','Works history restored to preloaded G.O. records');jset(EXTRA_KEY,{})}};
+    function syncDlpToolsVisibility(){
+      var blk=$('dlpToolsBlock');
+      if(!blk)return;
+      if(isSuperAdmin()){blk.classList.remove('hidden')}
+      else{blk.classList.add('hidden')}
+    }
     if(typeof oRender==='function')window.renderCurrentTab=function(){
       var r=oRender.apply(this,arguments);
-      try{if(typeof currentTab!=='undefined'&&currentTab==='eligible'){renderRules();renderTender()}}catch(e){}
+      try{
+        syncDlpToolsVisibility();
+        if(typeof currentTab!=='undefined'&&currentTab==='eligible'&&isSuperAdmin()){renderRules();renderTender()}
+      }catch(e){}
       return r;
     };
   }
@@ -10066,7 +10076,7 @@ Do you still want to add this work to the proposal list?`)) {
   };
 
   function init(){
-    wrapAll();refreshLabels();renderRules();
+    wrapAll();syncDlpToolsVisibility();refreshLabels();if(isSuperAdmin())renderRules();
     var s=$('dlpRulesSaveBtn');if(s)s.onclick=function(){try{saveRules()}catch(e){}};
     var r=$('dlpRulesResetBtn');if(r)r.onclick=resetRules;
     var c=$('dlpCheckBtn');if(c)c.onclick=runCheck;
