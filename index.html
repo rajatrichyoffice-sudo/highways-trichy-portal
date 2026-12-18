@@ -527,6 +527,26 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
   }
 </style>
 
+
+<style id="v18-chart-wrap-css">
+  #chartTable { table-layout: fixed; width: 100%; }
+  #chartTable th, #chartTable td {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.2 !important;
+    padding: 4px 3px !important;
+    font-size: 9.5px !important;
+  }
+  .road-booklet-page table { table-layout: fixed; width: 100%; }
+  .road-booklet-page th, .road-booklet-page td {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.15 !important;
+  }
+</style>
+
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800">
 
@@ -922,27 +942,56 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
           <span class="text-[11px] text-blue-700 font-bold bg-blue-100 px-2 py-0.5 rounded">Super Admin Only</span>
         </div>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-6 gap-2 text-xs">
-        <input type="number" step="0.001" id="fromKm" placeholder="From Km (0.000)" class="w-full border p-2 rounded-lg bg-white">
-        <input type="number" step="0.001" id="toKm" placeholder="To Km (2.000)" class="w-full border p-2 rounded-lg bg-white">
-        <input type="text" id="scheme" placeholder="e.g. CRIDP, SR" class="w-full border p-2 rounded-lg bg-white">
-        <select id="workType" class="w-full border p-2 rounded-lg bg-white font-medium">
-          <option value="Widening & Strengthening">Widening & Strengthening (3 Yrs DLP · CRIDP 5)</option>
-          <option value="Widening">Widening (3 Yrs DLP)</option>
-          <option value="Strengthening">Strengthening (3 Yrs DLP)</option>
-          <option value="IRQP">IRQP (Riding Quality - 5 Yrs DLP)</option>
-          <option value="Special Repairs">Special Repairs (SR - 3 Yrs DLP)</option>
-          <option value="Periodical Renewal">Periodical Renewal (PR - 3 Yrs DLP)</option>
-        </select>
-        <select id="year" class="w-full border p-2 rounded-lg bg-white font-medium">
-          <option value="2020-21">2020-21</option>
-          <option value="2021-22">2021-22</option>
-          <option value="2022-23">2022-23</option>
-          <option value="2023-24">2023-24</option>
-          <option value="2024-25">2024-25</option>
-          <option value="2025-26" selected>2025-26</option>
-          <option value="2026-27">2026-27</option>
-        </select>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2 text-xs items-start">
+        <div>
+          <label class="block text-[10px] font-bold text-blue-900 uppercase mb-0.5">From Km</label>
+          <input type="number" step="0.001" id="fromKm" placeholder="0.000" class="w-full border p-2 rounded-lg bg-white">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-blue-900 uppercase mb-0.5">To Km</label>
+          <input type="number" step="0.001" id="toKm" placeholder="2.000" class="w-full border p-2 rounded-lg bg-white">
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-0.5">
+            <label class="text-[10px] font-bold text-blue-900 uppercase">Scheme</label>
+            <button type="button" onclick="addCustomDropdownOption('scheme')" class="text-[10px] font-black text-indigo-700 hover:underline">+ Add</button>
+          </div>
+          <select id="scheme" class="w-full border p-2 rounded-lg bg-white font-medium">
+            <option value="CRIDP" selected>CRIDP</option>
+            <option value="CRIDP (CMRDP)">CRIDP (CMRDP)</option>
+            <option value="CRIDP (IRQP)">CRIDP (IRQP)</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-0.5">
+            <label class="text-[10px] font-bold text-blue-900 uppercase">Work Type</label>
+            <button type="button" onclick="addCustomDropdownOption('workType')" class="text-[10px] font-black text-indigo-700 hover:underline">+ Add</button>
+          </div>
+          <select id="workType" class="w-full border p-2 rounded-lg bg-white font-medium">
+            <option value="Strengthening" selected>Strengthening</option>
+            <option value="Widening and Strengthening">Widening and Strengthening</option>
+            <option value="IRPQ">IRPQ</option>
+            <option value="Others">Others</option>
+            <option value="Special Repairs">Special Repairs</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-blue-900 uppercase mb-0.5">Financial Year</label>
+          <select id="year" class="w-full border p-2 rounded-lg bg-white font-medium">
+            <option value="2017-18">2017-18</option>
+            <option value="2018-19">2018-19</option>
+            <option value="2019-20">2019-20</option>
+            <option value="2020-21">2020-21</option>
+            <option value="2021-22">2021-22</option>
+            <option value="2022-23">2022-23</option>
+            <option value="2023-24">2023-24</option>
+            <option value="2024-25">2024-25</option>
+            <option value="2025-26">2025-26</option>
+            <option value="2026-27" selected>2026-27</option>
+            <option value="2027-28">2027-28</option>
+          </select>
+        </div>
         <input type="hidden" id="editWorkId" value="">
         <div class="flex gap-1.5">
           <button id="saveWorkBtn" onclick="addCustomWorkEntry()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs shadow transition">Save Work</button>
@@ -962,16 +1011,16 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
           <span class="text-[10px] text-blue-600 font-semibold">Modify / Delete entries anytime</span>
         </div>
         <div class="overflow-x-auto max-h-48 overflow-y-auto bg-white rounded-lg border border-blue-200">
-          <table class="w-full text-center text-[11px] border-collapse">
-            <thead class="bg-blue-100 text-blue-900 sticky top-0">
+          <table class="w-full min-w-[680px] text-center text-[11px] border-collapse">
+            <thead class="bg-blue-100 text-blue-900 sticky top-0 z-10">
               <tr>
-                <th class="p-1.5 border-b">S.No</th>
-                <th class="p-1.5 border-b">From - To (Km)</th>
-                <th class="p-1.5 border-b">Length (Km)</th>
-                <th class="p-1.5 border-b">Scheme</th>
-                <th class="p-1.5 border-b">Work Type</th>
-                <th class="p-1.5 border-b">Year</th>
-                <th class="p-1.5 border-b">Actions</th>
+                <th class="p-1.5 border-b whitespace-nowrap">S.No</th>
+                <th class="p-1.5 border-b whitespace-nowrap">From - To (Km)</th>
+                <th class="p-1.5 border-b whitespace-nowrap">Length (Km)</th>
+                <th class="p-1.5 border-b whitespace-nowrap">Scheme</th>
+                <th class="p-1.5 border-b whitespace-nowrap">Work Type</th>
+                <th class="p-1.5 border-b whitespace-nowrap">Year</th>
+                <th class="p-1.5 border-b whitespace-nowrap min-w-[120px]">Actions</th>
               </tr>
             </thead>
             <tbody id="adminWorksHistoryRows">
@@ -999,6 +1048,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
         </div>
       </div>
 
+      <div id="v19YearControlsBar" class="bg-white p-3 rounded-xl border border-slate-200 space-y-2 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-black text-slate-800">📅 Years (View / Print Hide):</span>
+            <input type="text" id="v19AddYearInput" placeholder="e.g. 2028-29" class="border border-slate-300 px-2 py-1 rounded-lg text-xs w-28 font-semibold">
+            <button type="button" onclick="v19AddChartYear()" class="bg-indigo-700 hover:bg-indigo-800 text-white px-2.5 py-1 rounded-lg font-bold text-xs">+ Add Year</button>
+            <button type="button" onclick="v19DeleteChartYear()" class="bg-rose-700 hover:bg-rose-800 text-white px-2.5 py-1 rounded-lg font-bold text-xs">− Delete Year</button>
+            <button type="button" onclick="v19ResetChartYears()" class="bg-slate-200 hover:bg-slate-300 text-slate-900 px-2.5 py-1 rounded-lg font-bold text-xs">Reset Years</button>
+          </div>
+          <span class="text-[11px] text-slate-500 font-semibold">Uncheck = hide for View &amp; Print/PDF</span>
+        </div>
+        <div id="v19YearChips" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+      </div>
       <div id="chartPrintArea" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
         <div class="text-center border-b pb-4 mb-4">
           <h2 class="text-base font-black uppercase tracking-wider text-slate-900">Highways Department, Tamil Nadu</h2>
@@ -1017,15 +1079,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
         <div class="overflow-x-auto">
           <table class="w-full text-xs border-collapse border border-slate-400 text-center" id="chartTable">
             <thead>
-              <tr class="bg-slate-100 text-slate-800 font-bold uppercase text-[11px]">
-                <th class="border border-slate-400 p-2 w-36">Chainage (Km)</th>
-                <th class="border border-slate-400 p-2">2020-21</th>
-                <th class="border border-slate-400 p-2">2021-22</th>
-                <th class="border border-slate-400 p-2">2022-23</th>
-                <th class="border border-slate-400 p-2">2023-24</th>
-                <th class="border border-slate-400 p-2">2024-25</th>
-                <th class="border border-slate-400 p-2">2025-26</th>
-                <th class="border border-slate-400 p-2">2026-27</th>
+              <tr class="bg-slate-100 text-slate-800 font-bold uppercase text-[10px]">
+                <th class="border border-slate-400 p-1.5 w-28">Chainage (Km)</th>
+                <th class="border border-slate-400 p-1.5">2017-18</th>
+                <th class="border border-slate-400 p-1.5">2018-19</th>
+                <th class="border border-slate-400 p-1.5">2019-20</th>
+                <th class="border border-slate-400 p-1.5">2020-21</th>
+                <th class="border border-slate-400 p-1.5">2021-22</th>
+                <th class="border border-slate-400 p-1.5">2022-23</th>
+                <th class="border border-slate-400 p-1.5">2023-24</th>
+                <th class="border border-slate-400 p-1.5">2024-25</th>
+                <th class="border border-slate-400 p-1.5">2025-26</th>
+                <th class="border border-slate-400 p-1.5">2026-27</th>
+                <th class="border border-slate-400 p-1.5">2027-28</th>
               </tr>
             </thead>
             <tbody id="chartRows"></tbody>
@@ -1079,6 +1145,24 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
           <p class="mt-2 text-[11px] text-slate-500">Only stretches that are <b>eligible (no active DLP)</b> can be added. Stage and remarks are kept for the audit trail. Rule references are for guidance – verify against the latest TNTIT Act 1998 / Rules 2000 and amendments.</p>
           <div id="tenderBody" class="mt-3 overflow-x-auto"></div>
         </details>
+      </div>
+
+      
+      <div id="v18SuperAdminOverridePanel" class="hidden bg-slate-900 text-white border-2 border-amber-400/70 p-4 rounded-xl shadow space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <span class="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">Super Admin Only</span>
+            <h4 class="text-xs font-black uppercase text-white inline ml-1.5">Road &amp; Chainage Restriction Unlock / Rule Exclusion (Emergency Override)</h4>
+            <p class="text-[11px] text-sky-200 mt-0.5">Default: CRIDP = 5 yrs renewal lock, SR/PR = 3 yrs renewal lock. Road Chart shows Under DLP (3 yrs) &amp; SR (1 yr). Use below to exclude/unlock specific road chainages for proposals.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+          <input type="number" step="0.001" id="ovFromKm" placeholder="From Km (e.g. 0.000)" class="border border-slate-600 p-2 rounded-lg bg-slate-800 text-white">
+          <input type="number" step="0.001" id="ovToKm" placeholder="To Km (e.g. 2.000)" class="border border-slate-600 p-2 rounded-lg bg-slate-800 text-white">
+          <input type="text" id="ovReason" placeholder="Emergency / G.O. Reason" class="border border-slate-600 p-2 rounded-lg bg-slate-800 text-white">
+          <button type="button" onclick="saveRoadOverrideRule()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black p-2 rounded-lg shadow">🔓 Unlock / Exclude Chainage</button>
+        </div>
+        <div id="ovRulesList" class="text-[11px] space-y-1"></div>
       </div>
 
       <div id="eligiblePrintArea" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
@@ -3789,7 +3873,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
         if (titleElig) titleElig.innerText = titleText;
 
         const roadWorks = worksHistory.filter(w => String(w.roadId) === String(roadObj.id));
-        const years = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
+        const years = ["2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27", "2027-28"];
 
         const stepKm = 0.2;
         if (tbodyChart) {
@@ -4987,7 +5071,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
     }
 
     function buildBookletHtml(list) {
-      const years = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
+      const years = ["2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27", "2027-28"];
       const stepKm = 0.2;
       const totalPages = list.length;
       const legendItems = [
@@ -5083,7 +5167,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
         return false;
       }
       const { jsPDF } = window.jspdf;
-      const years = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27"];
+      const years = ["2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26", "2026-27", "2027-28"];
       const stepKm = 0.2;
       const totalRoads = list.length;
 
@@ -10084,6 +10168,384 @@ Do you still want to add this work to the proposal list?`)) {
     var rs=$('roadSelect');if(rs)rs.addEventListener('change',function(){setTimeout(renderTender,0)});
   }
   if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();
+</script>
+
+
+<script id="v18-scheme-override-engine">
+(function(){
+  var OPT_KEY = 'highways_v18_custom_opts_v1';
+  var OVR_KEY = 'highways_v18_road_overrides_v1';
+
+  function loadOpts(){
+    try{return JSON.parse(localStorage.getItem(OPT_KEY)||'{"scheme":[],"workType":[]}');}catch(e){return {scheme:[],workType:[]};}
+  }
+  function saveOpts(o){try{localStorage.setItem(OPT_KEY,JSON.stringify(o));}catch(e){}}
+  function loadOverrides(){
+    try{return JSON.parse(localStorage.getItem(OVR_KEY)||'[]');}catch(e){return [];}
+  }
+  function saveOverrides(list){try{localStorage.setItem(OVR_KEY,JSON.stringify(list));}catch(e){}}
+
+  function isSuperAdminUser(){
+    return !!(typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin');
+  }
+
+  function hydrateCustomDropdowns(){
+    var opts = loadOpts();
+    ['scheme','workType'].forEach(function(id){
+      var sel = document.getElementById(id);
+      if(!sel) return;
+      var existing = Array.prototype.map.call(sel.options, function(o){return o.value;});
+      (opts[id]||[]).forEach(function(val){
+        if(existing.indexOf(val) === -1){
+          var opt = document.createElement('option');
+          opt.value = val; opt.textContent = val;
+          sel.appendChild(opt);
+        }
+      });
+    });
+  }
+
+  window.addCustomDropdownOption = function(fieldId){
+    if(!isSuperAdminUser()){
+      if(typeof showToast==='function') showToast('Only Super Admin can add dropdown options.', true);
+      return;
+    }
+    var label = fieldId === 'scheme' ? 'Scheme' : 'Work Type';
+    var val = prompt('Enter new ' + label + ' option:');
+    if(!val) return;
+    val = String(val).trim();
+    if(!val) return;
+    var opts = loadOpts();
+    opts[fieldId] = opts[fieldId] || [];
+    if(opts[fieldId].indexOf(val) === -1) opts[fieldId].push(val);
+    saveOpts(opts);
+    hydrateCustomDropdowns();
+    var sel = document.getElementById(fieldId);
+    if(sel) sel.value = val;
+    if(typeof showToast==='function') showToast(label + ' option "' + val + '" added.');
+  };
+
+  function getSelectedRoadId(){
+    var rs = document.getElementById('roadSelect');
+    return rs ? String(rs.value || '') : '';
+  }
+
+  window.isChainageExcludedFromLock = function(roadId, fromKm, toKm){
+    var list = loadOverrides();
+    var f = parseFloat(fromKm), t = parseFloat(toKm);
+    if(isNaN(f)) f = 0; if(isNaN(t)) t = f;
+    return list.some(function(item){
+      if(String(item.roadId) !== String(roadId)) return false;
+      var of = parseFloat(item.fromKm), ot = parseFloat(item.toKm);
+      return Math.max(f, of) <= Math.min(t, ot) + 0.001;
+    });
+  };
+
+  window.saveRoadOverrideRule = function(){
+    if(!isSuperAdminUser()) return;
+    var roadId = getSelectedRoadId();
+    if(!roadId){if(typeof showToast==='function')showToast('Select a road first.',true);return;}
+    var f = parseFloat(document.getElementById('ovFromKm').value);
+    var t = parseFloat(document.getElementById('ovToKm').value);
+    var reason = (document.getElementById('ovReason').value || 'Emergency / G.O. Override').trim();
+    if(isNaN(f) || isNaN(t) || t < f){if(typeof showToast==='function')showToast('Enter valid From/To Km.',true);return;}
+    var list = loadOverrides();
+    list.push({id:'ov_'+Date.now(), roadId:roadId, fromKm:f, toKm:t, reason:reason, by:currentUser.userId});
+    saveOverrides(list);
+    renderOverridesUI();
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+    if(typeof showToast==='function') showToast('Chainage restriction unlocked/excluded for proposal.');
+  };
+
+  window.deleteRoadOverrideRule = function(id){
+    if(!isSuperAdminUser()) return;
+    var list = loadOverrides().filter(function(x){return x.id !== id;});
+    saveOverrides(list);
+    renderOverridesUI();
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+  };
+
+  function renderOverridesUI(){
+    var panel = document.getElementById('v18SuperAdminOverridePanel');
+    var listEl = document.getElementById('ovRulesList');
+    if(!panel || !listEl) return;
+    if(!isSuperAdminUser()){panel.classList.add('hidden');return;}
+    panel.classList.remove('hidden');
+    var roadId = getSelectedRoadId();
+    var items = loadOverrides().filter(function(x){return String(x.roadId)===String(roadId);});
+    if(!items.length){
+      listEl.innerHTML = '<div class="text-slate-400">No emergency unlock/exclusion rules for this road.</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(function(x){
+      return '<div class="flex justify-between items-center bg-slate-800 px-3 py-1.5 rounded border border-slate-700">' +
+        '<span>Km ' + Number(x.fromKm).toFixed(3) + ' - ' + Number(x.toKm).toFixed(3) + ' — <b>' + x.reason + '</b></span>' +
+        '<button type="button" onclick="deleteRoadOverrideRule(''+x.id+'')" class="text-rose-300 hover:underline font-bold">Remove Lock</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  // Enforce proposal restriction based on CRIDP (5 yrs) / SR-PR (3 yrs) renewal locks unless excluded by SuperAdmin
+  var origSaveSr = window.saveSrProposalEntry;
+  if(typeof origSaveSr === 'function'){
+    window.saveSrProposalEntry = function(){
+      var roadName = (document.getElementById('srRoadNameEn')?.value || '').trim().toLowerCase();
+      var ch = (document.getElementById('srChainage')?.value || '').trim();
+      var m = ch.match(/(\d+(?:\.\d+)?)\s*[-–to]+\s*(\d+(?:\.\d+)?)/i);
+      var f = m ? parseFloat(m[1]) : 0, t = m ? parseFloat(m[2]) : f;
+      var roadObj = (typeof masterRoads !== 'undefined') ? masterRoads.find(function(r){return String(r.name||'').trim().toLowerCase()===roadName;}) : null;
+      if(roadObj && typeof worksHistory !== 'undefined' && !window.isChainageExcludedFromLock(roadObj.id, f, t)){
+        var lockedWork = worksHistory.find(function(w){
+          if(String(w.roadId)!==String(roadObj.id)) return false;
+          var wf=parseFloat(w.from)||0, wt=parseFloat(w.to)||0;
+          if(Math.max(f,wf) > Math.min(t,wt)+0.001) return false;
+          var sc = String(w.scheme||'').toUpperCase();
+          var tp = String(w.type||'').toLowerCase();
+          var lockYrs = (sc.indexOf('SR')!==-1 || sc.indexOf('PR')!==-1 || tp.indexOf('special')!==-1 || tp.indexOf('periodical')!==-1) ? 3 : 5;
+          var fy = parseInt(String(w.year||'2020').split('-')[0],10) || 2020;
+          var expFy = fy + lockYrs;
+          return (typeof CURRENT_FY_START_YEAR==='number') ? (CURRENT_FY_START_YEAR < expFy) : false;
+        });
+        if(lockedWork && !isSuperAdminUser()){
+          if(typeof showToast==='function') showToast('Restricted: Renewal lock active ('+lockedWork.scheme+' '+lockedWork.year+'). Super Admin unlock required.', true);
+          return;
+        }
+      }
+      return origSaveSr.apply(this, arguments);
+    };
+  }
+
+  function boot(){
+    hydrateCustomDropdowns();
+    renderOverridesUI();
+    var rs = document.getElementById('roadSelect');
+    if(rs) rs.addEventListener('change', function(){setTimeout(renderOverridesUI, 0);});
+  }
+  if(document.readyState==='complete') boot(); else window.addEventListener('load', boot);
+})();
+</script>
+
+
+<script id="v19-years-and-split-rules-engine">
+(function(){
+  var YEARS_KEY = 'highways_v19_chart_years_v1';
+  var HIDE_KEY  = 'highways_v19_hidden_years_v1';
+  var CHART_RULES_KEY = 'highways_v19_chart_dlp_rules_v1';
+  var ELIG_RULES_KEY  = 'highways_v19_elig_dlp_rules_v1';
+
+  var DEFAULT_YEARS = [
+    '2017-18','2018-19','2019-20','2020-21','2021-22',
+    '2022-23','2023-24','2024-25','2025-26','2026-27','2027-28'
+  ];
+
+  var DEFAULT_CHART_RULES = {
+    cridpDlp: 5,
+    srDlp: 3,
+    otherDlp: 3,
+    note: 'Road Chart reference: CRIDP 5 Yrs, SR 3 Yrs, Others'
+  };
+
+  var DEFAULT_ELIG_RULES = {
+    cridpDlp: 3,
+    cridpRenewalLock: 5,
+    srDlp: 1,
+    srRenewalLock: 3,
+    otherOptional: 0
+  };
+
+  function jget(k, d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function jset(k, v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function isSuperAdmin(){return !!(typeof currentUser!=='undefined'&&currentUser&&currentUser.role==='admin');}
+
+  function getYears(){
+    var arr = jget(YEARS_KEY, null);
+    return Array.isArray(arr) && arr.length ? arr : DEFAULT_YEARS.slice();
+  }
+  function getHiddenYears(){
+    var arr = jget(HIDE_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function applyYearColumnsToChartTable(){
+    var years = getYears();
+    var hidden = getHiddenYears();
+    var visibleYears = years.filter(function(y){return hidden.indexOf(y)===-1;});
+    if(!visibleYears.length) visibleYears = [years[years.length-1]||'2026-27'];
+
+    var tbl = document.getElementById('chartTable');
+    if(tbl){
+      var thead = tbl.querySelector('thead tr');
+      if(thead){
+        thead.innerHTML = '<th class="border border-slate-400 p-1.5 w-28">Chainage (Km)</th>' +
+          visibleYears.map(function(y){return '<th class="border border-slate-400 p-1.5">'+y+'</th>';}).join('');
+      }
+      var tbody = document.getElementById('chartRows');
+      if(tbody){
+        Array.prototype.forEach.call(tbody.querySelectorAll('tr'), function(tr){
+          var cells = tr.children;
+          if(cells.length > 1){
+            var yrMap = {};
+            var origYears = DEFAULT_YEARS;
+            var ths = document.querySelectorAll('#chartTable thead th');
+            // map existing cells by index if count matches
+            var idxOffset = 1;
+            var allCols = [];
+            for(var i=1;i<cells.length;i++) allCols.push(cells[i]);
+            var keepIndices = [];
+            years.forEach(function(y, idx){
+              if(visibleYears.indexOf(y)!==-1 && idx < allCols.length) keepIndices.push(idx);
+            });
+            if(keepIndices.length && allCols.length === years.length){
+              var firstCell = cells[0];
+              while(tr.children.length > 1) tr.removeChild(tr.lastChild);
+              keepIndices.forEach(function(kIdx){tr.appendChild(allCols[kIdx]);});
+            }
+          }
+        });
+      }
+    }
+
+    var chips = document.getElementById('v19YearChips');
+    if(chips){
+      chips.innerHTML = years.map(function(y){
+        var checked = hidden.indexOf(y)===-1 ? 'checked' : '';
+        return '<label class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border ' +
+          (checked ? 'bg-blue-50 border-blue-300 text-blue-950 font-bold' : 'bg-slate-100 border-slate-300 text-slate-500') +
+          ' cursor-pointer"><input type="checkbox" '+checked+' onchange="v19ToggleYearHide(\''+y+'\', this.checked)" class="accent-blue-700"><span>'+y+'</span></label>';
+      }).join('');
+    }
+  }
+
+  window.v19ToggleYearHide = function(yr, show){
+    var hidden = getHiddenYears();
+    var idx = hidden.indexOf(yr);
+    if(show && idx!==-1) hidden.splice(idx,1);
+    if(!show && idx===-1) hidden.push(yr);
+    jset(HIDE_KEY, hidden);
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+    setTimeout(applyYearColumnsToChartTable, 0);
+  };
+
+  window.v19AddChartYear = function(){
+    var inp = document.getElementById('v19AddYearInput');
+    var yr = (inp && inp.value || '').trim();
+    if(!/^\d{4}-\d{2}$/.test(yr)){
+      if(typeof showToast==='function') showToast('Enter FY in YYYY-YY format (e.g. 2028-29).', true);
+      return;
+    }
+    var years = getYears();
+    if(years.indexOf(yr)===-1){years.push(yr); jset(YEARS_KEY, years);}
+    if(inp) inp.value = '';
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+    setTimeout(applyYearColumnsToChartTable, 0);
+  };
+
+  window.v19DeleteChartYear = function(){
+    var inp = document.getElementById('v19AddYearInput');
+    var yr = (inp && inp.value || '').trim() || prompt('Enter FY to delete (e.g. 2017-18):');
+    if(!yr) return;
+    var years = getYears().filter(function(x){return x!==yr;});
+    if(!years.length){if(typeof showToast==='function')showToast('At least one FY must remain.',true);return;}
+    jset(YEARS_KEY, years);
+    jset(HIDE_KEY, getHiddenYears().filter(function(x){return x!==yr;}));
+    if(inp) inp.value = '';
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+    setTimeout(applyYearColumnsToChartTable, 0);
+  };
+
+  window.v19ResetChartYears = function(){
+    localStorage.removeItem(YEARS_KEY);
+    localStorage.removeItem(HIDE_KEY);
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+    setTimeout(applyYearColumnsToChartTable, 0);
+  };
+
+  function renderSeparateRulesUI(){
+    var host = document.getElementById('dlpToolsBlock');
+    if(!host) return;
+    var existing = document.getElementById('v19SeparateRulesCard');
+    if(!existing){
+      existing = document.createElement('div');
+      existing.id = 'v19SeparateRulesCard';
+      existing.className = 'bg-white rounded-xl border border-slate-200 p-3 space-y-3 text-xs';
+      host.insertBefore(existing, host.firstChild);
+    }
+    if(!isSuperAdmin()){existing.classList.add('hidden'); return;}
+    existing.classList.remove('hidden');
+
+    var cr = Object.assign({}, DEFAULT_CHART_RULES, jget(CHART_RULES_KEY, {}));
+    var er = Object.assign({}, DEFAULT_ELIG_RULES, jget(ELIG_RULES_KEY, {}));
+
+    existing.innerHTML =
+      '<div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">' +
+        '<div><span class="bg-slate-900 text-amber-300 text-[10px] font-black uppercase px-2 py-0.5 rounded">Super Admin Manual Override</span>' +
+        '<b class="ml-2 text-slate-900">Separate Manual Rules: Road Chart vs Eligible Stretches</b></div>' +
+        '<button type="button" onclick="v19SaveSeparateRules()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1 rounded-lg font-black">💾 Save Separate Rules</button>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div class="bg-blue-50 border border-blue-200 rounded-lg p-2.5 space-y-1.5">' +
+          '<div class="font-black text-blue-950 uppercase text-[11px]">Road Chart Rules (Reference)</div>' +
+          '<div class="grid grid-cols-3 gap-2">' +
+            '<label class="font-bold">CRIDP Yrs<input id="v19CrCridp" type="number" min="0" max="15" value="'+(cr.cridpDlp!=null?cr.cridpDlp:5)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+            '<label class="font-bold">SR Yrs<input id="v19CrSr" type="number" min="0" max="15" value="'+(cr.srDlp!=null?cr.srDlp:3)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+            '<label class="font-bold">Others Yrs<input id="v19CrOther" type="number" min="0" max="15" value="'+(cr.otherDlp!=null?cr.otherDlp:3)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 space-y-1.5">' +
+          '<div class="font-black text-emerald-950 uppercase text-[11px]">Eligible Stretches &amp; Renewal Lock Rules</div>' +
+          '<div class="grid grid-cols-4 gap-1.5">' +
+            '<label class="font-bold">CRIDP Ren<input id="v19ElCridpRen" type="number" min="0" max="15" value="'+(er.cridpRenewalLock!=null?er.cridpRenewalLock:5)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+            '<label class="font-bold">CRIDP DLP<input id="v19ElCridpDlp" type="number" min="0" max="15" value="'+(er.cridpDlp!=null?er.cridpDlp:3)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+            '<label class="font-bold">SR Ren<input id="v19ElSrRen" type="number" min="0" max="15" value="'+(er.srRenewalLock!=null?er.srRenewalLock:3)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+            '<label class="font-bold">SR DLP<input id="v19ElSrDlp" type="number" min="0" max="15" value="'+(er.srDlp!=null?er.srDlp:1)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+          '</div>' +
+          '<label class="font-bold block text-[11px] text-emerald-950">Others (Optional Yrs)<input id="v19ElOtherOpt" type="number" min="0" max="15" placeholder="Optional" value="'+(er.otherOptional||0)+'" class="w-full border p-1 rounded bg-white mt-0.5"></label>' +
+        '</div>' +
+      '</div>';
+  }
+
+  window.v19SaveSeparateRules = function(){
+    if(!isSuperAdmin()) return;
+    function numVal(id, fb){
+      var el = document.getElementById(id);
+      if(!el || el.value === '') return fb;
+      var v = parseInt(el.value, 10);
+      return isNaN(v) ? fb : Math.max(0, Math.min(15, v));
+    }
+    jset(CHART_RULES_KEY, {
+      cridpDlp: numVal('v19CrCridp', 5),
+      srDlp:    numVal('v19CrSr', 3),
+      otherDlp: numVal('v19CrOther', 3)
+    });
+    jset(ELIG_RULES_KEY, {
+      cridpRenewalLock: numVal('v19ElCridpRen', 5),
+      cridpDlp:         numVal('v19ElCridpDlp', 3),
+      srRenewalLock:    numVal('v19ElSrRen', 3),
+      srDlp:            numVal('v19ElSrDlp', 1),
+      otherOptional:    numVal('v19ElOtherOpt', 0)
+    });
+    if(typeof renderCurrentTab==='function') renderCurrentTab();
+    if(typeof showToast==='function') showToast('Separate Road Chart & Eligible Stretches rules saved (v19.1).');
+  };
+
+  var origRender = window.renderCurrentTab;
+  if(typeof origRender === 'function'){
+    window.renderCurrentTab = function(){
+      var res = origRender.apply(this, arguments);
+      setTimeout(function(){
+        applyYearColumnsToChartTable();
+        renderSeparateRulesUI();
+      }, 0);
+      return res;
+    };
+  }
+
+  function boot(){
+    applyYearColumnsToChartTable();
+    renderSeparateRulesUI();
+  }
+  if(document.readyState==='complete') boot(); else window.addEventListener('load', boot);
 })();
 </script>
 
