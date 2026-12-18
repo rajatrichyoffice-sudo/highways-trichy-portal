@@ -153,260 +153,351 @@
       tr { page-break-inside: avoid !important; page-break-after: auto !important; }
     }
   </style>
-<style id="ui-enhance">
-:root{--ease:cubic-bezier(.22,1,.36,1);--ink:#0f172a;--brand:#1d4ed8;--brand2:#6366f1;--gold:#ffc400;--maroon:#ad1101}
+<style id="ui-theme-v3">
+/* =====================================================================
+   THEME v3 — "Aurora Highway"
+   UI-only layer. No app logic / data touched.
+   Every module owns its own accent colour (--a1 / --a2 / --a-rgb).
+   ===================================================================== */
+:root{
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ink:#0d0b24;--ink2:#17133f;
+  /* hub / default accent */
+  --a1:#4f46e5;--a2:#a78bfa;--a-rgb:79,70,229;--b-rgb:236,72,153;
+  --g-acc:linear-gradient(135deg,var(--a1),var(--a2));
+}
+/* per-module accents (works whichever module section is visible) */
+:root:has(#sectionFormsContainer:not(.hidden)){--a1:#e11d48;--a2:#fb7185;--a-rgb:225,29,72;--b-rgb:251,146,60}
+:root:has(#sectionChartContainer:not(.hidden)){--a1:#2563eb;--a2:#38bdf8;--a-rgb:37,99,235;--b-rgb:6,182,212}
+:root:has(#sectionEligibleContainer:not(.hidden)){--a1:#059669;--a2:#34d399;--a-rgb:5,150,105;--b-rgb:132,204,22}
+:root:has(#sectionAbstractContainer:not(.hidden)){--a1:#7c3aed;--a2:#c084fc;--a-rgb:124,58,237;--b-rgb:236,72,153}
+:root:has(#sectionSrContainer:not(.hidden)){--a1:#c2410c;--a2:#f59e0b;--a-rgb:217,119,6;--b-rgb:239,68,68}
+:root:has(#sectionMapContainer:not(.hidden)){--a1:#0891b2;--a2:#22d3ee;--a-rgb:8,145,178;--b-rgb:59,130,246}
+:root:has(#sectionUsersContainer:not(.hidden)){--a1:#c026d3;--a2:#f0abfc;--a-rgb:192,38,211;--b-rgb:99,102,241}
+
 html{scroll-behavior:smooth}
-body{background:radial-gradient(1100px 500px at 8% -5%,rgba(99,102,241,.14),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(29,78,216,.12),transparent 60%),linear-gradient(180deg,#f1f5f9,#e8eef7) fixed!important;-webkit-font-smoothing:antialiased}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#94a3b8,#64748b);border-radius:10px;border:2px solid #f1f5f9}::-webkit-scrollbar-track{background:transparent}
-::selection{background:#c7d2fe}
+body{
+  font-family:"Inter","Noto Sans Tamil","Segoe UI",sans-serif;
+  background:
+    radial-gradient(900px 520px at 4% -8%,rgba(var(--a-rgb),.20),transparent 62%),
+    radial-gradient(800px 520px at 100% 0%,rgba(var(--b-rgb),.15),transparent 62%),
+    radial-gradient(700px 500px at 50% 110%,rgba(var(--a-rgb),.10),transparent 60%),
+    #f5f4fb fixed!important;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--a1),var(--a2));border-radius:10px;border:2px solid #f5f4fb}
+::-webkit-scrollbar-track{background:transparent}
+::selection{background:rgba(var(--a-rgb),.28)}
+
+/* ---------- keyframes ---------- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes slideToast{from{opacity:0;transform:translateX(60px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}100%{transform:translate(0,0) scale(1)}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.2)}100%{transform:translate(0,0) scale(1)}}
 @keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
-@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(37,99,235,.45)}70%{box-shadow:0 0 0 14px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+@keyframes flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
-@keyframes ripple{to{transform:scale(3.2);opacity:0}}
+@keyframes ripple{to{transform:scale(3.4);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dashRun{to{stroke-dashoffset:-48}}
+@keyframes carRun{0%{transform:translate(0,0) scale(.15);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,70px),92px) scale(1.25);opacity:1}}
+@keyframes hillSlide{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+@keyframes sunPulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}45%{clip-path:inset(0 0 0 0)}55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(var(--a-rgb),.45)}70%{box-shadow:0 0 0 16px rgba(var(--a-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--a-rgb),0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* LOGIN */
-#loginScreen{position:relative;overflow:hidden;background:radial-gradient(800px 500px at 20% 10%,#1e3a8a,transparent 60%),radial-gradient(700px 500px at 90% 90%,#4338ca,transparent 60%),#0b1226!important}
-#loginScreen::before,#loginScreen::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:drift 14s ease-in-out infinite}
-#loginScreen::before{width:360px;height:360px;background:#3b82f6;top:-80px;left:-80px}
-#loginScreen::after{width:320px;height:320px;background:#f59e0b;bottom:-80px;right:-60px;animation-delay:-6s;opacity:.28}
-#loginScreen>div{position:relative;z-index:1;animation:popIn .8s var(--ease) both}
-#loginScreen>div>.text-center>div:first-child{background:linear-gradient(135deg,#1d4ed8,#6366f1)!important;animation:floatY 4s ease-in-out infinite,pulseRing 2.6s infinite}
-#loginScreen .space-y-4>*{animation:fadeUp .7s var(--ease) both}
-#loginScreen .space-y-4>*:nth-child(1){animation-delay:.25s}#loginScreen .space-y-4>*:nth-child(2){animation-delay:.35s}#loginScreen .space-y-4>*:nth-child(3){animation-delay:.45s}#loginScreen .space-y-4>*:nth-child(4){animation-delay:.5s}
+/* =====================================================================
+   LOGIN — split screen: animated highway hero + glass sign-in card
+   ===================================================================== */
+#loginScreen{position:relative;overflow:hidden;min-height:100vh;color:#e9e7ff;
+  background:radial-gradient(1000px 600px at 15% 0%,#2a1a6e 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#0e4a6b 0%,transparent 60%),#07061a!important}
+#loginScreen:not(.hidden){display:block}
+#loginScreen::before,#loginScreen::after{content:none!important}
+.lg-aurora{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lg-aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 18s ease-in-out infinite}
+.lg-aurora i:nth-child(1){width:420px;height:420px;background:#7c3aed;top:-120px;left:-80px}
+.lg-aurora i:nth-child(2){width:380px;height:380px;background:#06b6d4;bottom:-120px;right:20%;animation-delay:-6s;opacity:.38}
+.lg-aurora i:nth-child(3){width:340px;height:340px;background:#f43f5e;top:30%;right:-100px;animation-delay:-11s;opacity:.30}
+.lg-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 75%)}
+.lg-wrap{position:relative;z-index:2;min-height:100vh;max-width:1280px;margin:0 auto;padding:28px 22px;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+.lg-hero{animation:fadeUp .9s var(--ease) both}
+.lg-brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.lg-emblem{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;background:#0d0b24;
+  border:2px solid transparent;background-clip:padding-box;position:relative}
+.lg-emblem::before{content:"";position:absolute;inset:-2px;border-radius:50%;z-index:-1;background:conic-gradient(from 0deg,#f43f5e,#f59e0b,#22d3ee,#8b5cf6,#f43f5e);animation:spin 6s linear infinite}
+.lg-emblem img,.lg-emblem svg{width:100%;height:100%;border-radius:50%;object-fit:contain;background:#0d0b24}
+.lg-eyebrow{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#fcd34d}
+.lg-dept{font-size:13px;font-weight:600;color:#c4b5fd;margin-top:2px}
+.lg-title{font-size:clamp(30px,4.6vw,58px);line-height:1.04;font-weight:900;letter-spacing:-.03em;color:#fff;margin:0}
+.lg-title span{display:block;background:linear-gradient(100deg,#f472b6,#fbbf24,#34d399,#38bdf8,#f472b6);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 7s linear infinite}
+.lg-sub{margin:14px 0 18px;max-width:560px;font-size:14px;line-height:1.6;color:#b9b4e6;font-weight:500}
+.lg-scene{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.04);max-width:640px;background:#0d0b24}
+.lg-scene svg{display:block;width:100%;height:auto}
+.lg-sun{transform-origin:320px 150px;animation:sunPulse 5s ease-in-out infinite}
+.lg-hills{animation:hillSlide 26s linear infinite alternate}
+.lg-dash{stroke-dasharray:16 32;animation:dashRun .9s linear infinite}
+.lg-car{transform-box:fill-box;transform-origin:center;animation:carRun 4.6s linear infinite}
+.lg-car.c2{--dx:-78px;animation-delay:-2.3s}
+.lg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:640px}
+.lg-stat{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  transition:transform .35s var(--ease),background .3s,border-color .3s}
+.lg-stat:hover{transform:translateY(-5px);background:rgba(255,255,255,.12)}
+.lg-stat b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.lg-stat small{font-size:11px;font-weight:600;color:#b9b4e6}
+.lg-stat:nth-child(1){border-color:rgba(251,113,133,.5)}.lg-stat:nth-child(1) b{color:#fb7185}
+.lg-stat:nth-child(2){border-color:rgba(56,189,248,.5)}.lg-stat:nth-child(2) b{color:#38bdf8}
+.lg-stat:nth-child(3){border-color:rgba(52,211,153,.5)}.lg-stat:nth-child(3) b{color:#34d399}
+.lg-mods{margin-top:14px;max-width:640px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lg-mods-track{display:flex;gap:8px;width:max-content;animation:marquee 26s linear infinite}
+.lg-mods:hover .lg-mods-track{animation-play-state:paused}
+.lg-chip{white-space:nowrap;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;color:#fff;border:1px solid rgba(255,255,255,.25);
+  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 6px 16px -8px var(--c1)}
+
+/* sign-in card */
+.lg-panel{display:flex;justify-content:center;animation:popIn .9s var(--ease) .15s both}
+#loginCardBox{position:relative;z-index:2;width:100%;max-width:440px;padding:34px 30px 26px;border-radius:28px!important;color:#fff!important;
+  background:linear-gradient(160deg,rgba(26,20,72,.92),rgba(13,11,36,.94))!important;border:0!important;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(124,58,237,.8)!important;backdrop-filter:blur(18px);
+  transform-style:preserve-3d;transition:transform .25s ease-out}
+#loginCardBox::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:-1;pointer-events:none;
+  background:conic-gradient(from var(--ang,0deg),#f43f5e,#f59e0b,#22d3ee,#8b5cf6,#f43f5e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 0s}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes angSpin{to{--ang:360deg}}
+#loginCardBox::before{animation:angSpin 5s linear infinite}
+.lg-pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+  color:#fde68a;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4)}
+.lg-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:ringPulse 2s infinite;--a-rgb:52,211,153}
+.lg-card-title{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:14px 0 4px}
+.lg-card-sub{font-size:13px;color:#b9b4e6;margin-bottom:22px}
+.lg-field{position:relative;margin-bottom:16px;animation:fadeUp .7s var(--ease) both}
+.lg-field:nth-of-type(1){animation-delay:.35s}.lg-field:nth-of-type(2){animation-delay:.45s}
+.lg-field .lg-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#8b83d9;pointer-events:none;transition:color .25s}
+.lg-field input{width:100%!important;height:56px;padding:20px 46px 6px 46px!important;border-radius:16px!important;font-size:15px!important;font-weight:600;
+  background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(255,255,255,.14)!important;color:#fff!important;outline:none!important}
+.lg-field input::placeholder{color:rgba(255,255,255,.35)!important;opacity:0;transition:opacity .2s}
+.lg-field input:focus::placeholder{opacity:1}
+.lg-field label{position:absolute;left:46px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:600;color:#a9a3e6;pointer-events:none;
+  transition:all .22s var(--ease);margin:0!important;text-transform:none!important;letter-spacing:0!important}
+.lg-field input:focus+label,.lg-field input:not(:placeholder-shown)+label{top:14px;font-size:10px;font-weight:800;letter-spacing:.14em!important;text-transform:uppercase!important;color:#fbbf24}
+.lg-field input:focus{border-color:#a78bfa!important;background:rgba(167,139,250,.12)!important;box-shadow:0 0 0 4px rgba(167,139,250,.22)!important}
+.lg-field:focus-within .lg-ico{color:#fbbf24}
+.lg-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#a9a3e6;background:transparent!important;box-shadow:none!important}
+.lg-eye:hover{color:#fff;background:rgba(255,255,255,.1)!important;transform:translateY(-50%)!important}
+#loginError{font-size:12px;font-weight:700;color:#fda4af;background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.4);border-radius:12px;padding:9px 12px;margin-bottom:14px}
 #loginError:not(.hidden){animation:shake .5s}
-#loginScreen button{background:linear-gradient(110deg,#1d4ed8,#4f46e5,#1d4ed8)!important;background-size:200% 100%;transition:transform .25s var(--ease),box-shadow .25s,background-position .6s!important}
-#loginScreen button:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(37,99,235,.6)!important}
-#loginScreen button:active{transform:scale(.97)}
+#loginScreen button.login-submit-btn{position:relative;overflow:hidden;width:100%;height:56px;border-radius:16px;border:0;cursor:pointer;
+  color:#fff!important;font-weight:900!important;font-size:15px;letter-spacing:.02em;
+  background:linear-gradient(110deg,#f43f5e,#f59e0b,#22d3ee,#8b5cf6,#f43f5e)!important;background-size:300% 100%;animation:flow 6s linear infinite;
+  box-shadow:0 18px 36px -14px rgba(244,63,94,.7)!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#loginScreen button.login-submit-btn:hover{transform:translateY(-3px);box-shadow:0 24px 44px -14px rgba(139,92,246,.85)!important;filter:none}
+#loginScreen button.login-submit-btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+#loginScreen button.login-submit-btn:hover .arr{transform:translateX(7px)}
+.lg-road{position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 28px);opacity:.55;animation:flow 1s linear infinite;background-size:28px 100%}
+.lg-foot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lg-foot span{font-size:10.5px;font-weight:700;color:#cfcaf7;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);transition:all .25s}
+.lg-foot span:nth-child(1):hover{background:#e11d48;border-color:#e11d48}
+.lg-foot span:nth-child(2):hover{background:#2563eb;border-color:#2563eb}
+.lg-foot span:nth-child(3):hover{background:#059669;border-color:#059669}
+.lg-foot span:nth-child(4):hover{background:#7c3aed;border-color:#7c3aed}
+.lg-foot span:nth-child(5):hover{background:#d97706;border-color:#d97706}
+.lg-foot span:hover{color:#fff;transform:translateY(-2px)}
+@media (max-width:960px){
+  .lg-wrap{grid-template-columns:1fr;gap:22px;padding:20px 14px}
+  .lg-hero{order:2}.lg-panel{order:1}
+  .lg-scene,.lg-mods{display:none}
+}
 
-/* SHELL / TRANSITIONS */
+/* =====================================================================
+   DASHBOARD SHELL
+   ===================================================================== */
 #dashboardScreen:not(.hidden){animation:fadeIn .6s var(--ease)}
-#dashboardScreen>header{animation:fadeUp .6s var(--ease) both;background:rgba(255,255,255,.82)!important;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8)!important;border-radius:20px!important;box-shadow:0 10px 30px -14px rgba(15,23,42,.25)!important;position:relative;overflow:hidden}
-#dashboardScreen>header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--maroon),var(--gold),var(--brand),var(--brand2),var(--maroon));background-size:200% 100%;animation:shine 6s linear infinite}
-#moduleHub:not(.hidden),#moduleNavBar:not(.hidden),#filterBarContainer:not(.hidden),#remarkBox:not(.hidden),#adminPanel:not(.hidden){animation:fadeUp .55s var(--ease) both}
-#sectionChartContainer:not(.hidden),#sectionEligibleContainer:not(.hidden),#sectionAbstractContainer:not(.hidden),#sectionFormsContainer:not(.hidden),#sectionSrContainer:not(.hidden){animation:fadeUp .6s var(--ease) both}
-#sectionChartContainer:not(.hidden)>*,#sectionEligibleContainer:not(.hidden)>*,#sectionAbstractContainer:not(.hidden)>*,#sectionFormsContainer:not(.hidden)>*,#sectionSrContainer:not(.hidden)>*{animation:fadeUp .6s var(--ease) both}
-#sectionChartContainer>*:nth-child(2),#sectionEligibleContainer>*:nth-child(2),#sectionAbstractContainer>*:nth-child(2),#sectionFormsContainer>*:nth-child(2),#sectionSrContainer>*:nth-child(2){animation-delay:.08s}
-#sectionChartContainer>*:nth-child(3),#sectionEligibleContainer>*:nth-child(3),#sectionAbstractContainer>*:nth-child(3),#sectionFormsContainer>*:nth-child(3),#sectionSrContainer>*:nth-child(3){animation-delay:.16s}
-#sectionChartContainer>*:nth-child(n+4),#sectionEligibleContainer>*:nth-child(n+4),#sectionAbstractContainer>*:nth-child(n+4),#sectionSrContainer>*:nth-child(n+4){animation-delay:.24s}
-#formsPrintWorkspace>*{animation:fadeUp .45s var(--ease) both}
+#dashboardScreen>header{position:relative;overflow:hidden;border-radius:22px!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;
+  background:linear-gradient(115deg,#0d0b24 0%,#17133f 52%,color-mix(in srgb,var(--a1) 60%,#0d0b24) 100%)!important;
+  box-shadow:0 22px 44px -22px rgba(var(--a-rgb),.65)!important;animation:fadeUp .6s var(--ease) both;transition:background .6s}
+#dashboardScreen>header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,#f43f5e,#f59e0b,#34d399,#22d3ee,#8b5cf6,#f43f5e);background-size:200% 100%;animation:flow 5s linear infinite}
+#dashboardScreen>header::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-60px;top:-120px;
+  background:radial-gradient(circle,rgba(var(--a-rgb),.55),transparent 70%);pointer-events:none;animation:drift 12s ease-in-out infinite}
+#dashboardScreen>header>*{position:relative;z-index:1}
+#dashboardScreen>header h1{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+#dashboardScreen>header h1 span{background:linear-gradient(100deg,#fbbf24,#fb7185,#c084fc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important}
+/* header buttons: glass, each lights up in its own colour on hover */
+#dashboardScreen>header button,#dashboardScreen>header label{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(6px)}
+#dashboardScreen>header .flex.flex-wrap.items-center.gap-2>*:nth-child(1):hover{background:linear-gradient(135deg,#7c3aed,#c084fc)!important}
+#dashboardScreen>header .flex.flex-wrap.items-center.gap-2>*:nth-child(2):hover{background:linear-gradient(135deg,#d97706,#fbbf24)!important;color:#1b1200!important}
+#dashboardScreen>header .flex.flex-wrap.items-center.gap-2>*:nth-child(3):hover{background:linear-gradient(135deg,#2563eb,#38bdf8)!important}
+#dashboardScreen>header .flex.flex-wrap.items-center.gap-2>*:nth-child(4):hover{background:linear-gradient(135deg,#059669,#34d399)!important}
+#dashboardScreen>header .flex.flex-wrap.items-center.gap-2>*:nth-child(5):hover{background:linear-gradient(135deg,#ea580c,#fb923c)!important}
+#dashboardScreen>header .flex.flex-wrap.items-center.gap-2>*:nth-child(6):hover{background:linear-gradient(135deg,#be123c,#fb7185)!important}
+#dashboardScreen>header button:hover,#dashboardScreen>header label:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.6)!important;box-shadow:0 14px 26px -10px rgba(0,0,0,.6)!important;filter:none}
 
-/* HUB CARDS */
-#hubStatsStrip>*{animation:popIn .6s var(--ease) both;border-radius:16px!important;transition:transform .3s var(--ease),box-shadow .3s}
-#hubStatsStrip>*:hover{transform:translateY(-4px);box-shadow:0 16px 30px -14px rgba(29,78,216,.4)}
-#hubStatsStrip>*:nth-child(1){animation-delay:.05s}#hubStatsStrip>*:nth-child(2){animation-delay:.12s}#hubStatsStrip>*:nth-child(3){animation-delay:.19s}#hubStatsStrip>*:nth-child(4){animation-delay:.26s}#hubStatsStrip>*:nth-child(5){animation-delay:.33s}
-#moduleHub .group{position:relative;overflow:hidden;border-radius:22px!important;animation:popIn .7s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s,border-color .3s,background-color .3s!important;will-change:transform}
-#moduleHub .grid>.group:nth-child(1){animation-delay:.15s}#moduleHub .grid>.group:nth-child(2){animation-delay:.23s}#moduleHub .grid>.group:nth-child(3){animation-delay:.31s}#moduleHub .grid>.group:nth-child(4){animation-delay:.39s}#moduleHub .grid>.group:nth-child(5){animation-delay:.47s}#moduleHub .grid>.group:nth-child(6){animation-delay:.55s}
-#moduleHub .group:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 28px 50px -22px rgba(30,41,99,.5)!important}
-#moduleHub .group:active{transform:translateY(-2px) scale(.99)}
-#moduleHub .group::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s var(--ease);pointer-events:none}
-#moduleHub .group:hover::after{transform:translateX(120%)}
-#moduleHub .group>div:first-child .rounded-xl:first-child,#moduleHub .group .w-12.h-12{transition:transform .5s var(--ease)}
-#moduleHub .group:hover .w-12.h-12{transform:rotate(-8deg) scale(1.12)}
+/* ---------- module nav pills: each its own colour ---------- */
+#moduleNavBar{border-radius:20px!important;background:rgba(255,255,255,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(var(--a-rgb),.25)!important;
+  box-shadow:0 14px 30px -18px rgba(var(--a-rgb),.55)!important}
+#moduleNavBar button{--p1:#64748b;--p2:#94a3b8;background:#fff!important;color:#334155!important;border:1.5px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:none!important}
+#moduleNavBar #navBtn_forms{--p1:#e11d48;--p2:#fb7185}#moduleNavBar #navBtn_chart{--p1:#2563eb;--p2:#38bdf8}#moduleNavBar #navBtn_eligible{--p1:#059669;--p2:#34d399}
+#moduleNavBar #navBtn_abstract{--p1:#7c3aed;--p2:#c084fc}#moduleNavBar #navBtn_sr{--p1:#d97706;--p2:#fbbf24}#moduleNavBar #navBtn_map{--p1:#0891b2;--p2:#22d3ee}#moduleNavBar #navBtn_users{--p1:#c026d3;--p2:#f0abfc}
+#moduleNavBar button:not(.bg-amber-400):hover{background:linear-gradient(135deg,var(--p1),var(--p2))!important;color:#fff!important;border-color:transparent!important;transform:translateY(-3px) scale(1.04);box-shadow:0 12px 22px -10px var(--p1)!important}
+#moduleNavBar button.bg-amber-400{background:linear-gradient(135deg,var(--p1,var(--a1)),var(--p2,var(--a2)))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -10px var(--p1,var(--a1))!important}
+#moduleNavBar button:first-child{--p1:#4f46e5;--p2:#a78bfa}
+.hdr-emblem{position:relative;display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:50%;background:#0d0b24;box-shadow:0 0 0 2px #fbbf24,0 0 0 5px rgba(251,191,36,.25);animation:floatY 4s ease-in-out infinite}
+.hdr-emblem img,.hdr-emblem svg{width:100%;height:100%;border-radius:50%;object-fit:contain}
 
-/* BUTTONS / INPUTS */
-button,label[class*="bg-"],.gov-tab{transition:transform .25s var(--ease),box-shadow .25s,background-color .25s,color .25s,border-color .25s!important;position:relative;overflow:hidden}
-button:not(:disabled):hover,label[class*="bg-"]:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(15,23,42,.35)}
-button:not(:disabled):active,label[class*="bg-"]:active{transform:scale(.95)}
-.ui-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;animation:ripple .65s ease-out forwards}
-input:not([type=file]),select,textarea{transition:box-shadow .25s,border-color .25s,background-color .25s,transform .25s var(--ease)!important}
-input:not([type=file]):focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(79,70,229,.18)!important;border-color:#6366f1!important;outline:none}
-#moduleNavBar{border-radius:18px!important;backdrop-filter:blur(10px);background:rgba(255,255,255,.85)!important}
-#govFormsTabBar{border-radius:18px!important}
-.gov-tab:hover{transform:translateY(-2px) scale(1.04)}
+/* ---------- hub stat tiles: one colour each ---------- */
+#hubStatsStrip>*{position:relative;overflow:hidden;border:0!important;border-radius:20px!important;color:#fff!important;animation:popIn .6s var(--ease) both;
+  transition:transform .35s var(--ease),box-shadow .35s,filter .3s;background:linear-gradient(135deg,var(--t1),var(--t2))!important;box-shadow:0 16px 30px -18px var(--t1)!important}
+#hubStatsStrip>*:nth-child(1){--t1:#e11d48;--t2:#fb7185;animation-delay:.05s}
+#hubStatsStrip>*:nth-child(2){--t1:#2563eb;--t2:#38bdf8;animation-delay:.12s}
+#hubStatsStrip>*:nth-child(3){--t1:#059669;--t2:#34d399;animation-delay:.19s}
+#hubStatsStrip>*:nth-child(4){--t1:#d97706;--t2:#fbbf24;animation-delay:.26s}
+#hubStatsStrip>*:nth-child(5){--t1:#4f46e5;--t2:#c026d3;animation-delay:.33s}
+#hubStatsStrip>*::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18);transition:transform .5s var(--ease)}
+#hubStatsStrip>*:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 26px 40px -18px var(--t1)!important}
+#hubStatsStrip>*:hover::after{transform:scale(1.8)}
+#hubStatsStrip>* div,#hubStatsStrip>* span{color:#fff!important;position:relative;z-index:1}
+#hubStatsStrip>* div:first-child{opacity:.85}
+#hubStatsStrip>* div:nth-child(3){opacity:.8}
 
-/* PANELS / TABLES */
-#dashboardScreen section,#dashboardScreen .bg-white.rounded-xl,#dashboardScreen .bg-white.rounded-2xl{border-radius:18px!important;transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
-#dashboardScreen .bg-white.rounded-xl:hover,#dashboardScreen .bg-white.rounded-2xl:hover{box-shadow:0 18px 36px -22px rgba(15,23,42,.35)}
-#dashboardScreen tbody tr{transition:box-shadow .2s,transform .2s}
-#dashboardScreen tbody tr:hover{box-shadow:inset 0 0 0 9999px rgba(99,102,241,.08)}
+/* ---------- hub module cards: white glass -> floods with own colour on hover ---------- */
+#moduleHub>.grid>.group{--c1:#4f46e5;--c2:#a78bfa;position:relative;overflow:hidden;border-radius:26px!important;color:#1e1b4b!important;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(var(--c-rgb,79,70,229),.16),transparent 62%),#fff!important;
+  border:1.5px solid rgba(var(--c-rgb,79,70,229),.22)!important;box-shadow:0 18px 34px -24px rgba(var(--c-rgb,79,70,229),.6)!important;
+  animation:popIn .7s var(--ease) both;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s,background .4s!important}
+#moduleHub>.grid>.group::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--c1),var(--c2));transition:width .45s var(--ease)}
+#moduleHub>.grid>.group::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:0;transition:opacity .4s;z-index:0;pointer-events:none}
+#moduleHub>.grid>.group>*{position:relative;z-index:1}
+#moduleHub>.grid>.group:nth-child(1){--c1:#e11d48;--c2:#fb7185;--c-rgb:225,29,72;animation-delay:.10s}
+#moduleHub>.grid>.group:nth-child(2){--c1:#2563eb;--c2:#38bdf8;--c-rgb:37,99,235;animation-delay:.18s}
+#moduleHub>.grid>.group:nth-child(3){--c1:#059669;--c2:#34d399;--c-rgb:5,150,105;animation-delay:.26s}
+#moduleHub>.grid>.group:nth-child(4){--c1:#7c3aed;--c2:#c084fc;--c-rgb:124,58,237;animation-delay:.34s}
+#moduleHub>.grid>.group:nth-child(5){--c1:#d97706;--c2:#fbbf24;--c-rgb:217,119,6;animation-delay:.42s}
+#moduleHub>.grid>.group:nth-child(6){--c1:#c026d3;--c2:#f0abfc;--c-rgb:192,38,211;animation-delay:.50s}
+#moduleHub>.grid>.group:nth-child(7){--c1:#0891b2;--c2:#22d3ee;--c-rgb:8,145,178;animation-delay:.58s}
+#moduleHub>.grid>.group h3{color:#1e1b4b!important;transition:color .3s}
+#moduleHub>.grid>.group p{color:#475569!important;transition:color .3s}
+#moduleHub>.grid>.group .hub-card-icon{background:linear-gradient(135deg,var(--c1),var(--c2))!important;color:#fff!important;box-shadow:0 12px 22px -8px var(--c1)!important;transition:transform .5s var(--ease),background .3s,color .3s}
+#moduleHub>.grid>.group .hub-card-badge{background:rgba(var(--c-rgb),.10)!important;color:var(--c1)!important;border:1px solid rgba(var(--c-rgb),.3)!important;transition:all .3s}
+#moduleHub>.grid>.group .hub-card-footer{border-top:1px dashed rgba(var(--c-rgb),.35)!important;color:var(--c1)!important;transition:color .3s}
+#moduleHub>.grid>.group .hub-card-footer span:last-child{display:inline-block;transition:transform .35s var(--ease)}
+#moduleHub>.grid>.group:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 34px 50px -24px var(--c1)!important;border-color:transparent!important}
+#moduleHub>.grid>.group:hover::after{opacity:1}
+#moduleHub>.grid>.group:hover::before{width:0}
+#moduleHub>.grid>.group:hover h3,#moduleHub>.grid>.group:hover p,#moduleHub>.grid>.group:hover .hub-card-footer{color:#fff!important}
+#moduleHub>.grid>.group:hover .hub-card-icon{background:#fff!important;color:var(--c1)!important;transform:rotate(-8deg) scale(1.15)}
+#moduleHub>.grid>.group:hover .hub-card-badge{background:rgba(255,255,255,.22)!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+#moduleHub>.grid>.group:hover .hub-card-footer{border-top-color:rgba(255,255,255,.5)!important}
+#moduleHub>.grid>.group:hover .hub-card-footer span:last-child{transform:translateX(8px)}
+#moduleHub>.grid>.group:active{transform:translateY(-3px) scale(.99)}
+#adminSrControlBanner{border-radius:22px!important;border:0!important;background:linear-gradient(120deg,#0d0b24,#17133f 55%,#3b0764)!important;box-shadow:0 20px 40px -24px rgba(124,58,237,.8)!important}
+
+/* ---------- section banners (each section = its own colour) ---------- */
+#sectionChartContainer>div:first-child,#sectionEligibleContainer>div:first-child,#sectionAbstractContainer>div:first-child,
+#sectionFormsContainer>div:first-child,#sectionSrContainer>div:first-child,#sectionUsersContainer>div:first-child,#sectionMapContainer>div:first-child{
+  position:relative;overflow:hidden;border:0!important;border-radius:22px!important;color:#fff!important;
+  background:linear-gradient(120deg,var(--a1),var(--a2))!important;box-shadow:0 20px 38px -20px rgba(var(--a-rgb),.8)!important}
+#sectionChartContainer>div:first-child::after,#sectionEligibleContainer>div:first-child::after,#sectionAbstractContainer>div:first-child::after,
+#sectionFormsContainer>div:first-child::after,#sectionSrContainer>div:first-child::after,#sectionUsersContainer>div:first-child::after,#sectionMapContainer>div:first-child::after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:250% 100%;animation:shine 5s linear infinite}
+#sectionChartContainer>div:first-child>*,#sectionEligibleContainer>div:first-child>*,#sectionAbstractContainer>div:first-child>*,
+#sectionFormsContainer>div:first-child>*,#sectionSrContainer>div:first-child>*,#sectionUsersContainer>div:first-child>*,#sectionMapContainer>div:first-child>*{position:relative;z-index:1}
+#sectionChartContainer>div:first-child .text-slate-700,#sectionEligibleContainer>div:first-child .text-slate-700,#sectionAbstractContainer>div:first-child .text-slate-700,
+#sectionEligibleContainer>div:first-child .text-blue-700,#sectionFormsContainer>div:first-child h2,#sectionFormsContainer>div:first-child p,#sectionFormsContainer>div:first-child strong{color:#fff!important}
+/* buttons inside the banner: glass -> white on hover */
+#sectionChartContainer>div:first-child button,#sectionEligibleContainer>div:first-child button,#sectionAbstractContainer>div:first-child button,
+#sectionFormsContainer>div:first-child button,#sectionSrContainer>div:first-child button,#sectionUsersContainer>div:first-child button,#sectionMapContainer>div:first-child button,
+#sectionFormsContainer>div:first-child label,#sectionSrContainer>div:first-child label,#sectionChartContainer>div:first-child label,#sectionEligibleContainer>div:first-child label{
+  background:rgba(255,255,255,.2)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:none!important;backdrop-filter:blur(6px);text-shadow:0 1px 3px rgba(0,0,0,.3)}
+#sectionChartContainer>div:first-child button:hover,#sectionEligibleContainer>div:first-child button:hover,#sectionAbstractContainer>div:first-child button:hover,
+#sectionFormsContainer>div:first-child button:hover,#sectionSrContainer>div:first-child button:hover,#sectionUsersContainer>div:first-child button:hover,#sectionMapContainer>div:first-child button:hover,
+#sectionFormsContainer>div:first-child label:hover,#sectionSrContainer>div:first-child label:hover{background:#fff!important;color:var(--a1)!important;transform:translateY(-3px) scale(1.04);box-shadow:0 14px 24px -10px rgba(0,0,0,.45)!important;filter:none}
+
+/* ---------- filter bar & panels ---------- */
+#filterBarContainer{border-radius:20px!important;border:0!important;border-left:6px solid var(--a1)!important;
+  background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--a2) 14%,#fff))!important;box-shadow:0 14px 30px -20px rgba(var(--a-rgb),.7)!important}
+#filterBarContainer label{color:var(--a1)!important;font-weight:800}
+#govFormsTabBar{border-radius:20px!important;background:rgba(255,255,255,.85)!important;border:1px solid rgba(var(--a-rgb),.25)!important;backdrop-filter:blur(10px)}
+.gov-tab{border-radius:12px!important}
+.gov-tab:hover{background:linear-gradient(135deg,var(--a1),var(--a2))!important;color:#fff!important;transform:translateY(-2px) scale(1.04)}
+#adminPanel,#srAdminEntryBox{border-radius:20px!important;border:2px solid rgba(var(--a-rgb),.55)!important;background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--a2) 12%,#fff))!important}
+#remarkBox{border-radius:20px!important;border:2px solid #f59e0b!important;background:linear-gradient(135deg,#fffbeb,#ffedd5)!important}
+
+#dashboardScreen .bg-white.rounded-xl,#dashboardScreen .bg-white.rounded-2xl,#dashboardScreen section{border-radius:20px!important;
+  transition:box-shadow .35s var(--ease),transform .35s var(--ease),border-color .3s,background-color .3s}
+#dashboardScreen .bg-white.rounded-xl:hover,#dashboardScreen .bg-white.rounded-2xl:hover{
+  background-image:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(var(--a-rgb),.09),transparent 65%);
+  border-color:rgba(var(--a-rgb),.5)!important;box-shadow:0 20px 38px -24px rgba(var(--a-rgb),.65)!important}
+
+/* ---------- buttons: section colour; hover shifts hue ---------- */
+#dashboardScreen :is(.bg-blue-700,.bg-blue-600,.bg-blue-800,.bg-indigo-600,.bg-indigo-700,.bg-sky-600,.bg-sky-500,.bg-blue-500){background:linear-gradient(135deg,var(--a1),var(--a2))!important;color:#fff!important}
+#dashboardScreen :is(.bg-emerald-600,.bg-emerald-700,.bg-emerald-500){background:linear-gradient(135deg,#059669,#34d399)!important;color:#fff!important}
+#dashboardScreen :is(.bg-amber-600,.bg-amber-700,.bg-orange-600){background:linear-gradient(135deg,#d97706,#fbbf24)!important;color:#fff!important}
+#dashboardScreen :is(.bg-red-700,.bg-red-800,.bg-rose-600,.bg-rose-700){background:linear-gradient(135deg,#be123c,#fb7185)!important;color:#fff!important}
+#dashboardScreen :is(.bg-violet-600,.bg-purple-600,.bg-pink-600){background:linear-gradient(135deg,#7c3aed,#e879f9)!important;color:#fff!important}
+button,label[class*="bg-"],.gov-tab{transition:transform .25s var(--ease),box-shadow .25s,background-color .25s,color .25s,border-color .25s,filter .25s!important;position:relative;overflow:hidden}
+#dashboardScreen button:not(:disabled):hover,#dashboardScreen label[class*="bg-"]:hover{transform:translateY(-2px);filter:hue-rotate(38deg) saturate(1.15) brightness(1.06);box-shadow:0 12px 22px -10px rgba(var(--a-rgb),.75)}
+#dashboardScreen button:not(:disabled):active,#dashboardScreen label[class*="bg-"]:active{transform:scale(.95)}
+.ui-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;animation:ripple .65s ease-out forwards}
+
+/* ---------- inputs ---------- */
+#dashboardScreen input:not([type=file]):not([type=checkbox]):not([type=radio]),#dashboardScreen select,#dashboardScreen textarea{transition:box-shadow .25s,border-color .25s,background-color .25s!important}
+#dashboardScreen input:not([type=file]):hover,#dashboardScreen select:hover,#dashboardScreen textarea:hover{border-color:var(--a2)!important;background-color:color-mix(in srgb,var(--a2) 8%,#fff)}
+#dashboardScreen input:not([type=file]):focus,#dashboardScreen select:focus,#dashboardScreen textarea:focus{box-shadow:0 0 0 4px rgba(var(--a-rgb),.2)!important;border-color:var(--a1)!important;outline:none}
+select option:checked,select option:hover{background:var(--a1,#4f46e5)!important;color:#fff!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--a1)}
+
+/* ---------- tables: hover highlights row in section colour, data colours untouched ---------- */
+#dashboardScreen tbody tr{transition:outline-color .2s,background-color .2s}
+#dashboardScreen tbody tr:hover{outline:2px solid rgba(var(--a-rgb),.6);outline-offset:-2px;background-color:rgba(var(--a-rgb),.08)}
 .badge-ok,.badge-err{border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 
-/* MODAL / TOAST */
-.modal-backdrop{background:rgba(10,15,40,.6)!important;backdrop-filter:blur(6px)}
+/* ---------- section transition wipe ---------- */
+.mod-wipe{position:fixed;inset:0;z-index:9990;pointer-events:none;background:linear-gradient(110deg,var(--w1),var(--w2));animation:wipe .75s cubic-bezier(.65,0,.35,1) both}
+.mod-wipe::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.12) 0 2px,transparent 2px 38px)}
+
+/* content entry animations */
+#moduleHub:not(.hidden),#moduleNavBar:not(.hidden),#filterBarContainer:not(.hidden),#remarkBox:not(.hidden),#adminPanel:not(.hidden){animation:fadeUp .55s var(--ease) both}
+#sectionChartContainer:not(.hidden)>*,#sectionEligibleContainer:not(.hidden)>*,#sectionAbstractContainer:not(.hidden)>*,#sectionFormsContainer:not(.hidden)>*,#sectionSrContainer:not(.hidden)>*,#sectionUsersContainer:not(.hidden)>*,#sectionMapContainer:not(.hidden)>*{animation:fadeUp .6s var(--ease) both}
+:is(#sectionChartContainer,#sectionEligibleContainer,#sectionAbstractContainer,#sectionFormsContainer,#sectionSrContainer,#sectionUsersContainer,#sectionMapContainer)>*:nth-child(2){animation-delay:.08s}
+:is(#sectionChartContainer,#sectionEligibleContainer,#sectionAbstractContainer,#sectionFormsContainer,#sectionSrContainer,#sectionUsersContainer,#sectionMapContainer)>*:nth-child(3){animation-delay:.16s}
+:is(#sectionChartContainer,#sectionEligibleContainer,#sectionAbstractContainer,#sectionSrContainer)>*:nth-child(n+4){animation-delay:.24s}
+#formsPrintWorkspace>*{animation:fadeUp .45s var(--ease) both}
+
+/* ---------- modal / toast ---------- */
+.modal-backdrop{background:rgba(13,11,36,.65)!important;backdrop-filter:blur(7px)}
 .modal-backdrop.open{animation:fadeIn .3s ease}
 .modal-backdrop.open .modal{animation:popIn .45s var(--ease) both}
-.modal{border-radius:22px!important;box-shadow:0 40px 90px -25px rgba(0,0,0,.65)}
+.modal{border-radius:24px!important;border-top:6px solid var(--a1)!important;box-shadow:0 40px 90px -25px rgba(0,0,0,.65)}
 #toastBanner:not(.hidden){animation:slideToast .5s var(--ease) both;border-radius:16px!important;backdrop-filter:blur(8px)}
 
+/* ---------- cursor: soft ring that changes colour over clickable things ---------- */
+#uiCursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;z-index:99999;
+  border:2px solid rgba(var(--a-rgb),.65);background:rgba(var(--a-rgb),.06);opacity:0;
+  transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s,border-color .25s,opacity .3s}
+#uiCursor.on{opacity:1}
+#uiCursor.hot{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:#f59e0b;background:rgba(245,158,11,.20);mix-blend-mode:multiply}
+#uiCursor.down{width:22px;height:22px;margin:-11px 0 0 -11px;background:rgba(var(--a-rgb),.35)}
+#uiCursorDot{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--a1);pointer-events:none;z-index:99999;opacity:0;transition:background .25s,opacity .3s}
+#uiCursorDot.on{opacity:1}
+@media (hover:none),(pointer:coarse){#uiCursor,#uiCursorDot{display:none!important}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media print{*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important;backdrop-filter:none!important}}
+@media print{
+  *,*::before,*::after{animation:none!important;transition:none!important;transform:none!important;backdrop-filter:none!important}
+  #uiCursor,#uiCursorDot,.mod-wipe{display:none!important}
+  #dashboardScreen :is(.bg-blue-700,.bg-blue-600,.bg-indigo-600,.bg-indigo-700,.bg-emerald-600,.bg-amber-600,.bg-rose-700){background:revert!important}
+}
 </style>
 
-<style id="ui-palette">
-/* ===== UNIFORM DOUBLE-COLOUR THEME: Deep Navy/Indigo (#0f172a -> #1e3a8a) + Gold/Cyan Accents ===== */
-:root{
-  --g-primary:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);
-  --g-double:linear-gradient(135deg,#1e1b4b 0%,#1d4ed8 100%);
-  --g-gold:linear-gradient(135deg,#b45309 0%,#f59e0b 100%);
-  --g-success:linear-gradient(135deg,#064e3b 0%,#0f766e 100%);
-  --g-danger:linear-gradient(135deg,#881337 0%,#be123c 100%);
-  --g-dark:linear-gradient(135deg,#090d16 0%,#1e293b 100%);
-  --g-violet:linear-gradient(135deg,#2e1065 0%,#4338ca 100%);
-  --g-forms:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 100%);
-}
-body{
-  background:radial-gradient(950px 520px at 8% -5%,rgba(30,58,138,.18),transparent 60%),
-             radial-gradient(850px 500px at 100% 0%,rgba(245,158,11,.13),transparent 60%),
-             linear-gradient(180deg,#eef2f9,#e2e8f4) fixed!important;
-}
-
-/* Login Screen with Highway Roads Hero & TN Gov Emblem */
-#loginScreen{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#060b19 0%,#0f172a 48%,#1e3a8a 100%)!important;
-}
-#loginScreen::before{
-  content:"";position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 800'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23070d1f'/%3E%3Cstop offset='100%25' stop-color='%23172554'/%3E%3C/linearGradient%3E%3ClinearGradient id='road' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e293b'/%3E%3Cstop offset='100%25' stop-color='%23090d16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='800' fill='url(%23sky)'/%3E%3Cpath d='M0 470 Q360 410 720 460 T1440 430 L1440 800 L0 800 Z' fill='%230f172a' opacity='0.75'/%3E%3Cpolygon points='640,460 800,460 1280,800 160,800' fill='url(%23road)' stroke='%2338bdf8' stroke-width='2' stroke-opacity='0.35'/%3E%3Cline x1='720' y1='465' x2='720' y2='800' stroke='%23fbbf24' stroke-width='6' stroke-dasharray='26,22'/%3E%3Cline x1='655' y1='462' x2='240' y2='800' stroke='%23e2e8f0' stroke-width='3' opacity='0.5'/%3E%3Cline x1='785' y1='462' x2='1200' y2='800' stroke='%23e2e8f0' stroke-width='3' opacity='0.5'/%3E%3C/svg%3E");
-  background-size:cover;background-position:center bottom;opacity:0.9;pointer-events:none;
-}
-#loginScreen::after{
-  content:"";position:absolute;width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(251,191,36,0.22),transparent 70%);
-  top:-100px;right:-80px;pointer-events:none;
-}
-#loginCardBox{
-  position:relative;z-index:2;
-  background:linear-gradient(145deg,#090f1e 0%,#0f172a 50%,#1e3a8a 100%)!important;
-  backdrop-filter:blur(18px);
-  border:2px solid rgba(251,191,36,0.65)!important;
-  border-radius:26px!important;
-  box-shadow:0 30px 80px -15px rgba(0,0,0,0.85)!important;
-  color:#ffffff!important;
-}
-#loginScreen button.login-submit-btn{
-  background:linear-gradient(135deg,#f59e0b 0%,#d97706 50%,#b45309 100%)!important;
-  color:#0f172a!important;font-weight:900!important;
-}
-#loginScreen button.login-submit-btn:hover{
-  box-shadow:0 14px 28px -8px rgba(245,158,11,0.55)!important;
-}
-
-/* Solid Tailwind colours -> Uniform Double-Tone */
-.bg-blue-700,.bg-blue-600,.bg-blue-800{background:var(--g-double)!important;color:#fff}
-.bg-indigo-700,.bg-indigo-600{background:var(--g-double)!important;color:#fff}
-.bg-emerald-600,.bg-emerald-700{background:var(--g-success)!important;color:#fff}
-.bg-amber-600,.bg-amber-700,.bg-amber-500{background:var(--g-gold)!important;color:#fff}
-.bg-red-700,.bg-red-800,.bg-rose-600,.bg-rose-700{background:var(--g-danger)!important;color:#fff}
-.bg-slate-800,.bg-slate-900{background:var(--g-dark)!important;color:#fff}
-
-/* Top Header Bar (Uniform Double-Colour Dark Navy + Gold Accent) */
-#dashboardScreen>header{
-  background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%)!important;
-  border:1.5px solid rgba(251,191,36,0.4)!important;
-  color:#f8fafc!important;
-}
-#dashboardScreen>header::before{
-  background:linear-gradient(90deg,#f59e0b,#38bdf8,#fbbf24,#38bdf8,#f59e0b);
-  background-size:200% 100%;
-}
-#dashboardScreen>header h1{color:#ffffff!important;background:none!important;-webkit-text-fill-color:#ffffff!important}
-
-/* Stat Strip: Dark Double-Tone Tiles with Light Text */
-#hubStatsStrip>*{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;
-  border:1px solid rgba(148,163,184,0.28)!important;
-  color:#f8fafc!important;
-}
-#hubStatsStrip>*::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#f59e0b,#38bdf8)}
-#hubStatsStrip>* div:first-child{color:#cbd5e1!important}
-#hubStatsStrip>* div:nth-child(2){color:#ffffff!important}
-#hubStatsStrip>* div:nth-child(2) span{color:#fbbf24!important}
-#hubStatsStrip>* div:nth-child(3){color:#94a3b8!important}
-#hubStatsStrip>*:nth-child(5){
-  background:linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%)!important;
-  border:1.5px solid rgba(251,191,36,0.55)!important;
-}
-
-/* Dashboard Hub Boxes: ALL DARK DOUBLE-COLOUR CARDS WITH LIGHT CRISP FONT */
-#moduleHub .group{
-  background:linear-gradient(145deg,#0f172a 0%,#1e293b 55%,#1e3a8a 100%)!important;
-  border:1.5px solid rgba(148,163,184,0.32)!important;
-  color:#f8fafc!important;
-  box-shadow:0 16px 34px -16px rgba(15,23,42,0.75)!important;
-}
-#moduleHub .group::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:5px;
-  background:linear-gradient(90deg,#f59e0b,#38bdf8);
-}
-#moduleHub .group h3{color:#ffffff!important}
-#moduleHub .group p{color:#cbd5e1!important}
-#moduleHub .group:hover{
-  border-color:#fbbf24!important;
-  box-shadow:0 26px 48px -18px rgba(30,58,138,0.85)!important;
-}
-#moduleHub .group:hover h3{color:#fde047!important}
-#moduleHub .group .hub-card-badge{
-  background:rgba(251,191,36,0.16)!important;
-  color:#fde047!important;
-  border:1px solid rgba(251,191,36,0.4)!important;
-}
-#moduleHub .group .hub-card-icon{
-  background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%)!important;
-  color:#0f172a!important;
-  box-shadow:0 8px 20px -6px rgba(245,158,11,0.55)!important;
-}
-#moduleHub .group .hub-card-footer{
-  border-top:1px solid rgba(148,163,184,0.22)!important;
-  color:#38bdf8!important;
-}
-#moduleHub .group:hover .hub-card-footer{color:#fde047!important}
-
-/* Uniform Double-Colour Interface across ALL Inner Modules / Sections */
-#moduleNavBar{
-  background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%)!important;
-  border:1.5px solid rgba(251,191,36,0.35)!important;
-}
-#filterBarContainer{
-  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;
-  border:1.5px solid rgba(56,189,248,0.35)!important;
-}
-#filterBarContainer label{color:#e2e8f0!important}
-#filterBarContainer select,#filterBarContainer input{
-  background:#f8fafc!important;color:#0f172a!important;border-color:#94a3b8!important;
-}
-#sectionChartContainer>div:first-child,
-#sectionEligibleContainer>div:first-child,
-#sectionAbstractContainer>div:first-child,
-#sectionFormsContainer>div:first-child,
-#sectionSrContainer>div:first-child,
-#sectionUsersContainer>div:first-child{
-  background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%)!important;
-  border:1.5px solid rgba(251,191,36,0.4)!important;
-  color:#f8fafc!important;
-}
-#sectionChartContainer>div:first-child span,
-#sectionEligibleContainer>div:first-child div,
-#sectionAbstractContainer>div:first-child span{color:#e2e8f0!important}
-#govFormsTabBar{
-  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)!important;
-  border:1.5px solid rgba(251,191,36,0.35)!important;
-}
-#adminPanel,#srAdminEntryBox{
-  background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%)!important;
-  border:2px solid #1e3a8a!important;
-}
-#remarkBox{
-  background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%)!important;
-  border:2px solid #d97706!important;
-}
-input:not([type=file]):focus,select:focus,textarea:focus{
-  box-shadow:0 0 0 4px rgba(37,99,235,.22)!important;border-color:#1d4ed8!important;
-}
-#dashboardScreen tbody tr:hover{box-shadow:inset 0 0 0 9999px rgba(30,58,138,.07)}
-
-/* Modal & toast */
-.modal{border-top:6px solid #1e3a8a!important;border-radius:18px!important}
-.modal-backdrop{background:rgba(6,11,25,.72)!important}
-@media print{.bg-blue-700,.bg-slate-800,.bg-slate-900,.bg-emerald-600,.bg-amber-600{background:revert!important}}
-</style>
 
   <!-- Leaflet.js Interactive GIS Map + PDF.js Auto-Renderer -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
@@ -426,18 +517,31 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,0.45); border: 2px solid #fff;
     }
   </style>
+
+<style id="mobile-table-polish">
+  @media (max-width: 640px) {
+    #eligibleAgeAbstractTable, #eligibleSubAbstractTable, #eligibleDivAbstractTable, #srAbstractTable, #srDataTable {
+      font-size: 10px !important;
+    }
+    .modal { padding: 12px !important; }
+  }
+</style>
+
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800">
 
   <!-- ===================================================================== -->
   <!-- 1. LOGIN SCREEN                                                       -->
   <!-- ===================================================================== -->
-  <div id="loginScreen" class="flex flex-col items-center justify-center min-h-screen p-4 md:p-6">
-    <!-- TOP CENTERED BANNER ABOVE LOGIN AREA WITH TN GOV LOGO & LARGE HEADING -->
-    <div class="relative z-10 w-full max-w-5xl mx-auto mb-6 text-center">
-      <div class="inline-flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 bg-slate-900/85 backdrop-blur-md border-2 border-amber-400/60 px-6 py-4 rounded-2xl shadow-2xl">
-        <img src="./tn-gov-logo.png" alt="Tamil Nadu Government Emblem" class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-full object-contain bg-slate-900 p-0.5">
-  <circle cx="60" cy="60" r="56" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
+  <!-- 1. LOGIN SCREEN (redesigned: animated highway hero + glass sign-in)   -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen">
+    <div class="lg-aurora"><i></i><i></i><i></i></div>
+    <div class="lg-grid-bg"></div>
+    <div class="lg-wrap">
+      <section class="lg-hero">
+        <div class="lg-brand">
+          <span class="lg-emblem"><img src="./tn-gov-logo.png" alt="Tamil Nadu Government Emblem" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg viewBox="0 0 120 120" style="display:none" aria-label="Tamil Nadu Government Emblem"><circle cx="60" cy="60" r="56" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
   <circle cx="60" cy="60" r="49" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,2"/>
   <rect x="48" y="14" width="24" height="6" rx="2" fill="#fbbf24"/>
   <path d="M51 20 L69 20 L66 28 L54 28 Z" fill="#fde047"/>
@@ -452,91 +556,78 @@ input:not([type=file]):focus,select:focus,textarea:focus{
   <rect x="38" y="53" width="5" height="6" fill="#0f172a"/><rect x="57.5" y="53" width="5" height="6" fill="#0f172a"/><rect x="77" y="53" width="5" height="6" fill="#0f172a"/>
   <rect x="22" y="93" width="76" height="12" rx="6" fill="#fbbf24"/>
   <text x="60" y="101.5" text-anchor="middle" font-size="6.8" font-weight="900" fill="#0f172a" font-family="Noto Sans Tamil, sans-serif">வாய்மையே வெல்லும்</text>
-</svg>
-        <div class="text-center md:text-left">
-          <div class="text-[11px] md:text-xs font-extrabold uppercase tracking-[0.22em] text-amber-300">Government of Tamil Nadu</div>
-          <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight drop-shadow">
-            Highways Department, <span class="text-amber-400">Trichy (H) C&amp;M Division Portal</span>
-          </h1>
-          <p class="text-xs md:text-sm font-semibold text-sky-200 mt-0.5">
-            Construction &amp; Maintenance — Unified Road Chart, Official Forms (1–11), DLP &amp; SR Proposals
-          </p>
-        </div>
-      </div>
-
-      <!-- Highway Infrastructure Visual Strip -->
-      <div class="grid grid-cols-3 gap-2.5 max-w-2xl mx-auto mt-3.5">
-        <div class="bg-slate-900/80 border border-sky-400/30 rounded-xl p-2 flex items-center gap-2.5 text-left backdrop-blur-xs">
-          <svg class="w-10 h-10 shrink-0 rounded-lg bg-slate-800 p-1" viewBox="0 0 64 64" fill="none">
-            <rect width="64" height="64" rx="8" fill="#0f172a"/>
-            <polygon points="24,14 40,14 56,58 8,58" fill="#334155"/>
-            <line x1="32" y1="16" x2="32" y2="56" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6,5"/>
-            <line x1="25" y1="15" x2="11" y2="57" stroke="#e2e8f0" stroke-width="1.5"/>
-            <line x1="39" y1="15" x2="53" y2="57" stroke="#e2e8f0" stroke-width="1.5"/>
-          </svg>
+</svg></span>
           <div>
-            <div class="text-[11px] font-black text-amber-300">SH &amp; MDR Network</div>
-            <div class="text-[10px] text-slate-300">Multi-Lane Highways</div>
+            <div class="lg-eyebrow">Government of Tamil Nadu</div>
+            <div class="lg-dept">Construction &amp; Maintenance — Trichy</div>
           </div>
         </div>
-        <div class="bg-slate-900/80 border border-sky-400/30 rounded-xl p-2 flex items-center gap-2.5 text-left backdrop-blur-xs">
-          <svg class="w-10 h-10 shrink-0 rounded-lg bg-slate-800 p-1" viewBox="0 0 64 64" fill="none">
-            <rect width="64" height="64" rx="8" fill="#0f172a"/>
-            <path d="M6 42 Q32 22 58 42" stroke="#fbbf24" stroke-width="4" fill="none"/>
-            <line x1="16" y1="36" x2="16" y2="54" stroke="#94a3b8" stroke-width="3"/>
-            <line x1="32" y1="32" x2="32" y2="54" stroke="#94a3b8" stroke-width="3"/>
-            <line x1="48" y1="36" x2="48" y2="54" stroke="#94a3b8" stroke-width="3"/>
-            <rect x="6" y="52" width="52" height="5" fill="#1e3a8a"/>
-          </svg>
-          <div>
-            <div class="text-[11px] font-black text-sky-300">Bridges &amp; ROB/RUB</div>
-            <div class="text-[10px] text-slate-300">CD Works &amp; Structures</div>
-          </div>
-        </div>
-        <div class="bg-slate-900/80 border border-sky-400/30 rounded-xl p-2 flex items-center gap-2.5 text-left backdrop-blur-xs">
-          <svg class="w-10 h-10 shrink-0 rounded-lg bg-slate-800 p-1" viewBox="0 0 64 64" fill="none">
-            <rect width="64" height="64" rx="8" fill="#0f172a"/>
-            <rect x="10" y="14" width="44" height="36" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-            <rect x="15" y="21" width="14" height="6" rx="1" fill="#10b981"/>
-            <rect x="33" y="21" width="16" height="6" rx="1" fill="#f59e0b"/>
-            <rect x="15" y="31" width="22" height="6" rx="1" fill="#3b82f6"/>
-            <rect x="15" y="41" width="34" height="5" rx="1" fill="#a855f7"/>
-          </svg>
-          <div>
-            <div class="text-[11px] font-black text-emerald-300">1323.833 Km Chart</div>
-            <div class="text-[10px] text-slate-300">5 Subdivisions Master</div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <h1 class="lg-title">Highways Department, <span>Trichy (H) C&amp;M Division Portal</span></h1>
+        <p class="lg-sub">Construction &amp; Maintenance — Unified Road Chart, Official Forms (1–11), DLP &amp; SR Proposals</p>
 
-    <!-- LOGIN CARD -->
-    <div id="loginCardBox" class="p-7 md:p-8 w-full max-w-md text-slate-100">
-      <div class="text-center mb-5">
-        <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-2">
-          Authorized Officials Login
-        </span>
-        <h2 class="text-lg font-black text-white uppercase tracking-wide">Sign In to Division Portal</h2>
-        <p class="text-xs text-slate-300 mt-0.5">Enter your User ID and Password to continue</p>
-      </div>
+        <div class="lg-scene">
+          <svg viewBox="0 0 640 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1066"/><stop offset=".55" stop-color="#7a2a8c"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+              <linearGradient id="lgSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+              <linearGradient id="lgRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2552"/><stop offset="1" stop-color="#0d0b24"/></linearGradient>
+              <radialGradient id="lgGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="640" height="270" fill="url(#lgSky)"/>
+            <g fill="#fff" opacity=".8"><circle cx="60" cy="30" r="1.4"/><circle cx="150" cy="60" r="1"/><circle cx="240" cy="22" r="1.2"/><circle cx="470" cy="34" r="1.4"/><circle cx="560" cy="70" r="1"/><circle cx="600" cy="20" r="1.2"/></g>
+            <g class="lg-sun"><circle cx="320" cy="150" r="96" fill="url(#lgGlow)" opacity=".5"/><circle cx="320" cy="150" r="58" fill="url(#lgSun)"/></g>
+            <g class="lg-hills"><path d="M-200 165 Q-120 118 -40 160 T120 156 T280 162 T440 150 T600 160 T760 152 L760 175 L-200 175Z" fill="#3a1d6e" opacity=".9"/>
+              <path d="M-200 175 Q-100 140 0 172 T200 170 T400 168 T600 172 T800 166 L800 185 L-200 185Z" fill="#241250"/></g>
+            <rect y="160" width="640" height="110" fill="#150f38"/>
+            <polygon points="298,160 342,160 660,270 -20,270" fill="url(#lgRoad)"/>
+            <line x1="298" y1="160" x2="-20" y2="270" stroke="#fbbf24" stroke-width="3"/><line x1="342" y1="160" x2="660" y2="270" stroke="#fbbf24" stroke-width="3"/>
+            <line class="lg-dash" x1="320" y1="162" x2="320" y2="270" stroke="#fff" stroke-width="4"/>
+            <line class="lg-dash" x1="310" y1="162" x2="170" y2="270" stroke="#e9d5ff" stroke-width="2.5" opacity=".7"/>
+            <line class="lg-dash" x1="330" y1="162" x2="470" y2="270" stroke="#e9d5ff" stroke-width="2.5" opacity=".7"/>
+            <g transform="translate(88 150)"><rect x="-2" y="0" width="4" height="40" fill="#94a3b8"/><rect x="-46" y="-26" width="92" height="30" rx="5" fill="#047857" stroke="#fff" stroke-width="2"/>
+              <text x="0" y="-12" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Inter,sans-serif">TRICHY ▸ MD 1126</text>
+              <text x="0" y="-1" text-anchor="middle" font-size="8" fill="#a7f3d0" font-family="Inter,sans-serif">1323.833 Km network</text></g>
+            <g class="lg-car"><circle cx="312" cy="163" r="3.2" fill="#fff"/><circle cx="326" cy="163" r="3.2" fill="#fff"/><circle cx="312" cy="163" r="9" fill="#fde68a" opacity=".45"/><circle cx="326" cy="163" r="9" fill="#fde68a" opacity=".45"/></g>
+            <g class="lg-car c2"><circle cx="314" cy="163" r="3" fill="#fb7185"/><circle cx="326" cy="163" r="3" fill="#fb7185"/><circle cx="314" cy="163" r="8" fill="#fb7185" opacity=".4"/><circle cx="326" cy="163" r="8" fill="#fb7185" opacity=".4"/></g>
+          </svg>
+        </div>
 
-      <div class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-amber-300 uppercase mb-1">User ID</label>
-          <input type="text" id="loginUsername" placeholder="e.g. admin, srirangam, lalgudi..." class="w-full border border-slate-600 p-2.5 rounded-xl text-sm focus:outline-none bg-slate-800/90 text-white placeholder-slate-400 transition">
+        <div class="lg-stats">
+          <div class="lg-stat"><b data-count="1323.833" data-dec="3">1323.833</b><small>Km Road Chart</small></div>
+          <div class="lg-stat"><b data-count="5" data-dec="0">5</b><small>Subdivisions</small></div>
+          <div class="lg-stat"><b data-count="11" data-dec="0">11</b><small>Official Forms</small></div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-amber-300 uppercase mb-1">Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" class="w-full border border-slate-600 p-2.5 rounded-xl text-sm focus:outline-none bg-slate-800/90 text-white placeholder-slate-400 transition" onkeydown="if(event.key==='Enter')handleLogin()">
+        <div class="lg-mods"><div class="lg-mods-track"><span class="lg-chip" style="--c1:#e11d48;--c2:#fb7185">List of Roads &amp; Forms</span><span class="lg-chip" style="--c1:#2563eb;--c2:#38bdf8">Visual Road Chart</span><span class="lg-chip" style="--c1:#059669;--c2:#34d399">Eligible Stretches &amp; DLP</span><span class="lg-chip" style="--c1:#7c3aed;--c2:#c084fc">Road Length Abstracts</span><span class="lg-chip" style="--c1:#d97706;--c2:#fbbf24">SR / PR Proposals</span><span class="lg-chip" style="--c1:#0891b2;--c2:#22d3ee">GIS Division Map</span><span class="lg-chip" style="--c1:#c026d3;--c2:#f0abfc">User Access Control</span><span class="lg-chip" style="--c1:#e11d48;--c2:#fb7185">List of Roads &amp; Forms</span><span class="lg-chip" style="--c1:#2563eb;--c2:#38bdf8">Visual Road Chart</span><span class="lg-chip" style="--c1:#059669;--c2:#34d399">Eligible Stretches &amp; DLP</span><span class="lg-chip" style="--c1:#7c3aed;--c2:#c084fc">Road Length Abstracts</span><span class="lg-chip" style="--c1:#d97706;--c2:#fbbf24">SR / PR Proposals</span><span class="lg-chip" style="--c1:#0891b2;--c2:#22d3ee">GIS Division Map</span><span class="lg-chip" style="--c1:#c026d3;--c2:#f0abfc">User Access Control</span></div></div>
+      </section>
+
+      <section class="lg-panel">
+        <!-- LOGIN CARD -->
+        <div id="loginCardBox">
+          <span class="lg-pill">Authorized Officials Login</span>
+          <h2 class="lg-card-title">Sign In to Division Portal</h2>
+          <p class="lg-card-sub">Enter your User ID and Password to continue</p>
+
+          <div>
+            <div class="lg-field">
+              <svg class="lg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="loginUsername" placeholder="e.g. admin, srirangam, lalgudi..." autocomplete="username">
+              <label for="loginUsername">User ID</label>
+            </div>
+            <div class="lg-field">
+              <svg class="lg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')handleLogin()">
+              <label for="loginPassword">Password</label>
+              <button type="button" class="lg-eye" id="lgEye" aria-label="Show / hide password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p id="loginError" class="hidden">User ID / Password தவறானது! மீண்டும் முயற்சிக்கவும்.</p>
+            <button onclick="handleLogin()" class="login-submit-btn">
+              Sign In to Portal <span class="arr">→</span>
+              <span class="lg-road"></span>
+            </button>
+          </div>
+          <div class="lg-foot"><span>Trichy</span><span>Srirangam</span><span>Thiruverumbur</span><span>Lalgudi</span><span>Manapparai</span></div>
         </div>
-        <p id="loginError" class="text-xs text-rose-400 hidden font-bold">User ID / Password தவறானது! மீண்டும் முயற்சிக்கவும்.</p>
-        <button onclick="handleLogin()" class="login-submit-btn w-full py-2.5 rounded-xl text-sm shadow-lg transition cursor-pointer">
-          Sign In to Portal →
-        </button>
-      </div>
-      <div class="mt-5 pt-3.5 border-t border-slate-700/80 text-center text-[11px] text-slate-300 font-medium">
-        Trichy | Srirangam | Thiruverumbur | Lalgudi | Manapparai
-      </div>
+      </section>
     </div>
   </div>
 
@@ -548,8 +639,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
     <!-- TOP HEADER BAR -->
     <header class="p-4 rounded-xl shadow-md flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
       <div class="flex items-center gap-3.5">
-        <img src="./tn-gov-logo.png" alt="Tamil Nadu Government Emblem" class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-full object-contain bg-slate-900 p-0.5">
-  <circle cx="60" cy="60" r="56" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
+        <span class="hdr-emblem"><img src="./tn-gov-logo.png" alt="Tamil Nadu Government Emblem" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg viewBox="0 0 120 120" style="display:none" aria-label="Tamil Nadu Government Emblem"><circle cx="60" cy="60" r="56" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/>
   <circle cx="60" cy="60" r="49" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,2"/>
   <rect x="48" y="14" width="24" height="6" rx="2" fill="#fbbf24"/>
   <path d="M51 20 L69 20 L66 28 L54 28 Z" fill="#fde047"/>
@@ -564,7 +654,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
   <rect x="38" y="53" width="5" height="6" fill="#0f172a"/><rect x="57.5" y="53" width="5" height="6" fill="#0f172a"/><rect x="77" y="53" width="5" height="6" fill="#0f172a"/>
   <rect x="22" y="93" width="76" height="12" rx="6" fill="#fbbf24"/>
   <text x="60" y="101.5" text-anchor="middle" font-size="6.8" font-weight="900" fill="#0f172a" font-family="Noto Sans Tamil, sans-serif">வாய்மையே வெல்லும்</text>
-</svg>
+</svg></span>
         <div>
           <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-300">Government of Tamil Nadu</div>
           <h1 class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-white leading-snug">
@@ -810,7 +900,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
     <div id="remarkBox" class="hidden bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border-2 border-amber-400 p-4 rounded-xl shadow-sm space-y-3">
       <div class="flex items-center justify-between border-b border-amber-200 pb-2">
         <h4 class="text-xs font-black text-amber-900 uppercase tracking-wide">Road Limits, Section Distribution & DLP Summary</h4>
-        <span class="text-[11px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">DLP Norms: CRIDP 3 Yrs | SR/PR 3 Yrs</span>
+        <span id="dlpNormsBadge" class="text-[11px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">DLP Norms: SR 1 Yr (Ren 3) | CRIDP 3 Yrs (Ren 5) | PR 3 Yrs (Ren 5) | G.O. 90: 5 Yrs</span>
       </div>
       <div id="eligibilityBadges" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       <div id="remarkJurisdiction" class="text-xs text-amber-900"></div>
@@ -837,7 +927,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         <input type="number" step="0.001" id="toKm" placeholder="To Km (2.000)" class="w-full border p-2 rounded-lg bg-white">
         <input type="text" id="scheme" placeholder="e.g. CRIDP, SR" class="w-full border p-2 rounded-lg bg-white">
         <select id="workType" class="w-full border p-2 rounded-lg bg-white font-medium">
-          <option value="Widening & Strengthening">Widening & Strengthening (3 Yrs DLP)</option>
+          <option value="Widening & Strengthening">Widening & Strengthening (3 Yrs DLP · CRIDP 5)</option>
           <option value="Widening">Widening (3 Yrs DLP)</option>
           <option value="Strengthening">Strengthening (3 Yrs DLP)</option>
           <option value="IRQP">IRQP (Riding Quality - 5 Yrs DLP)</option>
@@ -858,6 +948,12 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           <button id="saveWorkBtn" onclick="addCustomWorkEntry()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs shadow transition">Save Work</button>
           <button id="cancelEditBtn" onclick="cancelWorkEdit()" class="hidden bg-slate-400 hover:bg-slate-500 text-white font-bold py-2 px-2.5 rounded-lg text-xs shadow transition">Cancel</button>
         </div>
+        <label class="col-span-2 md:col-span-2 text-[10px] font-bold text-blue-900 uppercase">Completion Date <span class="normal-case font-semibold text-slate-500">(optional – DLP counts from this date)</span>
+          <input type="date" id="completionDate" class="w-full border p-2 rounded-lg bg-white mt-0.5 text-xs normal-case">
+        </label>
+        <label class="col-span-2 md:col-span-4 text-[10px] font-bold text-blue-900 uppercase">G.O. / Work Order Ref <span class="normal-case font-semibold text-slate-500">(optional)</span>
+          <input type="text" id="workGoRef" placeholder="e.g. G.O.(Ms) No. ___ / W.O. No. ___ dt ___" class="w-full border p-2 rounded-lg bg-white mt-0.5 text-xs normal-case">
+        </label>
       </div>
 
       <div class="mt-3.5 pt-3 border-t border-blue-200">
@@ -953,6 +1049,38 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         </div>
       </div>
 
+      <div id="dlpToolsBlock" class="space-y-3">
+        <details id="dlpRulesPanel" class="bg-white rounded-xl border border-slate-200 p-3">
+          <summary class="cursor-pointer text-xs font-black uppercase tracking-wide text-slate-800">📜 DLP Rules in force — Tamil Nadu Highways (CRIDP / IRQP / SR / PR)</summary>
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full text-xs border-collapse text-center">
+              <thead class="bg-slate-800 text-white"><tr><th class="p-2 text-left">Rule</th><th class="p-2 text-left">Applies to</th><th class="p-2">DLP (Years)</th><th class="p-2 text-left">G.O. / Circular reference</th></tr></thead>
+              <tbody id="dlpRulesBody"></tbody>
+            </table>
+          </div>
+          <div id="dlpRulesCtl" class="mt-3 flex flex-wrap items-center gap-2">
+            <button id="dlpRulesSaveBtn" class="bg-emerald-600 text-white font-black px-4 py-2 rounded-xl text-xs">Save Rules</button>
+            <button id="dlpRulesResetBtn" class="bg-amber-600 text-white font-bold px-4 py-2 rounded-xl text-xs">Restore defaults</button>
+            <span class="text-[11px] text-slate-500">Saved rules apply to Road Chart, Eligible Stretches, Abstracts and SR Proposal eligibility.</span>
+          </div>
+          <p id="dlpRulesRO" class="mt-2 text-[11px] font-bold text-slate-500">Read-only – only Super Admin can change DLP rules.</p>
+          <ul class="mt-2 text-[11px] text-slate-600 list-disc pl-4 space-y-0.5">
+            <li>Rule is picked in this order: SR → PR → IRQP → CRIDP → Others.</li>
+            <li>If a <b>Completion Date</b> is entered for a work, DLP ends exactly <i>completion date + DLP years</i>; otherwise DLP is taken to end on 31 March after (FY of execution + years).</li>
+            <li>Enter the governing G.O./circular number against each rule so the basis is on record. Please confirm the years with your current G.O. before relying on them.</li>
+          </ul>
+        </details>
+        <div id="dlpAdminTools" class="flex flex-wrap gap-2" style="display:none">
+          <button id="dlpCheckBtn" class="bg-indigo-700 text-white font-black px-4 py-2 rounded-xl text-xs">🔍 Work-History Data Check</button>
+          <button id="dlpLogBtn" class="bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs">🧾 Change Log</button>
+        </div>
+        <details id="tenderPanel" class="bg-white rounded-xl border border-slate-200 p-3">
+          <summary class="cursor-pointer text-xs font-black uppercase tracking-wide text-slate-800">📑 Proposal &amp; Tender Tracker — selected road (TN Transparency in Tenders Rules reference)</summary>
+          <p class="mt-2 text-[11px] text-slate-500">Only stretches that are <b>eligible (no active DLP)</b> can be added. Stage and remarks are kept for the audit trail. Rule references are for guidance – verify against the latest TNTIT Act 1998 / Rules 2000 and amendments.</p>
+          <div id="tenderBody" class="mt-3 overflow-x-auto"></div>
+        </details>
+      </div>
+
       <div id="eligiblePrintArea" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
         <div class="text-center border-b pb-4 mb-4">
           <h2 class="text-base font-black uppercase tracking-wider text-slate-900">Highways Department, Tamil Nadu</h2>
@@ -962,7 +1090,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
         <div class="flex flex-col md:flex-row md:items-center justify-between pb-3 mb-3 gap-2">
           <div>
             <h4 class="text-sm font-black uppercase tracking-wide text-slate-900">Eligible Stretches Statement for New Proposals & Schemes</h4>
-            <p class="text-xs text-slate-500 mt-0.5">Stretches free from DLP (CRIDP 3 Yrs / SR 3 Yrs contractor maintenance completed or no previous schemes) & Age-Wise Length Abstract.</p>
+            <p id="eligibleSubtitle" class="text-xs text-slate-500 mt-0.5">DLP: SR 1 Yr (Renewal lock 3 Yrs), CRIDP 3 Yrs (Renewal lock 5 Yrs), PR 3 Yrs (Renewal lock 5 Yrs), G.O. 90 (Post-Dec 2026) 5 Yrs.</p>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg" id="totalEligibleBadge">Total Eligible Length: 0.000 Km</span>
@@ -2402,7 +2530,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
       "Periodical Renewal": "bg-blue-500 text-white"
     };
 
-    const CURRENT_FY_START_YEAR = 2026;
+    const CURRENT_FY_START_YEAR = (function(){ const d = new Date(); return d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; })();
     let currentUser = null;
     let activeModule = "hub";
     let currentTab = "chart";
@@ -3568,7 +3696,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           let wTo = parseFloat(w.to) || 0;
           if (Math.max(bStart, wFrom) < Math.min(bEnd, wTo)) {
             const dlpInfo = isWorkUnderDlp(w);
-            if (dlpInfo.underDlp) activeDlpWork = { ...w, ...dlpInfo };
+            if (dlpInfo.underDlp && (!activeDlpWork || dlpInfo.dlpExpiryYear >= activeDlpWork.dlpExpiryYear)) activeDlpWork = { ...w, ...dlpInfo };
             latestWork = { ...w, ...dlpInfo };
           }
         });
@@ -3724,7 +3852,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
 
             const tr = document.createElement("tr");
             tr.className = c.isEligible ? "bg-emerald-50/50 hover:bg-emerald-50" : "bg-rose-50/50 hover:bg-rose-50";
-            let expYr = (c.work && c.work.dlpExpiryYear) ? c.work.dlpExpiryYear : 'Active';
+            let expYr = (c.work && c.work.dlpExpiryLabel) ? c.work.dlpExpiryLabel : ((c.work && c.work.dlpExpiryYear) ? c.work.dlpExpiryYear : 'Active');
             let statusText = c.isEligible
               ? `<span class="px-2.5 py-1 rounded-full font-black text-xs bg-emerald-600 text-white shadow-xs">ELIGIBLE</span>`
               : `<span class="px-2.5 py-1 rounded-full font-black text-xs bg-rose-600 text-white shadow-xs">DLP (Upto ${expYr})</span>`;
@@ -3897,7 +4025,8 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           "To Km": Number(w.to),
           "Length (Km)": Math.round((Number(w.to) - Number(w.from)) * 1000) / 1000,
           "Scheme": w.scheme,
-          "Work Type": w.type
+          "Work Type": w.type,
+          ...(window.__workExtraCols ? window.__workExtraCols(w) : {})
         };
       });
       if (rows.length === 0) {
@@ -3950,6 +4079,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
             );
             if (!exists) {
               worksHistory.push({ roadId: String(matchedRoad.id), from: fromVal, to: toVal, scheme, type: wType, year: fy });
+              try { window.__setWorkExtraFromRow && window.__setWorkExtraFromRow(worksHistory[worksHistory.length - 1], row); } catch (_) {}
               addedCount++;
             }
           });
@@ -4095,7 +4225,8 @@ input:not([type=file]):focus,select:focus,textarea:focus{
                   if (latestExecYear === null || info.executionYear > latestExecYear) {
                     latestExecYear = info.executionYear;
                     latestWorkIsPlan5Yr = is5YrNorm;
-                    latestWorkLabel = `${w.scheme || "Work"} (${w.type || ""}) — ${w.year} [${isSrOrPr ? "Non-Plan SR: 3 Yr DLP" : (is5YrNorm ? "Plan: 5 Yr DLP" : "3 Yr DLP")}]`;
+                    const renInfo = info.renewalLockYears ? ` | Ren Lock: ${info.renewalLockYears} Yrs (till FY ${info.renewalLockedUntilFy}-${String(info.renewalLockedUntilFy+1).slice(-2)})` : "";
+                    latestWorkLabel = `${w.scheme || "Work"} (${w.type || ""}) — ${w.year} [DLP: ${info.dlpYears} Yr${renInfo}]`;
                   }
                 }
               });
@@ -4103,11 +4234,11 @@ input:not([type=file]):focus,select:focus,textarea:focus{
               let bucket = "gt7";
               if (latestExecYear !== null) {
                 const age = CURRENT_FY_START_YEAR - latestExecYear;
-                if (age < 3) {
-                  bucket = "dlp";
+                if (activeDlp) {
+                  // any work still inside its DLP (per DLP Rules table): <3 yrs -> Under DLP, else -> Not Eligible (long DLP active)
+                  bucket = (age < 3) ? "dlp" : "b3_5_not";
                 } else if (age <= 5) {
-                  // Differentiate 3 to 5 yrs: if 5-yr DLP/Plan still active -> Not Eligible, else (Non-Plan SR 3-yr DLP over) -> Eligible
-                  bucket = (activeDlp || latestWorkIsPlan5Yr) ? "b3_5_not" : "b3_5_elig";
+                  bucket = "b3_5_elig";
                 } else if (age <= 7) {
                   bucket = "b5_7";
                 } else {
@@ -6396,7 +6527,7 @@ input:not([type=file]):focus,select:focus,textarea:focus{
           if (overlapStart < overlapEnd - 0.0001) {
             const dlp = isWorkUnderDlp(w);
             if (dlp.underDlp) {
-              dlpConflicts.push(`Km ${toFixedNum(overlapStart, 3)}–${toFixedNum(overlapEnd, 3)} under DLP (${w.scheme} ${w.year}, upto ${dlp.dlpExpiryYear})`);
+              dlpConflicts.push(`Km ${toFixedNum(overlapStart, 3)}–${toFixedNum(overlapEnd, 3)} under DLP (${w.scheme} ${w.year}, upto ${dlp.dlpExpiryLabel || dlp.dlpExpiryYear})`);
             }
           }
         });
@@ -7858,14 +7989,84 @@ Do you still want to add this work to the proposal list?`)) {
     }
   </script>
 <script id="ui-enhance-js">
-/* UI-only layer: button ripple effect. No app logic touched. */
-document.addEventListener('pointerdown',function(e){
-  var b=e.target.closest&&e.target.closest('button,label[class*="bg-"],.gov-tab');
-  if(!b||b.disabled)return;
-  var r=b.getBoundingClientRect(),s=document.createElement('span');
-  s.className='ui-ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
-  b.appendChild(s);setTimeout(function(){s.remove()},700);
-},{passive:true});
+/* UI-only layer (ripple, spotlight, cursor ring, section wipe, login extras). No app logic touched. */
+(function(){
+  /* button ripple */
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('button,label[class*="bg-"],.gov-tab');
+    if(!b||b.disabled)return;
+    var r=b.getBoundingClientRect(),s=document.createElement('span');
+    s.className='ui-ripple';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+    b.appendChild(s);setTimeout(function(){s.remove()},700);
+  },{passive:true});
+
+  /* spotlight position on hovered cards/panels */
+  document.addEventListener('pointermove',function(e){
+    var t=e.target.closest&&e.target.closest('.group,.bg-white,#hubStatsStrip>*');
+    if(!t)return;
+    var r=t.getBoundingClientRect();
+    t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+
+  /* cursor ring + dot (fine pointers only) */
+  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var ring=document.createElement('div');ring.id='uiCursor';
+    var dot=document.createElement('div');dot.id='uiCursorDot';
+    document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(ring);document.body.appendChild(dot)});
+    if(document.body){document.body.appendChild(ring);document.body.appendChild(dot)}
+    var tx=0,ty=0,cx=0,cy=0,raf=0,HOT='button,a,label,select,summary,[onclick],.group,.gov-tab,input[type=checkbox],input[type=radio]';
+    document.addEventListener('pointermove',function(e){
+      tx=e.clientX;ty=e.clientY;dot.style.transform='translate('+tx+'px,'+ty+'px)';
+      ring.classList.add('on');dot.classList.add('on');
+      var h=e.target.closest&&e.target.closest(HOT);ring.classList.toggle('hot',!!h&&!h.disabled);
+      if(!raf)raf=requestAnimationFrame(loop);
+    },{passive:true});
+    function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;ring.style.transform='translate('+cx+'px,'+cy+'px)';
+      raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(loop):0}
+    document.addEventListener('pointerdown',function(){ring.classList.add('down')});
+    document.addEventListener('pointerup',function(){ring.classList.remove('down')});
+    document.addEventListener('mouseleave',function(){ring.classList.remove('on');dot.classList.remove('on')});
+  }
+
+  /* coloured wipe transition whenever a module opens (wraps switchModule, behaviour unchanged) */
+  window.addEventListener('load',function(){
+    if(typeof window.switchModule!=='function')return;
+    var orig=window.switchModule;
+    window.switchModule=function(){
+      var out=orig.apply(this,arguments);
+      try{
+        var cs=getComputedStyle(document.documentElement);
+        var w=document.createElement('div');w.className='mod-wipe';
+        w.style.setProperty('--w1',cs.getPropertyValue('--a1').trim()||'#4f46e5');
+        w.style.setProperty('--w2',cs.getPropertyValue('--a2').trim()||'#a78bfa');
+        document.body.appendChild(w);setTimeout(function(){w.remove()},800);
+        window.scrollTo({top:0,behavior:'smooth'});
+      }catch(_){}
+      return out;
+    };
+  });
+
+  /* login extras: password eye, count-up, 3D card tilt */
+  function lgInit(){
+    var eye=document.getElementById('lgEye'),pw=document.getElementById('loginPassword');
+    if(eye&&pw)eye.addEventListener('click',function(){pw.type=pw.type==='password'?'text':'password';eye.style.color=pw.type==='text'?'#fbbf24':''});
+    document.querySelectorAll('.lg-stat b[data-count]').forEach(function(el){
+      var end=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=null;
+      function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1),e=1-Math.pow(1-p,3);el.textContent=(end*e).toFixed(dec);if(p<1)requestAnimationFrame(step)}
+      el.textContent=(0).toFixed(dec);requestAnimationFrame(step);
+    });
+    var card=document.getElementById('loginCardBox'),scr=document.getElementById('loginScreen');
+    if(card&&scr&&window.matchMedia&&matchMedia('(hover:hover)').matches){
+      scr.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/window.innerWidth,y=(e.clientY-(r.top+r.height/2))/window.innerHeight;
+        card.style.transform='perspective(1000px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg)';
+      });
+      scr.addEventListener('pointerleave',function(){card.style.transform=''});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lgInit);else lgInit();
+})();
+
 
 
 // =========================================================================
@@ -9558,6 +9759,323 @@ document.addEventListener('pointerdown',function(e){
     }
 
   </script>
+
+<script id="dlp-rules-js">
+/* =====================================================================
+   DLP RULES ENGINE + COMPLETION DATE + DATA CHECK + CHANGE LOG + TENDER TRACKER
+   Additive layer: overrides getWorkDlpYears / isWorkUnderDlp and wraps a few
+   existing functions. Road chart structure & master data are untouched.
+   ===================================================================== */
+(function(){
+  var RULES_KEY='highways_dlp_rules_v1', EXTRA_KEY='highways_work_extra_v1', AUDIT_KEY='highways_work_audit_v1', TENDER_KEY='highways_tender_tracker_v1';
+  var DEFAULT_RULES=[
+    {id:'sr',   label:'Special Repairs (SR)',        years:1, ref:'Old DLP 1 Yr · Next Renewal 3 Yrs'},
+    {id:'pr',   label:'Periodical Renewal (PR)',     years:3, ref:'Old DLP 3 Yrs · Next Renewal 5 Yrs'},
+    {id:'irqp', label:'IRQP (Riding Quality)',       years:5, ref:'G.O. 90 (Post-Dec 2026) · 5 Yrs'},
+    {id:'cridp',label:'CRIDP works',                 years:3, ref:'Old DLP 3 Yrs · Next Renewal 5 Yrs'},
+    {id:'other',label:'Other schemes / work types',  years:5, ref:'G.O. 90 (Post-Dec 2026) · 5 Yrs'}
+  ];
+  var APPLIES={sr:'Work type "Special Repairs" or scheme SR',pr:'Work type "Periodical Renewal" or scheme PR',irqp:'Work type / scheme IRQP',
+    cridp:'Scheme CRIDP (Widening, Strengthening, Widening & Strengthening …)',other:'Everything else (fallback)'};
+  var STATUSES=['Identified','Estimate prepared','Technical Sanction','Administrative Sanction','Tender published','Tender evaluation','Work awarded','Work completed'];
+
+  function jget(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function $(id){return document.getElementById(id)}
+  function toast(m,err){if(typeof showToast==='function')showToast(m,err)}
+  function isAdmin(){try{return typeof hasUserPower==='function'&&!!hasUserPower('workHistory')}catch(e){return false}}
+  function userId(){try{return currentUser?currentUser.userId:'-'}catch(e){return '-'}}
+  function fmtD(d){var p=function(n){return String(n).padStart(2,'0')};return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()}
+
+  /* ---------- rules ---------- */
+  function getRules(){
+    var saved=jget(RULES_KEY,null),out=[];
+    DEFAULT_RULES.forEach(function(d){
+      var s=saved&&saved.find?saved.find(function(x){return x.id===d.id}):null;
+      out.push({id:d.id,label:d.label,years:(s&&isFinite(+s.years))?Math.max(0,Math.min(15,Math.round(+s.years))):d.years,ref:s?String(s.ref||''):''});
+    });return out;
+  }
+  function matchRuleId(type,scheme){
+    var t=String(type||''),s=String(scheme||''),all=t+' '+s;
+    if(/special\s*repair|(^|[^a-z])sr([^a-z]|$)/i.test(all))return 'sr';
+    if(/periodical|(^|[^a-z])pr([^a-z]|$)/i.test(all))return 'pr';
+    if(/irqp|riding\s*quality/i.test(all))return 'irqp';
+    if(/cridp/i.test(all))return 'cridp';
+    return 'other';
+  }
+  function ruleFor(type,scheme){var id=matchRuleId(type,scheme);return getRules().find(function(r){return r.id===id})}
+
+  /* ---------- per-work extra data (completion date, G.O. ref) ---------- */
+  function wkey(w){return [String(w.roadId),parseFloat(w.from),parseFloat(w.to),String(w.scheme),String(w.year)].join('|')}
+  function getExtra(w){return jget(EXTRA_KEY,{})[wkey(w)]||{}}
+  function setExtra(w,x){var m=jget(EXTRA_KEY,{}),k=wkey(w);if(x&&(x.completionDate||x.goRef))m[k]=x;else delete m[k];jset(EXTRA_KEY,m)}
+  function delExtra(w){var m=jget(EXTRA_KEY,{});delete m[wkey(w)];jset(EXTRA_KEY,m)}
+  function parseDateAny(v){
+    if(v===''||v==null)return '';
+    if(typeof v==='number'&&v>20000){var d=new Date(Math.round((v-25569)*86400*1000));return d.toISOString().slice(0,10)}
+    var s=String(v).trim(),m;
+    if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+    if((m=s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/)))return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+    return '';
+  }
+
+  /* ---------- DLP computation (overrides) ---------- */
+  window.getWorkDlpYears=function(workType,scheme){return ruleFor(workType,scheme).years};
+  function renewalLockYearsFor(ruleId){
+    if(ruleId==='sr')return 3;
+    if(ruleId==='pr'||ruleId==='cridp')return 5;
+    if(ruleId==='irqp'||ruleId==='other')return 5;
+    return 3;
+  }
+  function fyStartFromDateStr(ds){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ds||'').trim());
+    if(!m)return null;
+    var yr=+m[1],mo=+m[2];
+    return mo>=4?yr:yr-1;
+  }
+  window.isWorkUnderDlp=function(work){
+    var rule=ruleFor(work.type,work.scheme),years=rule.years,ex=getExtra(work);
+    var executionYear=(typeof parseFyStartYear==='function')?parseFyStartYear(work.year):2023;
+    var lockYrs=renewalLockYearsFor(rule.id);
+    var baseFy=(ex&&ex.completionDate)?(fyStartFromDateStr(ex.completionDate)||executionYear):executionYear;
+    var renewalLockedUntilFy=baseFy+lockYrs;
+    var renewalLocked=(typeof CURRENT_FY_START_YEAR==='number')?(CURRENT_FY_START_YEAR<renewalLockedUntilFy):false;
+    var underDlp,expiryYear,label,basis;
+    if(ex.completionDate){
+      var c=new Date(ex.completionDate+'T00:00:00'),e=new Date(c);e.setFullYear(e.getFullYear()+years);
+      underDlp=new Date()<e;expiryYear=e.getFullYear();label=fmtD(e);basis='completion date';
+    }else{
+      expiryYear=executionYear+years;underDlp=(CURRENT_FY_START_YEAR<expiryYear);label='31.03.'+expiryYear;basis='end of FY '+work.year;
+    }
+    return{underDlp:underDlp,dlpYears:years,executionYear:executionYear,dlpExpiryYear:expiryYear,dlpExpiryLabel:label,dlpBasis:basis,dlpRuleId:rule.id,dlpRuleRef:rule.ref,renewalLockYears:lockYrs,renewalLockedUntilFy:renewalLockedUntilFy,renewalLocked:renewalLocked};
+  };
+
+  /* ---------- audit log ---------- */
+  function audit(action,detail){
+    var a=jget(AUDIT_KEY,[]);a.unshift({t:new Date().toISOString(),u:userId(),a:action,d:detail});
+    jset(AUDIT_KEY,a.slice(0,500));
+  }
+  function wdesc(w){
+    var rd=(typeof masterRoads!=='undefined')?masterRoads.find(function(r){return String(r.id)===String(w.roadId)}):null;
+    return (rd?rd.name:w.roadId)+' | Km '+w.from+'–'+w.to+' | '+w.scheme+' / '+w.type+' | '+w.year;
+  }
+
+  /* ---------- modal helper ---------- */
+  function showModal(title,html,onExport){
+    var old=$('dlpModal');if(old)old.remove();
+    var m=document.createElement('div');m.id='dlpModal';m.className='modal-backdrop open';
+    m.innerHTML='<div class="modal"><div class="flex justify-between items-center border-b-2 pb-2 mb-3" style="border-color:var(--a1)"><h3 class="font-black text-base" style="color:var(--a1)">'+title+'</h3><div class="flex gap-2">'+
+      (onExport?'<button id="dlpModalExport" class="bg-emerald-600 text-white px-3 py-1 rounded-lg text-xs font-bold">⬇ Excel</button>':'')+
+      '<button id="dlpModalClose" class="bg-rose-700 text-white px-3 py-1 rounded-lg text-xs font-bold">✕ Close</button></div></div><div>'+html+'</div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click',function(e){if(e.target===m)m.remove()});
+    $('dlpModalClose').onclick=function(){m.remove()};
+    if(onExport)$('dlpModalExport').onclick=onExport;
+  }
+  function toExcel(rows,sheet,file){
+    if(typeof XLSX==='undefined'){toast('Excel library not loaded',true);return}
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),sheet);XLSX.writeFile(wb,file);
+  }
+
+  /* ---------- UI: rules panel ---------- */
+  function renderRules(){
+    var body=$('dlpRulesBody');if(!body)return;
+    var ed=isAdmin(),rules=getRules();
+    body.innerHTML=rules.map(function(r){
+      return '<tr class="border-b border-slate-200"><td class="p-2 font-black text-left">'+esc(r.label)+'</td>'+
+        '<td class="p-2 text-left text-slate-600">'+esc(APPLIES[r.id])+'</td>'+
+        '<td class="p-2"><input type="number" min="0" max="15" step="1" data-rule="'+r.id+'" data-f="years" value="'+r.years+'" class="w-20 border p-1.5 rounded-lg text-center font-black" '+(ed?'':'disabled')+'></td>'+
+        '<td class="p-2"><input type="text" data-rule="'+r.id+'" data-f="ref" value="'+esc(r.ref)+'" placeholder="G.O.(Ms) No. / Circular / Tender clause" class="w-full min-w-[200px] border p-1.5 rounded-lg" '+(ed?'':'disabled')+'></td></tr>';
+    }).join('');
+    var ctl=$('dlpRulesCtl');if(ctl)ctl.style.display=ed?'flex':'none';
+    var tools=$('dlpAdminTools');if(tools)tools.style.display=ed?'flex':'none';
+    var ro=$('dlpRulesRO');if(ro)ro.style.display=ed?'none':'block';
+  }
+  function saveRules(){
+    if(!isAdmin())return;
+    var before=getRules(),next=getRules();
+    document.querySelectorAll('#dlpRulesBody input').forEach(function(i){
+      var r=next.find(function(x){return x.id===i.dataset.rule});if(!r)return;
+      if(i.dataset.f==='years'){var v=Math.round(+i.value);if(!isFinite(v)||v<0||v>15){toast('DLP years 0–15 ullae irukkanum',true);throw 0}r.years=v}else r.ref=i.value.trim();
+    });
+    jset(RULES_KEY,next);
+    audit('DLP RULES',before.map(function(b,i){return b.label+': '+b.years+'→'+next[i].years}).join('; '));
+    refreshLabels();if(typeof renderCurrentTab==='function')renderCurrentTab();toast('DLP rules saved & applied everywhere');
+  }
+  function resetRules(){
+    if(!isAdmin()||!confirm('Restore default rules? (SR DLP 1 / Renewal 3, CRIDP DLP 3 / Renewal 5, PR DLP 3 / Renewal 5, G.O. 90 5 Yrs)'))return;
+    localStorage.removeItem(RULES_KEY);audit('DLP RULES','Restored defaults');renderRules();refreshLabels();
+    if(typeof renderCurrentTab==='function')renderCurrentTab();toast('Default DLP rules restored');
+  }
+  function refreshLabels(){
+    var R={};getRules().forEach(function(r){R[r.id]=r});
+    var opts={'Widening & Strengthening':R.other.years+' Yrs DLP · CRIDP '+R.cridp.years,'Widening':R.other.years+' Yrs DLP · CRIDP '+R.cridp.years,'Strengthening':R.other.years+' Yrs DLP · CRIDP '+R.cridp.years,
+      'IRQP':'Riding Quality - '+R.irqp.years+' Yrs DLP','Special Repairs':'SR - '+R.sr.years+' Yrs DLP','Periodical Renewal':'PR - '+R.pr.years+' Yrs DLP'};
+    var sel=$('workType');
+    if(sel)Array.prototype.forEach.call(sel.options,function(o){if(opts[o.value])o.textContent=o.value+' ('+opts[o.value]+')'});
+    var b=$('dlpNormsBadge');if(b)b.textContent='DLP Norms: SR '+R.sr.years+' Yrs (Ren 3) | CRIDP '+R.cridp.years+' Yrs (Ren 5) | PR '+R.pr.years+' Yrs (Ren 5) | G.O. 90: 5 Yrs';
+    var p=$('eligibleSubtitle');if(p)p.textContent='DLP: SR '+R.sr.years+' Yr (Renewal lock 3 Yrs), CRIDP '+R.cridp.years+' Yrs (Renewal lock 5 Yrs), PR '+R.pr.years+' Yrs (Renewal lock 5 Yrs), G.O. 90 (Post-Dec 2026) 5 Yrs.';
+  }
+
+  /* ---------- data check ---------- */
+  function runCheck(){
+    if(!isAdmin())return;
+    var rows=[],roads={};masterRoads.forEach(function(r){roads[String(r.id)]=r});
+    var seen={},noDate=0;
+    function add(sev,road,km,msg){rows.push({Severity:sev,Road:road,Chainage:km,Issue:msg})}
+    worksHistory.forEach(function(w,i){
+      var rd=roads[String(w.roadId)],name=rd?rd.name:('ID '+w.roadId),f=parseFloat(w.from),t=parseFloat(w.to),km='Km '+w.from+' – '+w.to;
+      if(!rd)add('ERROR',name,km,'Road ID not found in Master Roads ('+w.scheme+' '+w.year+')');
+      if(!isFinite(f)||!isFinite(t)||f>=t)add('ERROR',name,km,'Invalid chainage (From must be less than To)');
+      else if(rd&&(f<parseFloat(rd.start)-0.001||t>parseFloat(rd.end)+0.001))add('ERROR',name,km,'Outside road limit Km '+rd.start+'–'+rd.end+' ('+w.scheme+' '+w.year+')');
+      var k=wkey(w);if(seen[k])add('WARN',name,km,'Duplicate entry ('+w.scheme+' '+w.year+')');seen[k]=1;
+      var rule=ruleFor(w.type,w.scheme);
+      if(rule.id==='other')add('INFO',name,km,'Scheme "'+w.scheme+'" / type "'+w.type+'" matches no specific DLP rule – default '+rule.years+' yrs applied');
+      var ex=getExtra(w);
+      if(!ex.completionDate)noDate++;
+      else{var fy=parseFyStartYear(w.year);if(ex.completionDate<fy+'-04-01')add('ERROR',name,km,'Completion date '+ex.completionDate+' is before FY '+w.year+' start')}
+    });
+    /* new work taken while earlier work still under its DLP */
+    var byRoad={};worksHistory.forEach(function(w){(byRoad[w.roadId]=byRoad[w.roadId]||[]).push(w)});
+    Object.keys(byRoad).forEach(function(id){
+      var L=byRoad[id];
+      for(var i=0;i<L.length;i++)for(var j=0;j<L.length;j++){
+        if(i===j)continue;var a=L[i],b=L[j];
+        var ov=Math.min(parseFloat(a.to),parseFloat(b.to))-Math.max(parseFloat(a.from),parseFloat(b.from));
+        if(!(ov>0.001))continue;
+        var ia=window.isWorkUnderDlp(a),ya=parseFyStartYear(a.year),yb=parseFyStartYear(b.year);
+        if(yb<=ya)continue;
+        var bStart=new Date(yb+'-04-01T00:00:00'),aEnd=getExtra(a).completionDate?new Date(getExtra(a).completionDate+'T00:00:00'):null;
+        var expiry;if(aEnd){expiry=new Date(aEnd);expiry.setFullYear(expiry.getFullYear()+ia.dlpYears)}else expiry=new Date(ia.dlpExpiryYear+'-04-01T00:00:00');
+        if(bStart<expiry){var rd=roads[String(id)];
+          add('WARN',rd?rd.name:id,'Km '+Math.max(parseFloat(a.from),parseFloat(b.from)).toFixed(3)+' – '+Math.min(parseFloat(a.to),parseFloat(b.to)).toFixed(3),
+            b.scheme+' '+b.year+' ('+b.type+') taken during DLP of '+a.scheme+' '+a.year+' ('+a.type+', DLP till '+ia.dlpExpiryLabel+')');}
+      }
+    });
+    var cnt={ERROR:0,WARN:0,INFO:0};rows.forEach(function(r){cnt[r.Severity]++});
+    var colour={ERROR:'bg-rose-100 text-rose-800',WARN:'bg-amber-100 text-amber-800',INFO:'bg-sky-100 text-sky-800'};
+    var html='<div class="flex flex-wrap gap-2 mb-3 text-xs font-black"><span class="px-3 py-1 rounded-full bg-slate-100">Records checked: '+worksHistory.length+'</span>'+
+      '<span class="px-3 py-1 rounded-full '+colour.ERROR+'">Errors: '+cnt.ERROR+'</span><span class="px-3 py-1 rounded-full '+colour.WARN+'">Warnings: '+cnt.WARN+'</span><span class="px-3 py-1 rounded-full '+colour.INFO+'">Info: '+cnt.INFO+'</span>'+
+      '<span class="px-3 py-1 rounded-full bg-violet-100 text-violet-800">Without completion date (FY basis used): '+noDate+'</span></div>'+
+      '<p class="text-[11px] text-slate-500 mb-2">"Taken during DLP" = a later-year work overlapping a stretch whose earlier work was still within its DLP when the later FY started. Review each against the actual G.O.</p>'+
+      '<div class="overflow-auto" style="max-height:60vh"><table class="w-full text-xs border-collapse"><thead class="sticky top-0 bg-slate-800 text-white"><tr><th class="p-1.5">#</th><th class="p-1.5">Level</th><th class="p-1.5 text-left">Road</th><th class="p-1.5">Chainage</th><th class="p-1.5 text-left">Issue</th></tr></thead><tbody>'+
+      (rows.length?rows.slice(0,400).map(function(r,i){return '<tr class="border-b"><td class="p-1.5">'+(i+1)+'</td><td class="p-1.5"><span class="px-2 py-0.5 rounded-full font-black text-[10px] '+colour[r.Severity]+'">'+r.Severity+'</span></td><td class="p-1.5 text-left font-semibold">'+esc(r.Road)+'</td><td class="p-1.5 whitespace-nowrap">'+esc(r.Chainage)+'</td><td class="p-1.5 text-left">'+esc(r.Issue)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="p-4 font-black text-emerald-700">✔ No issues found</td></tr>')+
+      '</tbody></table>'+(rows.length>400?'<p class="text-[11px] mt-1">Showing first 400 of '+rows.length+' – use Excel export for the full list.</p>':'')+'</div>';
+    showModal('🔍 Work-History Data Check',html,function(){toExcel(rows,'Data_Check','Work_History_Data_Check.xlsx')});
+  }
+  function showLog(){
+    var a=jget(AUDIT_KEY,[]);
+    var html='<p class="text-[11px] text-slate-500 mb-2">Last '+a.length+' changes recorded in this browser (work entries, DLP rules, tender tracker).</p><div class="overflow-auto" style="max-height:60vh"><table class="w-full text-xs border-collapse"><thead class="sticky top-0 bg-slate-800 text-white"><tr><th class="p-1.5">Date &amp; Time</th><th class="p-1.5">User</th><th class="p-1.5">Action</th><th class="p-1.5 text-left">Details</th></tr></thead><tbody>'+
+      (a.length?a.map(function(x){return '<tr class="border-b"><td class="p-1.5 whitespace-nowrap">'+esc(new Date(x.t).toLocaleString('en-IN'))+'</td><td class="p-1.5 font-bold">'+esc(x.u)+'</td><td class="p-1.5 font-black">'+esc(x.a)+'</td><td class="p-1.5 text-left">'+esc(x.d)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="p-4">No changes recorded yet.</td></tr>')+'</tbody></table></div>';
+    showModal('🧾 Change Log',html,function(){toExcel(a.map(function(x){return{Time:new Date(x.t).toLocaleString('en-IN'),User:x.u,Action:x.a,Details:x.d}}),'Change_Log','Work_History_Change_Log.xlsx')});
+  }
+
+  /* ---------- tender tracker ---------- */
+  function curRoad(){var s=$('roadSelect');return s?masterRoads.find(function(r){return String(r.id)===String(s.value)}):null}
+  function guidance(lakh){
+    if(!(lakh>0))return '<span class="text-slate-500">Estimate value (₹ lakh) kudutha TNTIT Rules reference kaatum.</span>';
+    var cr=lakh/100,L=[];
+    if(lakh>=25)L.push('Publish in <b>State Tender Bulletin</b> (Rule 9); tender documents free online download (Rule 16(3)(b)).');
+    else if(lakh>10)L.push('Publish in <b>District Tender Bulletin</b> (Rule 8); low-value procurement provisions (Rule 33) may also apply.');
+    else L.push('Below ₹10 lakh – refer low-value procurement provisions (Rule 33).');
+    L.push('Minimum submission time: <b>'+(cr>2?'30':'15')+' days</b> from publication (Rule 20) – '+(cr>2?'above':'up to')+' ₹2 crore.');
+    L.push('EMD ordinarily ≤ 1% = <b>₹'+(lakh*0.01).toFixed(2)+' lakh</b> (Rule 14(1)); Performance security ≤ 5% = <b>₹'+(lakh*0.05).toFixed(2)+' lakh</b> (Rule 14(3)); bid validity ordinarily 90 days (Rule 14(2)).');
+    if(cr>1)L.push('Mobilisation advance (if any) ordinarily ≤ 10% against bank guarantee (Rule 14(4)(b)).');
+    return '<ul class="list-disc pl-4 space-y-0.5">'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+  }
+  function renderTender(){
+    var box=$('tenderBody');if(!box)return;
+    var rd=curRoad();if(!rd){box.innerHTML='<p class="text-xs text-slate-500">Select a road.</p>';return}
+    var elig=[];try{elig=getRoadStretchesAnalysis(rd).filter(function(c){return c.isEligible})}catch(e){}
+    var list=jget(TENDER_KEY,[]).filter(function(x){return String(x.roadId)===String(rd.id)});
+    var canAdd=false;try{canAdd=currentUser&&currentUser.role!=='viewer'}catch(e){}
+    var f='<div class="'+(canAdd?'':'hidden')+' grid grid-cols-2 md:grid-cols-6 gap-2 text-xs items-end">'+
+      '<label class="md:col-span-2 font-bold text-slate-600 uppercase text-[10px]">Eligible stretch<select id="tdPick" class="w-full border p-2 rounded-lg bg-white mt-0.5 normal-case"><option value="">— custom chainage —</option>'+
+        elig.map(function(c,i){return '<option value="'+c.start+'|'+c.end+'">Km '+toFixedNum(c.start,3)+' – '+toFixedNum(c.end,3)+' ('+toFixedNum(c.end-c.start,3)+' Km)</option>'}).join('')+'</select></label>'+
+      '<label class="font-bold text-slate-600 uppercase text-[10px]">From Km<input id="tdFrom" type="number" step="0.001" class="w-full border p-2 rounded-lg bg-white mt-0.5"></label>'+
+      '<label class="font-bold text-slate-600 uppercase text-[10px]">To Km<input id="tdTo" type="number" step="0.001" class="w-full border p-2 rounded-lg bg-white mt-0.5"></label>'+
+      '<label class="font-bold text-slate-600 uppercase text-[10px]">Estimate (₹ lakh)<input id="tdVal" type="number" step="0.01" class="w-full border p-2 rounded-lg bg-white mt-0.5"></label>'+
+      '<label class="font-bold text-slate-600 uppercase text-[10px]">Stage<select id="tdStatus" class="w-full border p-2 rounded-lg bg-white mt-0.5 normal-case">'+STATUSES.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></label>'+
+      '<label class="md:col-span-5 font-bold text-slate-600 uppercase text-[10px]">Remarks<input id="tdRemark" type="text" placeholder="Scheme proposed, G.O./letter ref, notes…" class="w-full border p-2 rounded-lg bg-white mt-0.5 normal-case"></label>'+
+      '<button id="tdAdd" class="bg-emerald-600 text-white font-black py-2 rounded-lg">+ Add</button></div>'+
+      '<div id="tdGuide" class="mt-3 text-[11px] bg-sky-50 border border-sky-200 rounded-lg p-2.5 text-slate-700"></div>'+
+      '<div class="mt-3 overflow-x-auto"><table class="w-full text-xs border-collapse text-center"><thead class="bg-slate-800 text-white"><tr><th class="p-1.5">#</th><th class="p-1.5">Chainage</th><th class="p-1.5">Length</th><th class="p-1.5">Estimate ₹ L</th><th class="p-1.5">Stage</th><th class="p-1.5 text-left">Remarks</th><th class="p-1.5">By / Date</th><th class="p-1.5"></th></tr></thead><tbody>'+
+      (list.length?list.map(function(x,i){return '<tr class="border-b"><td class="p-1.5">'+(i+1)+'</td><td class="p-1.5 font-bold">Km '+toFixedNum(x.from,3)+' – '+toFixedNum(x.to,3)+'</td><td class="p-1.5">'+toFixedNum(x.to-x.from,3)+'</td><td class="p-1.5">'+(x.value?toFixedNum(x.value,2):'—')+'</td>'+
+        '<td class="p-1.5"><select data-td="'+x.id+'" class="border p-1 rounded bg-white text-[11px]" '+(canAdd?'':'disabled')+'>'+STATUSES.map(function(s){return '<option'+(s===x.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td>'+
+        '<td class="p-1.5 text-left">'+esc(x.remark||'')+'</td><td class="p-1.5 whitespace-nowrap text-[10px]">'+esc(x.by)+'<br>'+esc(new Date(x.at).toLocaleDateString('en-IN'))+'</td>'+
+        '<td class="p-1.5">'+((isAdmin()||x.by===userId())&&canAdd?'<button data-tddel="'+x.id+'" class="bg-rose-700 text-white px-2 py-0.5 rounded text-[10px] font-bold">Delete</button>':'')+'</td></tr>'}).join(''):'<tr><td colspan="8" class="p-3 text-slate-500">No proposals tracked for this road yet.</td></tr>')+'</tbody></table></div>';
+    box.innerHTML=f;
+    var g=function(){var g1=$('tdGuide');if(g1)g1.innerHTML='<b>TN Transparency in Tenders Rules, 2000 – reference:</b> '+guidance(parseFloat(($('tdVal')||{}).value))};g();
+    if($('tdVal'))$('tdVal').oninput=g;
+    if($('tdPick'))$('tdPick').onchange=function(){var v=this.value.split('|');if(v.length===2){$('tdFrom').value=(+v[0]).toFixed(3);$('tdTo').value=(+v[1]).toFixed(3)}};
+    if($('tdAdd'))$('tdAdd').onclick=function(){
+      var fr=parseFloat($('tdFrom').value),to=parseFloat($('tdTo').value);
+      if(!isFinite(fr)||!isFinite(to)||fr>=to){toast('Valid From / To chainage kudunga',true);return}
+      var cons=getRoadStretchesAnalysis(rd),bad=cons.filter(function(c){return !c.isEligible&&Math.min(to,c.end)-Math.max(fr,c.start)>0.0005});
+      if(bad.length){toast('Km '+toFixedNum(bad[0].start,3)+'–'+toFixedNum(bad[0].end,3)+' is under DLP (upto '+((bad[0].work&&bad[0].work.dlpExpiryLabel)||'active')+') – cannot be proposed',true);return}
+      var lim=getRoadLimitsForUser(rd);if(fr<lim.chartStart-0.001||to>lim.chartEnd+0.001){toast('Chainage is outside your road limit',true);return}
+      var all=jget(TENDER_KEY,[]),e={id:'t'+Date.now(),roadId:String(rd.id),from:fr,to:to,value:parseFloat($('tdVal').value)||0,status:$('tdStatus').value,remark:$('tdRemark').value.trim(),by:userId(),at:new Date().toISOString()};
+      all.push(e);jset(TENDER_KEY,all);audit('TENDER ADD',rd.name+' | Km '+fr+'–'+to+' | '+e.status+' | ₹'+e.value+' L');renderTender();toast('Proposal tracked');
+    };
+    box.querySelectorAll('[data-td]').forEach(function(s){s.onchange=function(){var all=jget(TENDER_KEY,[]),x=all.find(function(y){return y.id===s.dataset.td});if(x){audit('TENDER STAGE',rd.name+' | Km '+x.from+'–'+x.to+' | '+x.status+' → '+s.value);x.status=s.value;jset(TENDER_KEY,all)}}});
+    box.querySelectorAll('[data-tddel]').forEach(function(b){b.onclick=function(){if(!confirm('Delete this tracked proposal?'))return;var all=jget(TENDER_KEY,[]),x=all.find(function(y){return y.id===b.dataset.tddel});
+      jset(TENDER_KEY,all.filter(function(y){return y.id!==b.dataset.tddel}));if(x)audit('TENDER DEL',rd.name+' | Km '+x.from+'–'+x.to);renderTender()}});
+  }
+
+  /* ---------- wrap existing functions ---------- */
+  function wrapAll(){
+    var oAdd=window.addCustomWorkEntry,oEdit=window.editWorkEntry,oCancel=window.cancelWorkEdit,oDel=window.deleteWorkEntry,oReset=window.resetAllWorksHistory,oRender=window.renderCurrentTab;
+    if(typeof oAdd==='function')window.addCustomWorkEntry=async function(){
+      var rs=$('roadSelect');if(!rs)return oAdd.apply(this,arguments);
+      var rf=parseFloat($('fromKm').value),rt=parseFloat($('toKm').value);
+      var snap={roadId:String(rs.value),from:Math.min(rf,rt),to:Math.max(rf,rt),scheme:$('scheme').value.trim(),type:$('workType').value,year:$('year').value.trim()};
+      var cd=$('completionDate')?$('completionDate').value:'',go=$('workGoRef')?$('workGoRef').value.trim():'';
+      var editIdx=$('editWorkId').value,before=editIdx!==''&&worksHistory[+editIdx]?Object.assign({},worksHistory[+editIdx]):null,n0=worksHistory.length;
+      if(cd&&isFinite(snap.from)&&cd<parseFyStartYear(snap.year)+'-04-01'){toast('Completion date cannot be before FY '+snap.year+' start (01-04-'+parseFyStartYear(snap.year)+')',true);return}
+      await oAdd.apply(this,arguments);
+      var ok=editIdx!==''?(worksHistory[+editIdx]&&wkey(worksHistory[+editIdx])===wkey(snap)):(worksHistory.length>n0);
+      if(ok){
+        var saved=editIdx!==''?worksHistory[+editIdx]:worksHistory[worksHistory.length-1];
+        if(before&&wkey(before)!==wkey(saved))delExtra(before);
+        setExtra(saved,{completionDate:cd,goRef:go});
+        audit(before?'WORK EDIT':'WORK ADD',wdesc(saved)+(cd?' | completed '+cd:'')+(go?' | '+go:'')+(before&&wkey(before)!==wkey(saved)?' | was: '+wdesc(before):''));
+        if($('completionDate'))$('completionDate').value='';if($('workGoRef'))$('workGoRef').value='';
+        oRender();
+      }
+    };
+    if(typeof oEdit==='function')window.editWorkEntry=function(i){oEdit.apply(this,arguments);var w=worksHistory[i];if(!w)return;var x=getExtra(w);
+      if($('completionDate'))$('completionDate').value=x.completionDate||'';if($('workGoRef'))$('workGoRef').value=x.goRef||''};
+    if(typeof oCancel==='function')window.cancelWorkEdit=function(){oCancel.apply(this,arguments);if($('completionDate'))$('completionDate').value='';if($('workGoRef'))$('workGoRef').value=''};
+    if(typeof oDel==='function')window.deleteWorkEntry=async function(i){var w=worksHistory[i]?Object.assign({},worksHistory[i]):null,n0=worksHistory.length;
+      await oDel.apply(this,arguments);if(w&&worksHistory.length<n0){audit('WORK DELETE',wdesc(w));delExtra(w)}};
+    if(typeof oReset==='function')window.resetAllWorksHistory=async function(){var ref=worksHistory;await oReset.apply(this,arguments);if(worksHistory!==ref){audit('WORKS RESET','Works history restored to preloaded G.O. records');jset(EXTRA_KEY,{})}};
+    if(typeof oRender==='function')window.renderCurrentTab=function(){
+      var r=oRender.apply(this,arguments);
+      try{if(typeof currentTab!=='undefined'&&currentTab==='eligible'){renderRules();renderTender()}}catch(e){}
+      return r;
+    };
+  }
+
+  /* Excel helpers used by the (lightly edited) work-history import / export */
+  window.__workExtraCols=function(w){var x=getExtra(w),i=window.isWorkUnderDlp(w);
+    return{"Completion Date":x.completionDate||"","G.O. / Ref":x.goRef||"","DLP Years":i.dlpYears,"DLP Expiry":i.dlpExpiryLabel,"DLP Status":i.underDlp?"Under DLP":"Eligible"}};
+  window.__setWorkExtraFromRow=function(w,row){
+    var cd=parseDateAny(row["Completion Date"]),go=String(row["G.O. / Ref"]||row["G.O. Ref"]||"").trim();
+    if(cd||go)setExtra(w,{completionDate:cd,goRef:go});
+  };
+
+  function init(){
+    wrapAll();refreshLabels();renderRules();
+    var s=$('dlpRulesSaveBtn');if(s)s.onclick=function(){try{saveRules()}catch(e){}};
+    var r=$('dlpRulesResetBtn');if(r)r.onclick=resetRules;
+    var c=$('dlpCheckBtn');if(c)c.onclick=runCheck;
+    var l=$('dlpLogBtn');if(l)l.onclick=showLog;
+    var rs=$('roadSelect');if(rs)rs.addEventListener('change',function(){setTimeout(renderTender,0)});
+  }
+  if(document.readyState==='complete')init();else window.addEventListener('load',init);
+})();
+</script>
 
 </body>
 </html>
